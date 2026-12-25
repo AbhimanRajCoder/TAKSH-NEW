@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420">
+  <defs>
+    <linearGradient id="chiselMain" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#EEB486"/>
+      <stop offset="48%" stop-color="#B8663B"/>
+      <stop offset="100%" stop-color="#6B3019"/>
+    </linearGradient>
+    <linearGradient id="chiselAccent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFD8B8"/>
+      <stop offset="100%" stop-color="#D68C5C"/>
+    </linearGradient>
+    <filter id="carveDepth" x="-6%" y="-6%" width="112%" height="118%">
+      <feDropShadow dx="0" dy="6" stdDeviation="4" flood-color="#000000" flood-opacity="0.65"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="420" fill="#1A100C"/>
+  <g id="Crest" filter="url(#carveDepth)">
+    <path d="M 576 74 L 600 50 L 624 74 L 600 98 Z" fill="url(#chiselAccent)" fill-rule="evenodd"/>
+    <path d="M 526 86 L 564 86 L 552 96 L 516 96 Z" fill="url(#chiselAccent)" fill-rule="evenodd"/>
+    <path d="M 636 86 L 674 86 L 684 96 L 648 96 Z" fill="url(#chiselAccent)" fill-rule="evenodd"/>
+  </g>
+  <g id="Wordmark" filter="url(#carveDepth)">
+    <path id="shirorekha" d="M 82 114 L 1118 114 L 1098 136 L 102 136 Z" fill="url(#chiselMain)" fill-rule="nonzero"/>
+    <path id="T_ta" d="M 188 136 L 226 136 L 220 296 L 244 320 L 170 320 L 194 296 Z M 192 178 L 128 224 L 128 292 L 156 320 L 156 236 L 192 210 Z" fill="url(#chiselMain)" fill-rule="nonzero"/>
+    <path id="A" d="M 346 136 L 386 136 L 472 320 L 432 320 L 366 176 L 300 320 L 260 320 Z M 366 242 L 388 266 L 366 290 L 344 266 Z" fill="url(#chiselMain)" fill-rule="evenodd"/>
+    <path id="K" d="M 504 136 L 540 136 L 540 216 L 624 136 L 668 136 L 576 224 L 672 320 L 624 320 L 540 234 L 540 320 L 504 320 Z" fill="url(#chiselMain)" fill-rule="nonzero"/>
+    <path id="S" d="M 706 136 L 854 136 L 834 166 L 734 166 L 734 206 L 838 226 L 862 266 L 838 320 L 692 320 L 712 290 L 816 290 L 816 252 L 710 232 L 694 190 Z" fill="url(#chiselMain)" fill-rule="nonzero"/>
+    <path id="H" d="M 906 136 L 942 136 L 942 320 L 906 320 Z M 1046 136 L 1082 136 L 1082 320 L 1046 320 Z M 942 214 L 1046 214 L 1046 242 L 942 242 Z" fill="url(#chiselMain)" fill-rule="nonzero"/>
+  </g>
+  <g id="Rim" opacity="0.52">
+    <path d="M 82 114 L 1118 114 L 1098 136 L 102 136 Z" fill="none" stroke="#FFD8B8" stroke-width="1.5" stroke-linejoin="miter"/>
+    <path d="M 188 136 L 226 136 L 220 296 L 244 320 L 170 320 L 194 296 Z M 192 178 L 128 224 L 128 292 L 156 320 L 156 236 L 192 210 Z" fill="none" stroke="#FFD8B8" stroke-width="1.5" stroke-linejoin="miter"/>
+    <path d="M 346 136 L 386 136 L 472 320 L 432 320 L 366 176 L 300 320 L 260 320 Z M 366 242 L 388 266 L 366 290 L 344 266 Z" fill="none" stroke="#FFD8B8" stroke-width="1.5" stroke-linejoin="miter"/>
+    <path d="M 504 136 L 540 136 L 540 216 L 624 136 L 668 136 L 576 224 L 672 320 L 624 320 L 540 234 L 540 320 L 504 320 Z" fill="none" stroke="#FFD8B8" stroke-width="1.5" stroke-linejoin="miter"/>
+    <path d="M 706 136 L 854 136 L 834 166 L 734 166 L 734 206 L 838 226 L 862 266 L 838 320 L 692 320 L 712 290 L 816 290 L 816 252 L 710 232 L 694 190 Z" fill="none" stroke="#FFD8B8" stroke-width="1.5" stroke-linejoin="miter"/>
+    <path d="M 906 136 L 942 136 L 942 320 L 906 320 Z M 1046 136 L 1082 136 L 1082 320 L 1046 320 Z M 942 214 L 1046 214 L 1046 242 L 942 242 Z" fill="none" stroke="#FFD8B8" stroke-width="1.5" stroke-linejoin="miter"/>
+  </g>
+</svg>

@@ -1,0 +1,97 @@
+"use client";
+
+import { useState } from "react";
+import Image from "next/image";
+import { ArrowUpRight, Menu, X } from "lucide-react";
+
+interface NavbarProps {
+  onRegister: () => void;
+}
+
+const NAV_LINKS = [
+  { label: "Manifesto", href: "#awakening" },
+  { label: "Speakers", href: "#experiences" },
+  { label: "Arena", href: "#competitions" },
+  { label: "Agenda", href: "#agenda" },
+];
+
+export function Navbar({ onRegister }: NavbarProps) {
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  return (
+    <header className="fixed top-4 left-0 right-0 z-40 px-4 sm:px-6 pointer-events-none">
+      <div className="max-w-5xl mx-auto rounded-full bg-[#EBF3F1]/92 backdrop-blur-md border-2 border-[#142B45] shadow-[4px_4px_0px_#142B45] px-4 sm:px-6 h-14 flex items-center justify-between gap-4 pointer-events-auto">
+        <a href="#arrival" className="flex items-center gap-2 shrink-0">
+          <Image
+            src="/logo/taksh-logo-dark.svg"
+            alt="TAKSH"
+            width={1200}
+            height={420}
+            priority
+            className="h-6 w-auto"
+          />
+          <span className="font-mono text-[9px] font-bold uppercase tracking-[0.16em] rounded-full px-2 py-0.5 bg-[#A6EDFF] border border-[#142B45] text-[#142B45]">
+            2027
+          </span>
+        </a>
+
+        <nav
+          aria-label="Primary navigation"
+          className="hidden lg:flex items-center gap-6"
+        >
+          {NAV_LINKS.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#142B45]/80 hover:text-[#368B9E] transition-colors"
+            >
+              {link.label}
+            </a>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={onRegister}
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#142B45] hover:bg-[#368B9E] text-[#EDF5FA] text-[10px] font-mono font-bold uppercase tracking-[0.14em] px-4 py-2 transition-colors cursor-pointer"
+          >
+            <span>Register</span>
+            <ArrowUpRight className="w-3.5 h-3.5" />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            className="lg:hidden p-1.5 rounded-full border border-[#142B45] text-[#142B45] cursor-pointer"
+            aria-label="Toggle navigation"
+          >
+            {mobileOpen ? (
+              <X className="w-4 h-4" />
+            ) : (
+              <Menu className="w-4 h-4" />
+            )}
+          </button>
+        </div>
+      </div>
+
+      {mobileOpen && (
+        <nav
+          aria-label="Mobile navigation"
+          className="lg:hidden max-w-5xl mx-auto mt-2 rounded-2xl px-5 py-4 flex flex-col gap-3 border-2 border-[#142B45] bg-[#EBF3F1] shadow-[4px_4px_0px_#142B45] pointer-events-auto"
+        >
+          {NAV_LINKS.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              onClick={() => setMobileOpen(false)}
+              className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#142B45]"
+            >
+              {link.label}
+            </a>
+          ))}
+        </nav>
+      )}
+    </header>
+  );
+}

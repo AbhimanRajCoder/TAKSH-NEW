@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420">
+  <defs>
+    <linearGradient id="chiselMain" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#EEB486"/>
+      <stop offset="48%" stop-color="#B8663B"/>
+      <stop offset="100%" stop-color="#6B3019"/>
+    </linearGradient>
+    <linearGradient id="chiselAccent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFD8B8"/>
+      <stop offset="100%" stop-color="#D68C5C"/>
+    </linearGradient>
+    <filter id="carveDepth" x="-6%" y="-6%" width="112%" height="118%">
+      <feDropShadow dx="0" dy="6" stdDeviation="4" flood-color="#000000" flood-opacity="0.65"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="420" fill="#1A100C"/>
+  <g id="Crest" filter="url(#carveDepth)">
+    <path d="M 564 78 L 600 64 L 636 78 L 600 92 Z" fill="url(#chiselAccent)" fill-rule="evenodd"/>
+    <path d="M 490 88 L 548 88 L 538 96 L 480 96 Z" fill="url(#chiselAccent)" fill-rule="evenodd"/>
+    <path d="M 652 88 L 710 88 L 720 96 L 662 96 Z" fill="url(#chiselAccent)" fill-rule="evenodd"/>
+  </g>
+  <g id="Wordmark" filter="url(#carveDepth)">
+    <path id="shirorekha" d="M 78 132 L 106 106 L 1124 106 L 1096 132 Z" fill="url(#chiselMain)" fill-rule="nonzero"/>
+    <path id="T_ta" d="M 192 132 L 230 132 L 224 300 L 254 320 L 164 320 L 190 300 Z M 194 176 C 130 176, 108 218, 112 270 C 114 298, 132 314, 154 324 L 170 306 C 152 296, 144 280, 144 260 C 144 224, 164 204, 194 204 Z" fill="url(#chiselMain)" fill-rule="nonzero"/>
+    <path id="A" d="M 346 132 L 388 132 L 478 320 L 436 320 L 412 270 C 378 246, 350 246, 316 270 L 292 320 L 250 320 Z M 367 168 L 328 244 C 352 230, 382 230, 406 244 Z" fill="url(#chiselMain)" fill-rule="evenodd"/>
+    <path id="K" d="M 506 132 L 544 132 L 542 210 L 626 132 L 674 132 L 580 222 L 674 320 L 624 320 L 550 240 L 542 250 L 542 320 L 506 320 Z" fill="url(#chiselMain)" fill-rule="nonzero"/>
+    <path id="S" d="M 708 132 L 860 132 L 838 164 L 740 164 C 726 164, 720 174, 720 184 C 720 196, 732 202, 752 208 L 820 226 C 856 236, 870 256, 870 282 C 870 310, 844 320, 800 320 L 686 320 L 708 288 L 802 288 C 824 288, 832 282, 832 270 C 832 258, 820 252, 800 246 L 732 228 C 698 218, 686 198, 686 176 C 686 152, 698 138, 708 132 Z" fill="url(#chiselMain)" fill-rule="nonzero"/>
+    <path id="H" d="M 908 132 L 946 132 L 946 320 L 908 320 Z M 1044 132 L 1082 132 L 1082 320 L 1044 320 Z M 946 210 L 981 210 L 995 190 L 1009 210 L 1044 210 L 1044 242 L 1009 242 L 995 262 L 981 242 L 946 242 Z" fill="url(#chiselMain)" fill-rule="nonzero"/>
+  </g>
+  <g id="Rim" opacity="0.52">
+    <path d="M 78 132 L 106 106 L 1124 106 L 1096 132 Z" fill="none" stroke="#FFD8B8" stroke-width="1.5" stroke-linejoin="miter"/>
+    <path d="M 192 132 L 230 132 L 224 300 L 254 320 L 164 320 L 190 300 Z M 194 176 C 130 176, 108 218, 112 270 C 114 298, 132 314, 154 324 L 170 306 C 152 296, 144 280, 144 260 C 144 224, 164 204, 194 204 Z" fill="none" stroke="#FFD8B8" stroke-width="1.5" stroke-linejoin="miter"/>
+    <path d="M 346 132 L 388 132 L 478 320 L 436 320 L 412 270 C 378 246, 350 246, 316 270 L 292 320 L 250 320 Z M 367 168 L 328 244 C 352 230, 382 230, 406 244 Z" fill="none" stroke="#FFD8B8" stroke-width="1.5" stroke-linejoin="miter"/>
+    <path d="M 506 132 L 544 132 L 542 210 L 626 132 L 674 132 L 580 222 L 674 320 L 624 320 L 550 240 L 542 250 L 542 320 L 506 320 Z" fill="none" stroke="#FFD8B8" stroke-width="1.5" stroke-linejoin="miter"/>
+    <path d="M 708 132 L 860 132 L 838 164 L 740 164 C 726 164, 720 174, 720 184 C 720 196, 732 202, 752 208 L 820 226 C 856 236, 870 256, 870 282 C 870 310, 844 320, 800 320 L 686 320 L 708 288 L 802 288 C 824 288, 832 282, 832 270 C 832 258, 820 252, 800 246 L 732 228 C 698 218, 686 198, 686 176 C 686 152, 698 138, 708 132 Z" fill="none" stroke="#FFD8B8" stroke-width="1.5" stroke-linejoin="miter"/>
+    <path d="M 908 132 L 946 132 L 946 320 L 908 320 Z M 1044 132 L 1082 132 L 1082 320 L 1044 320 Z M 946 210 L 981 210 L 995 190 L 1009 210 L 1044 210 L 1044 242 L 1009 242 L 995 262 L 981 242 L 946 242 Z" fill="none" stroke="#FFD8B8" stroke-width="1.5" stroke-linejoin="miter"/>
+  </g>
+</svg>
