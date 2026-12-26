@@ -17,6 +17,7 @@ interface OutlineGlbViewerProps {
   assembleProgress?: number; // 0..1 for modular-tower assembly
   solidMode?: boolean; // render filled/shaded colors instead of outline
   tintPalette?: string[]; // optional cold palette applied across solid meshes
+  textureUrl?: string; // optional image texture mapped onto solid meshes
   zoom?: number;
   className?: string;
 }
@@ -33,6 +34,7 @@ export function OutlineGlbViewer({
   assembleProgress,
   solidMode = false,
   tintPalette,
+  textureUrl,
   zoom = 1,
   className = "",
 }: OutlineGlbViewerProps) {
@@ -108,11 +110,23 @@ export function OutlineGlbViewer({
 
     const createdGeos: THREE.BufferGeometry[] = [];
     const createdMats: THREE.Material[] = [];
+    const createdTextures: THREE.Texture[] = [];
     const modularParts: {
       obj: THREE.Object3D;
       basePos: THREE.Vector3;
       offset: THREE.Vector3;
     }[] = [];
+
+    let loadedTex: THREE.Texture | null = null;
+    if (solidMode && textureUrl) {
+      const texLoader = new THREE.TextureLoader();
+      loadedTex = texLoader.load(textureUrl);
+      loadedTex.colorSpace = THREE.SRGBColorSpace;
+      loadedTex.wrapS = THREE.RepeatWrapping;
+      loadedTex.wrapT = THREE.RepeatWrapping;
+      loadedTex.anisotropy = 8;
+      createdTextures.push(loadedTex);
+    }
 
     let isDisposed = false;
     let isVisible = true;
@@ -138,7 +152,30 @@ export function OutlineGlbViewer({
 
         meshes.forEach((mesh, idx) => {
           if (solidMode) {
-            if (tintPalette && tintPalette.length > 0) {
+            if (loadedTex) {
+              // Ensure meshes without UVs get clean normalized planar UVs
+              const posAttr = mesh.geometry.attributes.position;
+              if (posAttr && !mesh.geometry.attributes.uv) {
+                const uvs = new Float32Array(posAttr.count * 2);
+                const minX = box.min.x;
+                const spanX = Math.max(0.001, box.max.x - box.min.x);
+                const minY = box.min.y;
+                const spanY = Math.max(0.001, box.max.y - box.min.y);
+                for (let i = 0; i < posAttr.count; i++) {
+                  uvs[i * 2] = (posAttr.getX(i) - minX) / spanX;
+                  uvs[i * 2 + 1] = (posAttr.getY(i) - minY) / spanY;
+                }
+                mesh.geometry.setAttribute("uv", new THREE.BufferAttribute(uvs, 2));
+              }
+              const m = new THREE.MeshStandardMaterial({
+                map: loadedTex,
+                roughness: 0.42,
+                metalness: 0.12,
+                side: THREE.DoubleSide,
+              });
+              createdMats.push(m);
+              mesh.material = m;
+            } else if (tintPalette && tintPalette.length > 0) {
               const colorHex = tintPalette[idx % tintPalette.length];
               const m = new THREE.MeshStandardMaterial({
                 color: colorHex,
@@ -244,6 +281,7 @@ export function OutlineGlbViewer({
       window.removeEventListener("resize", handleResize);
       createdGeos.forEach((g) => g.dispose());
       createdMats.forEach((m) => m.dispose());
+      createdTextures.forEach((t) => t.dispose());
       occlusionMat.dispose();
       lineMat.dispose();
       dracoLoader.dispose();
@@ -263,6 +301,7 @@ export function OutlineGlbViewer({
     edgeThreshold,
     solidMode,
     tintPalette,
+    textureUrl,
     zoom,
   ]);
 

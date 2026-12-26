@@ -1,8 +1,8 @@
 "use client";
 
+import Image from "next/image";
 import { ArrowUpRight, X } from "lucide-react";
 import { Competition } from "@/lib/taksh-data";
-import { OutlineGlbViewer } from "@/components/OutlineGlbViewer";
 
 interface CompetitionModalProps {
   competition: Competition | null;
@@ -35,16 +35,17 @@ export function CompetitionModal({
         </button>
 
         <div className="grid sm:grid-cols-12">
-          <div className="sm:col-span-5 bg-[#081321]/90 relative min-h-[220px] p-4 flex flex-col justify-between border-b sm:border-b-0 sm:border-r border-[#304D78]/50">
-            <div className="flex-1 min-h-[160px]">
-              <OutlineGlbViewer
-                modelUrl={competition.modelUrl}
-                lineColor="#A6EDFF"
-                fillColor="#081321"
-                rotateSpeed={0.35}
+          <div className="sm:col-span-5 bg-[#081321]/90 relative min-h-[240px] flex flex-col justify-between border-b sm:border-b-0 sm:border-r border-[#304D78]/50 overflow-hidden">
+            <div className="relative flex-1 min-h-[180px]">
+              <Image
+                src={competition.posterUrl}
+                alt={`${competition.name} poster`}
+                fill
+                sizes="(max-width: 640px) 100vw, 40vw"
+                className="object-cover"
               />
             </div>
-            <div>
+            <div className="p-4">
               <p className="font-mono text-[10px] uppercase tracking-widest text-[#83BBD4]">
                 Proposed Prize Pool
               </p>

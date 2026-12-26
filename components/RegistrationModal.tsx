@@ -115,7 +115,6 @@ export function RegistrationModal({
                       <option value="VentureForge">
                         VentureForge (₹1,00,000)
                       </option>
-                      <option value="CaseX">CaseX (₹60,000)</option>
                       <option value="BrandStorm">BrandStorm (₹40,000)</option>
                     </>
                   ) : (

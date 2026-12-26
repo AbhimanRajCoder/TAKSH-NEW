@@ -170,9 +170,10 @@ export function VoxelHeritageLayer({
       }
 
       if (heroContentRef?.current) {
-        const contentScale = 1 + portalT * 0.34;
+        // Keep the 7-slab pillar and branding strictly locked in place inside the viewport
+        // (never scaling outward off-screen on forward or reverse scroll)
         const contentOpacity = Math.max(0, 1 - Math.max(0, portalT - 0.35) * 1.54);
-        heroContentRef.current.style.transform = `translate3d(0, 0, 0) scale(${contentScale})`;
+        heroContentRef.current.style.transform = "translate3d(0, 0, 0) scale(1)";
         heroContentRef.current.style.opacity = String(contentOpacity);
       }
 

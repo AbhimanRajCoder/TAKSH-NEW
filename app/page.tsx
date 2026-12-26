@@ -77,14 +77,15 @@ export default function HomePage() {
         refreshPriority: 10,
         invalidateOnRefresh: true,
         onUpdate: (self) => {
+          const clamped = Math.max(0, Math.min(1, self.progress));
           // One-way latch for the 7-slab assembly (never un-builds on reverse scroll)
-          if (self.progress > pillarProgressRef.current) {
-            pillarProgressRef.current = self.progress;
+          if (clamped > pillarProgressRef.current) {
+            pillarProgressRef.current = clamped;
           }
-          // Live progress for the 80%->100% zoom transition into Section 2 (always zooms!)
+          // Live progress for the 80%->100% wheel zoom transition into Section 2
           portalProgressRef.current = Math.max(
             0,
-            Math.min(1, (self.progress - 0.8) / 0.2)
+            Math.min(1, (clamped - 0.8) / 0.2)
           );
         },
         onLeave: () => {
@@ -175,7 +176,7 @@ export default function HomePage() {
 
               {/* 3. Tagline */}
               <h1 className="font-serif italic text-3xl sm:text-5xl font-normal tracking-[-0.01em] text-[#142B45] leading-tight">
-                The Art of Creating Tomorrow.
+                Apogee of Ambition
               </h1>
 
               {/* Full-width divider */}
@@ -422,9 +423,8 @@ export default function HomePage() {
       <ColdMarqueeTicker
         variant="ink"
         items={[
-          "03 NATIONAL COMPETITIONS",
+          "02 NATIONAL COMPETITIONS",
           "VENTUREFORGE · ₹1,00,000",
-          "CASEX · ₹60,000",
           "BRANDSTORM · ₹40,000",
           "TEAMS OF 2–4",
           "FINALS AT NST PUNE",
@@ -438,7 +438,7 @@ export default function HomePage() {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div className="space-y-3">
               <span className="inline-block font-mono text-[11px] font-bold uppercase tracking-[0.18em] px-3 py-1 bg-[#142B45] text-[#EDF5FA]">
-                04 / THE ARENA · 03 NATIONAL COMPETITIONS
+                04 / THE ARENA · 02 NATIONAL COMPETITIONS
               </span>
               <h2 className="font-display text-4xl sm:text-6xl font-extrabold tracking-[-0.03em] text-[#142B45]">
                 Ideas are meant to be tested.
@@ -470,12 +470,13 @@ export default function HomePage() {
                 key={comp.id}
                 className="bg-[#EBF3F1] pop-box-teal grid lg:grid-cols-12 items-center overflow-hidden"
               >
-                <div className="lg:col-span-3 h-52 lg:h-60 bg-[#CFE5E5]/60 border-b-2 lg:border-b-0 lg:border-r-2 border-[#142B45]">
-                  <OutlineGlbViewer
-                    modelUrl={comp.modelUrl}
-                    lineColor="#142B45"
-                    fillColor="#DCEBEB"
-                    rotateSpeed={0.35}
+                <div className="lg:col-span-3 relative h-64 sm:h-72 lg:h-64 bg-[#CFE5E5]/60 border-b-2 lg:border-b-0 lg:border-r-2 border-[#142B45] overflow-hidden">
+                  <Image
+                    src={comp.posterUrl}
+                    alt={`${comp.name} poster`}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 25vw"
+                    className="object-cover"
                   />
                 </div>
 
@@ -550,113 +551,156 @@ export default function HomePage() {
         className="relative bg-[#EBF3F1] cold-riso-light py-20 sm:py-28"
       >
         <div className="max-w-7xl mx-auto px-6 sm:px-10 space-y-20">
-          {/* Clean Numbered Timetable Agenda */}
-          <div className="space-y-6">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b-2 border-[#142B45] pb-4">
-              <div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#368B9E] font-bold">
-                  29 January 2027 · Proposed Programme
-                </p>
-                <h2 className="font-display text-3xl sm:text-5xl font-extrabold text-[#142B45]">
-                  Summit Agenda
-                </h2>
-              </div>
-              <span className="font-mono text-xs text-[#2B468B]">
-                Final timings to be announced.
-              </span>
-            </div>
-
-            <div className="divide-y divide-[#142B45]/25 border-b border-[#142B45]/25">
-              {AGENDA_ITEMS.map((item) => (
-                <div
-                  key={item.step}
-                  className="py-4 flex items-center justify-between gap-4"
-                >
-                  <div className="flex items-center gap-6">
-                    <span className="font-mono text-sm font-bold text-[#368B9E]">
-                      {item.step}
-                    </span>
-                    <span className="font-display text-lg sm:text-2xl font-bold text-[#142B45]">
-                      {item.title}
-                    </span>
-                  </div>
-                  <span className="hidden sm:inline font-mono text-[11px] uppercase tracking-widest text-[#2B468B]">
-                    NST Pune
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Upgraded Final Call — India's future. Your move. */}
-          <div className="relative bg-[#142B45] text-[#EDF5FA] border-2 border-[#142B45] shadow-[10px_10px_0px_#368B9E] overflow-hidden grid lg:grid-cols-12 items-stretch">
-            <span
+          {/* Clean Numbered Timetable Agenda with Suitari corner ornaments */}
+          <div className="relative bg-[#CFE5E5]/55 pop-box-teal p-7 sm:p-11 overflow-visible">
+            {/* Top-left corner Suitari */}
+            <div
               aria-hidden="true"
-              className="pointer-events-none absolute -bottom-10 left-8 font-display text-[9rem] sm:text-[13rem] font-extrabold leading-none text-[#A6EDFF]/6 select-none"
+              className="pointer-events-none hidden md:block absolute -top-16 -left-16 w-48 h-48 z-30 -rotate-12"
             >
-              2027
-            </span>
-
-            <div className="lg:col-span-7 p-8 sm:p-14 flex flex-col justify-between gap-8 relative z-10">
-              <div className="space-y-5">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1 bg-[#A6EDFF] text-[#142B45] font-mono text-[11px] font-bold uppercase tracking-[0.18em] -rotate-1 sticker-cut-ink">
-                  ★ THE NEXT CHAPTER IS YOURS
-                </div>
-                <h2 className="font-display text-5xl sm:text-7xl font-extrabold tracking-[-0.04em] leading-[0.92]">
-                  India&apos;s future.
-                  <br />
-                  <span className="text-[#A6EDFF]">Your move.</span>
-                </h2>
-                <p className="text-base text-[#EDF5FA]/80 max-w-lg leading-relaxed">
-                  Join founders, investors, and student builders at Newton
-                  School of Technology, Pune for a full day of keynotes,
-                  national competitions, and raw startup energy.
-                </p>
-              </div>
-
-              <div className="space-y-5">
-                <div className="flex flex-wrap gap-2.5">
-                  <span className="font-mono text-[11px] uppercase tracking-wider px-3 py-1 rounded-full border border-[#A6EDFF]/40 text-[#EDF5FA]">
-                    29 January 2027
-                  </span>
-                  <span className="font-mono text-[11px] uppercase tracking-wider px-3 py-1 rounded-full border border-[#A6EDFF]/40 text-[#EDF5FA]">
-                    NST Pune
-                  </span>
-                  <span className="font-mono text-[11px] uppercase tracking-wider px-3 py-1 rounded-full border border-[#A6EDFF]/40 text-[#A6EDFF]">
-                    ₹2,00,000 Prize Pool
-                  </span>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-3">
-                  <button
-                    type="button"
-                    onClick={() => openReg("attendee")}
-                    className="inline-flex items-center gap-2 rounded-full bg-[#A6EDFF] hover:bg-[#EDF5FA] text-[#142B45] font-mono text-xs sm:text-sm font-bold uppercase tracking-wider px-8 py-4 transition-colors cursor-pointer"
-                  >
-                    <span>Register for TAKSH</span>
-                    <ArrowUpRight className="w-4 h-4" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => openReg("startup", "Investor Arena")}
-                    className="inline-flex items-center gap-2 rounded-full border-2 border-[#EDF5FA]/40 hover:border-[#A6EDFF] text-[#EDF5FA] font-mono text-xs sm:text-sm uppercase tracking-wider px-7 py-3.5 transition-colors cursor-pointer"
-                  >
-                    <span>Apply as Startup</span>
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <div className="lg:col-span-5 h-72 lg:h-auto min-h-[300px] bg-[#0E1F34] border-t-2 lg:border-t-0 lg:border-l-2 border-[#A6EDFF]/30">
               <OutlineGlbViewer
-                modelUrl="/models/giant-celestial-planet.glb"
-                lineColor="#A6EDFF"
-                fillColor="#0E1F34"
-                rotateSpeed={0.08}
+                modelUrl="/models/taksh-tutari.glb"
+                solidMode
+                textureUrl="/textures/suitari-mandala.jpg"
+                rotateSpeed={0}
+                cameraYaw={0.15}
+                cameraPitch={0.08}
+                zoom={1.15}
               />
             </div>
+
+            {/* Bottom-right corner Suitari (mirrored) */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none hidden md:block absolute -bottom-16 -right-16 w-48 h-48 z-30 rotate-[168deg]"
+            >
+              <OutlineGlbViewer
+                modelUrl="/models/taksh-tutari.glb"
+                solidMode
+                textureUrl="/textures/suitari-mandala.jpg"
+                rotateSpeed={0}
+                cameraYaw={0.15}
+                cameraPitch={0.08}
+                zoom={1.15}
+              />
+            </div>
+
+            <div className="relative z-10 space-y-6">
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b-2 border-[#142B45] pb-4">
+                <div>
+                  <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#368B9E] font-bold">
+                    29 January 2027 · Proposed Programme
+                  </p>
+                  <h2 className="font-display text-3xl sm:text-5xl font-extrabold text-[#142B45]">
+                    Summit Agenda
+                  </h2>
+                </div>
+                <span className="font-mono text-xs text-[#2B468B]">
+                  Final timings to be announced.
+                </span>
+              </div>
+
+              <div className="divide-y divide-[#142B45]/25 border-b border-[#142B45]/25">
+                {AGENDA_ITEMS.map((item) => (
+                  <div
+                    key={item.step}
+                    className="py-4 flex items-center justify-between gap-4"
+                  >
+                    <div className="flex items-center gap-6">
+                      <span className="font-mono text-sm font-bold text-[#368B9E]">
+                        {item.step}
+                      </span>
+                      <span className="font-display text-lg sm:text-2xl font-bold text-[#142B45]">
+                        {item.title}
+                      </span>
+                    </div>
+                    <span className="hidden sm:inline font-mono text-[11px] uppercase tracking-widest text-[#2B468B]">
+                      NST Pune
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================================
+          FULL-SCREEN FINALE — Pure White + Rotating Corner Rangoli
+      ============================================================ */}
+      <section className="relative min-h-screen w-full bg-white text-[#142B45] border-y border-[#142B45]/12 overflow-hidden flex items-center justify-center">
+        {/* Top-right minimal rotating cool enamel rangoli */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 -right-24 sm:-top-32 sm:-right-32 w-[260px] sm:w-[360px] lg:w-[440px] aspect-square opacity-35 animate-[spin_60s_linear_infinite]"
+        >
+          <Image
+            src="/TAKSH-Rangoli-WhiteBG.png"
+            alt=""
+            fill
+            sizes="(max-width: 640px) 260px, (max-width: 1024px) 360px, 440px"
+            className="object-contain"
+          />
+        </div>
+
+        {/* Bottom-left minimal rotating tinted lotus flower */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-16 -left-16 sm:-bottom-20 sm:-left-20 w-[260px] sm:w-[360px] lg:w-[420px] aspect-square opacity-50"
+        >
+          <OutlineGlbViewer
+            modelUrl="/models/fleur-de-lotus.glb"
+            solidMode
+            tintPalette={["#368B9E", "#83BBD4", "#2B468B", "#C2A060", "#EDF5FA"]}
+            rotateSpeed={0.14}
+            zoom={1.08}
+          />
+        </div>
+
+        <div className="relative z-10 w-full max-w-4xl mx-auto px-6 sm:px-10 py-24 sm:py-32 flex flex-col items-center text-center gap-7">
+          <p className="font-mono text-[11px] font-bold uppercase tracking-[0.28em] text-[#368B9E]">
+            TAKSH 2027 · Apogee of Ambition
+          </p>
+
+          <div className="space-y-1">
+            <p className="font-serif italic font-normal text-4xl sm:text-6xl lg:text-7xl tracking-[-0.01em] text-[#2B468B] leading-[1.02]">
+              Built in India.
+            </p>
+            <h2 className="font-display font-extrabold text-5xl sm:text-7xl lg:text-[6.2rem] tracking-[-0.04em] text-[#142B45] leading-[0.92]">
+              Shaping Tomorrow<span className="text-[#368B9E]">.</span>
+            </h2>
           </div>
 
+          <p className="font-sans text-base sm:text-lg text-[#142B45]/72 max-w-md leading-relaxed">
+            One day. One campus. Founders, investors, and builders gathering at
+            NST Pune to turn bold ideas into lasting ventures.
+          </p>
+
+          <div className="flex flex-wrap items-center justify-center gap-3.5 pt-3">
+            <button
+              type="button"
+              onClick={() => openReg("attendee")}
+              className="inline-flex items-center gap-2 rounded-full bg-[#142B45] hover:bg-[#368B9E] text-white font-mono text-xs sm:text-sm font-bold uppercase tracking-[0.16em] px-8 py-4 transition-colors cursor-pointer"
+            >
+              <span>Claim Your Pass</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => openReg("startup", "Investor Arena")}
+              className="inline-flex items-center gap-2 rounded-full border border-[#142B45]/30 hover:border-[#142B45] text-[#142B45] font-mono text-xs sm:text-sm uppercase tracking-[0.16em] px-8 py-4 transition-colors cursor-pointer"
+            >
+              <span>Pitch Your Startup</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* ============================================================
+          FAQ SECTION
+      ============================================================ */}
+      <section className="relative bg-[#EBF3F1] cold-riso-light py-20 sm:py-28">
+        <div className="max-w-7xl mx-auto px-6 sm:px-10">
           <FaqAccordion items={FAQ_ITEMS} />
         </div>
       </section>

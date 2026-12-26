@@ -85,13 +85,13 @@ export const ECOSYSTEM_SPEAKERS: Speaker[] = [
 ];
 
 export interface Competition {
-  id: "ventureforge" | "casex" | "brandstorm";
+  id: "ventureforge" | "brandstorm";
   index: string;
   name: string;
   tagline: string;
   prize: string;
   summary: string;
-  modelUrl: string;
+  posterUrl: string;
   rounds: { step: string; title: string; format: string }[];
   rules: string[];
 }
@@ -105,7 +105,7 @@ export const COMPETITIONS: Competition[] = [
     prize: "₹1,00,000",
     summary:
       "Identify a real-world problem and develop a viable, scalable startup idea from zero to pitch-ready.",
-    modelUrl: "/models/rocket-sculpture.glb",
+    posterUrl: "/posters/venture-forge.png",
     rounds: [
       { step: "01", title: "Idea submission", format: "Online" },
       { step: "02", title: "Venture presentation", format: "Online" },
@@ -118,34 +118,14 @@ export const COMPETITIONS: Competition[] = [
     ],
   },
   {
-    id: "casex",
-    index: "02 / BUSINESS STRATEGY",
-    name: "CaseX",
-    tagline: "Think strategically. Solve real business problems.",
-    prize: "₹60,000",
-    summary:
-      "Dissect high-stakes operational, product, and growth dilemmas faced by modern Indian enterprises.",
-    modelUrl: "/models/chess-sculpture.glb",
-    rounds: [
-      { step: "01", title: "Case brief submission", format: "Online" },
-      { step: "02", title: "Strategy defense", format: "Online" },
-      { step: "03", title: "Grand finale", format: "Top 6 teams · NST Pune" },
-    ],
-    rules: [
-      "Teams of 2–4 · Online preliminaries · Offline finals at NST Pune.",
-      "Evaluated on structured problem framing, unit economics, and execution roadmap.",
-      "Live Q&A with strategy leaders at NST Pune on 29 January 2027.",
-    ],
-  },
-  {
     id: "brandstorm",
-    index: "03 / MARKETING",
+    index: "02 / MARKETING",
     name: "BrandStorm",
     tagline: "Build the brand. Win the market.",
     prize: "₹40,000",
     summary:
       "Craft an unforgettable positioning, go-to-market campaign, and market narrative for a breakthrough product.",
-    modelUrl: "/models/megaphone-sculpture.glb",
+    posterUrl: "/posters/brand-storm.png",
     rounds: [
       { step: "01", title: "Campaign concept", format: "Online" },
       { step: "02", title: "GTM & creative pitch", format: "Online" },
@@ -223,7 +203,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: "team-size",
     question: "What is the team size for national competitions?",
     answer:
-      "All three national competitions—VentureForge, CaseX, and BrandStorm—require teams of 2 to 4 members. Inter-college and cross-disciplinary teams are allowed.",
+      "Both national competitions—VentureForge and BrandStorm—require teams of 2 to 4 members. Inter-college and cross-disciplinary teams are allowed.",
   },
   {
     id: "online-vs-offline",
