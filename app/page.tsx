@@ -94,6 +94,9 @@ export default function HomePage() {
         onEnterBack: () => {
           pillarProgressRef.current = 1;
         },
+        onLeaveBack: () => {
+          portalProgressRef.current = 0;
+        },
       });
     }, section);
 

@@ -519,6 +519,7 @@ function PillarScene({ progressRef, pointerRef }: PillarSceneProps) {
   const smoothProgressRef = useRef(0);
   const smoothPointerRef = useRef({ x: 0, y: 0 });
 
+  // Ensure all 7 slabs stay rock-steady and centered at their exact target positions when assembled
   useFrame((state, delta) => {
     const dt = Math.min(delta, 0.05);
     const t = state.clock.elapsedTime;

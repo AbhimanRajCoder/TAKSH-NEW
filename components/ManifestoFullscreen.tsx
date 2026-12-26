@@ -27,10 +27,22 @@ export function ManifestoFullscreen({
   const videoWrapRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
 
-  const [playing, setPlaying] = useState(true);
+  const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(true);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
+  const isSeekingRef = useRef(false);
+  const videoVisibleRef = useRef(false);
+  const userPausedRef = useRef(false);
+
+  // Sync metadata duration even if the video loaded before hydration
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v) return;
+    if (v.readyState >= 1 && Number.isFinite(v.duration) && v.duration > 0) {
+      queueMicrotask(() => setDuration(v.duration));
+    }
+  }, []);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -69,6 +81,15 @@ export function ManifestoFullscreen({
         }
       );
 
+      const pauseVideo = () => {
+        videoVisibleRef.current = false;
+        const v = videoRef.current;
+        if (v && !v.paused) {
+          v.pause();
+        }
+        setPlaying(false);
+      };
+
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: section,
@@ -80,31 +101,42 @@ export function ManifestoFullscreen({
           anticipatePin: 1,
           refreshPriority: 5,
           invalidateOnRefresh: true,
-          onEnter: () => {
-            onActiveChange?.(true);
-            const v = videoRef.current;
-            if (v) {
-              v.play().catch(() => {});
-              setPlaying(true);
+          onUpdate: (self) => {
+            // Video only becomes visible at progress >= 0.48 (after "INDIA NEEDS FOUNDERS." fades)
+            const isVideoOnScreen = self.progress >= 0.48 && self.progress < 0.995;
+            if (isVideoOnScreen && !videoVisibleRef.current) {
+              videoVisibleRef.current = true;
+              const v = videoRef.current;
+              if (v && !userPausedRef.current) {
+                v.play().catch(() => {});
+              }
+            } else if (!isVideoOnScreen && videoVisibleRef.current) {
+              pauseVideo();
             }
           },
-          onEnterBack: () => {
+          onEnter: () => {
             onActiveChange?.(true);
-            const v = videoRef.current;
-            if (v) {
-              v.play().catch(() => {});
-              setPlaying(true);
+            // Do NOT play here: "INDIA NEEDS FOUNDERS." is on screen from 0 -> 0.48
+          },
+          onEnterBack: (self) => {
+            onActiveChange?.(true);
+            if (self.progress >= 0.48 && self.progress < 0.995) {
+              videoVisibleRef.current = true;
+              if (!userPausedRef.current) {
+                videoRef.current?.play().catch(() => {});
+              }
+            } else {
+              pauseVideo();
             }
           },
           onLeave: () => {
             onActiveChange?.(false);
-            videoRef.current?.pause();
-            setPlaying(false);
+            pauseVideo();
           },
           onLeaveBack: () => {
             onActiveChange?.(false);
-            videoRef.current?.pause();
-            setPlaying(false);
+            userPausedRef.current = false;
+            pauseVideo();
           },
         },
       });
@@ -156,9 +188,11 @@ export function ManifestoFullscreen({
     const v = videoRef.current;
     if (!v) return;
     if (v.paused) {
+      userPausedRef.current = false;
       v.play().catch(() => {});
       setPlaying(true);
     } else {
+      userPausedRef.current = true;
       v.pause();
       setPlaying(false);
     }
@@ -173,8 +207,10 @@ export function ManifestoFullscreen({
 
   const handleSeek = (e: React.ChangeEvent<HTMLInputElement>) => {
     const v = videoRef.current;
-    if (!v || !duration) return;
-    const next = (Number(e.target.value) / 100) * duration;
+    if (!v) return;
+    const total = Number.isFinite(v.duration) && v.duration > 0 ? v.duration : duration;
+    if (!total) return;
+    const next = (Number(e.target.value) / 100) * total;
     v.currentTime = next;
     setCurrentTime(next);
   };
@@ -218,13 +254,28 @@ export function ManifestoFullscreen({
           playsInline
           preload="auto"
           onClick={togglePlay}
+          onPlay={() => setPlaying(true)}
+          onPause={() => setPlaying(false)}
           onLoadedMetadata={(e) => setDuration(e.currentTarget.duration)}
-          onTimeUpdate={(e) => setCurrentTime(e.currentTarget.currentTime)}
+          onDurationChange={(e) => {
+            if (Number.isFinite(e.currentTarget.duration)) {
+              setDuration(e.currentTarget.duration);
+            }
+          }}
+          onTimeUpdate={(e) => {
+            if (!isSeekingRef.current) {
+              setCurrentTime(e.currentTarget.currentTime);
+            }
+          }}
           className="w-full h-full object-cover cursor-pointer"
         />
 
         {/* Custom Cold-Theme Fullscreen Player Controls */}
-        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-30 w-[calc(100%-2rem)] max-w-2xl flex items-center gap-3 px-4 py-2.5 rounded-full bg-[#081321]/80 backdrop-blur-md border border-[#A6EDFF]/35 text-[#EDF5FA] shadow-2xl">
+        <div
+          onClick={(e) => e.stopPropagation()}
+          onPointerDown={(e) => e.stopPropagation()}
+          className="absolute bottom-6 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-2rem)] max-w-2xl flex items-center gap-3 px-4 py-2.5 rounded-full bg-[#081321]/85 backdrop-blur-md border border-[#A6EDFF]/35 text-[#EDF5FA] shadow-2xl"
+        >
           <button
             type="button"
             onClick={togglePlay}
@@ -248,6 +299,12 @@ export function ManifestoFullscreen({
             max={100}
             step={0.1}
             value={progress}
+            onPointerDown={() => {
+              isSeekingRef.current = true;
+            }}
+            onPointerUp={() => {
+              isSeekingRef.current = false;
+            }}
             onChange={handleSeek}
             aria-label="Seek video"
             className="flex-1 h-1.5 accent-[#A6EDFF] cursor-pointer"
