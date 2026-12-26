@@ -20,7 +20,7 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  /* Lenis handles smooth scrolling; CSS scroll-behavior: smooth breaks Lenis & ScrollTrigger */
   background-color: var(--cold-mist);
   color: var(--cold-ink);
 }
@@ -74,11 +74,31 @@ section[id] {
   animation: marquee-scroll 26s linear infinite;
 }
 
+@keyframes voxel-drift {
+  0%,
+  100% {
+    transform: translateX(0px);
+  }
+  50% {
+    transform: translateX(26px);
+  }
+}
+
+.animate-voxel-drift-slow {
+  animation: voxel-drift 18s ease-in-out infinite;
+}
+
+.animate-voxel-drift-med {
+  animation: voxel-drift 13s ease-in-out infinite reverse;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .animate-marquee {
+  .animate-marquee,
+  .animate-voxel-drift-slow,
+  .animate-voxel-drift-med {
     animation: none;
   }
   *,

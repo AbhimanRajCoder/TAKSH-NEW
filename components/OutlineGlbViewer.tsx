@@ -185,14 +185,16 @@ export function OutlineGlbViewer({
       () => {}
     );
 
-    const clock = new THREE.Clock();
+    let lastTime = performance.now();
     const animate = () => {
       if (isDisposed || !isVisible) {
         rafId = 0;
         return;
       }
       rafId = requestAnimationFrame(animate);
-      const dt = Math.min(clock.getDelta(), 0.05);
+      const now = performance.now();
+      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
 
       if (!prefersReduced && rotateSpeed !== 0) {
         pivot.rotation.y += dt * rotateSpeed;
@@ -216,7 +218,7 @@ export function OutlineGlbViewer({
       ([entry]) => {
         isVisible = entry.isIntersecting;
         if (isVisible && rafId === 0 && !isDisposed) {
-          clock.getDelta();
+          lastTime = performance.now();
           animate();
         }
       },

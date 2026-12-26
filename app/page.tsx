@@ -1,18 +1,23 @@
 "use client";
 
-import { useState } from "react";
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowDown, ArrowUpRight, Info } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
-import { TakshashilaGlbCanvas } from "@/components/TakshashilaGlbCanvas";
 import { OutlineGlbViewer } from "@/components/OutlineGlbViewer";
-import { ManifestoScreen } from "@/components/ManifestoScreen";
+import { ManifestoFullscreen } from "@/components/ManifestoFullscreen";
+import { SmoothScroll } from "@/components/SmoothScroll";
 import { RegistrationModal } from "@/components/RegistrationModal";
 import { CompetitionModal } from "@/components/CompetitionModal";
 import { ColdAtmosphere } from "@/components/ColdAtmosphere";
 import { ColdMarqueeTicker } from "@/components/ColdMarqueeTicker";
 import { FaqAccordion } from "@/components/FaqAccordion";
+import { SevenSlabPillar } from "@/components/SevenSlabPillar";
+import { VoxelHeritageLayer } from "@/components/VoxelHeritageLayer";
+
+gsap.registerPlugin(ScrollTrigger);
 import {
   AGENDA_ITEMS,
   COMPETITIONS,
@@ -20,7 +25,6 @@ import {
   ECOSYSTEM_SPEAKERS,
   FAQ_ITEMS,
   FEATURED_SPEAKER,
-  MANIFESTO_STATS,
 } from "@/lib/taksh-data";
 
 const LOTUS_PALETTE = [
@@ -33,7 +37,6 @@ const LOTUS_PALETTE = [
 ];
 
 export default function HomePage() {
-  const [scrollY, setScrollY] = useState(0);
   const [activeSpeakerIdx, setActiveSpeakerIdx] = useState(0);
   const [registerOpen, setRegisterOpen] = useState(false);
   const [registerMode, setRegisterMode] = useState<"attendee" | "startup">(
@@ -41,21 +44,68 @@ export default function HomePage() {
   );
   const [registerTrack, setRegisterTrack] = useState("General Summit Pass");
   const [selectedComp, setSelectedComp] = useState<Competition | null>(null);
+  const [hideNav, setHideNav] = useState(false);
+
+  const heroSectionRef = useRef<HTMLElement>(null);
+  const heroContentRef = useRef<HTMLDivElement>(null);
+  const pillarProgressRef = useRef<number>(0);
+  const portalProgressRef = useRef<number>(0);
 
   useEffect(() => {
-    let rafId = 0;
-    const onScroll = () => {
-      cancelAnimationFrame(rafId);
-      rafId = requestAnimationFrame(() => {
-        setScrollY(Math.min(window.scrollY, 520));
-      });
-    };
+    const section = heroSectionRef.current;
+    if (!section) return;
 
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (prefersReduced) {
+      pillarProgressRef.current = 1;
+      portalProgressRef.current = 0;
+      return;
+    }
+
+    const ctx = gsap.context(() => {
+      ScrollTrigger.create({
+        trigger: section,
+        start: "top top",
+        end: "+=420%",
+        pin: true,
+        pinSpacing: true,
+        scrub: true,
+        anticipatePin: 1,
+        refreshPriority: 10,
+        invalidateOnRefresh: true,
+        onUpdate: (self) => {
+          // One-way latch for the 7-slab assembly (never un-builds on reverse scroll)
+          if (self.progress > pillarProgressRef.current) {
+            pillarProgressRef.current = self.progress;
+          }
+          // Live progress for the 80%->100% zoom transition into Section 2 (always zooms!)
+          portalProgressRef.current = Math.max(
+            0,
+            Math.min(1, (self.progress - 0.8) / 0.2)
+          );
+        },
+        onLeave: () => {
+          pillarProgressRef.current = 1;
+          portalProgressRef.current = 1;
+        },
+        onEnterBack: () => {
+          pillarProgressRef.current = 1;
+        },
+      });
+    }, section);
+
+    // Ensure child ScrollTriggers (ManifestoFullscreen) recalculate below the hero pin-spacer
+    const refreshId = window.requestAnimationFrame(() => {
+      ScrollTrigger.sort();
+      ScrollTrigger.refresh();
+    });
+
     return () => {
-      cancelAnimationFrame(rafId);
-      window.removeEventListener("scroll", onScroll);
+      window.cancelAnimationFrame(refreshId);
+      ctx.revert();
     };
   }, []);
 
@@ -68,136 +118,105 @@ export default function HomePage() {
     setRegisterOpen(true);
   };
 
-  const heroProgress = Math.min(1, scrollY / 340);
   const activeSpeaker =
     ECOSYSTEM_SPEAKERS[activeSpeakerIdx] ?? ECOSYSTEM_SPEAKERS[0];
 
   return (
     <div className="min-h-screen bg-[#EBF3F1] text-[#142B45] relative">
+      <SmoothScroll />
       <ColdAtmosphere />
-      <Navbar onRegister={() => openReg("attendee")} />
+      <Navbar hidden={hideNav} onRegister={() => openReg("attendee")} />
 
       {/* ============================================================
-          ACT 01 — THE ARRIVAL (Hero — Kept Clean & Iconic)
+          ACT 01 — THE ARRIVAL (Seven-Slab Scroll-Driven Pillar + Branding)
       ============================================================ */}
       <section
+        ref={heroSectionRef}
         id="arrival"
-        className="relative min-h-[116vh] w-full overflow-hidden bg-gradient-to-b from-[#C7E0E1] via-[#D7E9E9] to-[#EBF3F1] text-[#142B45] flex flex-col justify-between pt-20"
+        className="relative min-h-screen w-full overflow-hidden bg-gradient-to-b from-[#D2E3EB] via-[#E3EEF2] to-[#EFF4F6] text-[#132B45] flex items-center pt-20 pb-8"
       >
-        <div className="relative z-20 flex flex-col items-center justify-center px-6 text-center pt-10 sm:pt-14">
-          <div className="inline-flex items-center gap-2 mb-4 px-3.5 py-1 rounded-full bg-[#368B9E] text-[#EDF5FA] font-mono text-[10px] uppercase tracking-[0.18em] -rotate-2 sticker-cut">
-            <span>❄ TAKSH &apos;27</span>
-            <span>·</span>
-            <span>NST PUNE</span>
-          </div>
+        <VoxelHeritageLayer
+          progressRef={pillarProgressRef}
+          portalProgressRef={portalProgressRef}
+          heroContentRef={heroContentRef}
+        />
 
-          <div className="w-full max-w-[300px] sm:max-w-[420px] mb-5">
-            <Image
-              src="/logo/taksh-logo-dark.svg"
-              alt="TAKSH 2027"
-              width={1200}
-              height={420}
-              priority
-              className="w-full h-auto"
-            />
-          </div>
-
-          <h1 className="font-serif italic text-3xl sm:text-5xl font-normal tracking-[-0.01em] text-[#142B45]">
-            Ancient Roots. Future Founders.
-          </h1>
-
-          <p className="mt-3 font-mono text-[11px] sm:text-xs tracking-[0.2em] uppercase text-[#2B468B]">
-            29 January 2027 · Newton School of Technology, Pune
-          </p>
-
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
-            <button
-              type="button"
-              onClick={() => openReg("attendee")}
-              className="inline-flex items-center gap-2 rounded-full bg-[#142B45] hover:bg-[#368B9E] text-[#EBF3F1] text-xs sm:text-sm font-mono uppercase tracking-[0.14em] px-7 py-3 transition-colors cursor-pointer"
-            >
-              <span>Register now</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </button>
-            <a
-              href="#awakening"
-              className="inline-flex items-center gap-2 rounded-full border-2 border-[#142B45] hover:bg-[#142B45] hover:text-[#EBF3F1] text-[#142B45] text-xs sm:text-sm font-mono uppercase tracking-[0.14em] px-6 py-2.5 transition-colors"
-            >
-              <span>Enter</span>
-              <ArrowDown className="w-3.5 h-3.5" />
-            </a>
-          </div>
-        </div>
-
-        {/* 6-Layer Scroll-Linked Outline Takshashila */}
         <div
-          aria-hidden="true"
-          className="pointer-events-none relative z-10 w-full max-w-[1440px] mx-auto mt-4"
-          style={{ opacity: 0.9 + heroProgress * 0.1 }}
+          ref={heroContentRef}
+          className="relative z-20 w-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 grid lg:grid-cols-12 gap-10 lg:gap-20 xl:gap-28 items-center will-change-transform"
         >
-          <TakshashilaGlbCanvas scrollY={scrollY} />
-          <div className="absolute inset-x-0 bottom-0 h-16 sm:h-24 bg-gradient-to-t from-[#EBF3F1] via-[#EBF3F1]/75 to-transparent" />
+          {/* LEFT SIDE — Monumental Seven-Slab 3D Pillar */}
+          <div className="lg:col-span-6 w-full h-[56vh] sm:h-[64vh] lg:h-[90vh] relative order-2 lg:order-1">
+            <SevenSlabPillar progressRef={pillarProgressRef} />
+          </div>
+
+          {/* RIGHT SIDE — TAKSH 1.0 Event Branding */}
+          <div className="lg:col-span-6 flex justify-center lg:justify-end lg:pl-8 xl:pl-14 order-1 lg:order-2">
+            <div className="w-full max-w-xl flex flex-col items-center text-center">
+              {/* 1. Presents line */}
+              <p className="font-mono text-[11px] sm:text-xs font-bold uppercase tracking-[0.22em] text-[#368B9E] mb-4">
+                Newton School of Technology Presents
+              </p>
+
+              {/* 2. TAKSH 1.0 Logo */}
+              <div className="w-full max-w-[300px] sm:max-w-[440px] mb-4">
+                <Image
+                  src="/TAKSH_WEB_DESIGN_KIT/02_full_lockup_horizontal/lockup_transparent_black.svg"
+                  alt="TAKSH 1.0"
+                  width={1490}
+                  height={420}
+                  priority
+                  className="w-full h-auto block mx-auto"
+                />
+              </div>
+
+              {/* 3. Tagline */}
+              <h1 className="font-serif italic text-3xl sm:text-5xl font-normal tracking-[-0.01em] text-[#142B45] leading-tight">
+                The Art of Creating Tomorrow.
+              </h1>
+
+              {/* Full-width divider */}
+              <div className="w-full h-[2px] bg-[#142B45]/25 my-6" />
+
+              {/* 4 & 5. Event Details */}
+              <div className="space-y-1.5">
+                <p className="font-mono text-xs sm:text-sm font-bold tracking-[0.18em] uppercase text-[#142B45]">
+                  Flagship E-Summit <span className="text-[#368B9E] mx-1.5">|</span> Pune 2027
+                </p>
+                <p className="font-mono text-[11px] sm:text-xs tracking-[0.2em] uppercase text-[#2B468B]">
+                  January 2027 <span className="text-[#368B9E] mx-1.5">|</span> Pune
+                </p>
+              </div>
+
+              {/* 6 & 7. CTA Buttons */}
+              <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+                <button
+                  type="button"
+                  onClick={() => openReg("attendee")}
+                  className="inline-flex items-center gap-2 rounded-full bg-[#142B45] hover:bg-[#368B9E] text-[#EBF3F1] text-xs sm:text-sm font-mono font-bold uppercase tracking-[0.14em] px-7 py-3.5 transition-colors cursor-pointer"
+                >
+                  <span>Register Now</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </button>
+                <a
+                  href="#competitions"
+                  className="inline-flex items-center gap-2 rounded-full border-2 border-[#142B45] hover:bg-[#142B45] hover:text-[#EBF3F1] text-[#142B45] text-xs sm:text-sm font-mono font-bold uppercase tracking-[0.14em] px-7 py-3 transition-colors"
+                >
+                  <span>Explore Events</span>
+                  <ArrowDown className="w-3.5 h-3.5" />
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
+
+      {/* ============================================================
+          ACT 02 — "INDIA NEEDS FOUNDERS." -> Fullscreen Cinematic Video
+      ============================================================ */}
+      <ManifestoFullscreen onActiveChange={setHideNav} />
 
       <ColdMarqueeTicker />
-
-      {/* ============================================================
-          ACT 02 — THE AWAKENING (Snow-Paper Editorial Band)
-      ============================================================ */}
-      <section
-        id="awakening"
-        className="relative bg-[#EBF3F1] cold-riso-light py-20 sm:py-28 border-b-2 border-[#142B45]"
-      >
-        <div className="max-w-7xl mx-auto px-6 sm:px-10 space-y-16">
-          <div className="grid lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-5 space-y-6">
-              <span className="inline-block font-mono text-[11px] font-bold uppercase tracking-[0.18em] px-3 py-1 bg-[#A6EDFF] text-[#142B45] border-2 border-[#142B45]">
-                02 / THE AWAKENING · MANIFESTO
-              </span>
-
-              <blockquote className="font-serif italic text-2xl sm:text-3xl text-[#2B468B] leading-snug">
-                &ldquo;India has always been a land of ideas.
-                <br />
-                It&apos;s time to build what comes next.&rdquo;
-              </blockquote>
-
-              <h2 className="font-display text-4xl sm:text-5xl xl:text-[3.25rem] font-extrabold tracking-[-0.03em] leading-[0.95] text-[#142B45]">
-                INDIA NEEDS
-                <br />
-                <span className="text-[#368B9E]">FOUNDERS.</span>
-              </h2>
-
-              <p className="text-base sm:text-lg text-[#142B45]/80 max-w-xl leading-relaxed">
-                TAKSH brings together founders, investors, startups and aspiring
-                entrepreneurs to learn, compete, connect and build.
-              </p>
-            </div>
-
-            {/* Ornate Indian Cultural Screen playing TAKSH_2027_Cinematic.mp4 */}
-            <div className="lg:col-span-7">
-              <ManifestoScreen />
-            </div>
-          </div>
-
-          {/* Brutalist-Editorial Stat Strip (No SaaS Cards) */}
-          <div className="border-y-2 border-[#142B45] grid grid-cols-2 lg:grid-cols-4 divide-y-2 lg:divide-y-0 lg:divide-x-2 divide-[#142B45] bg-[#CFE5E5]/45">
-            {MANIFESTO_STATS.map((s) => (
-              <div key={s.label} className="p-6 sm:p-8 space-y-1">
-                <div className="font-display text-3xl sm:text-5xl font-extrabold text-[#142B45]">
-                  {s.value}
-                </div>
-                <div className="font-mono text-xs uppercase tracking-wider text-[#2B468B]">
-                  {s.label}
-                </div>
-              </div>
-            ))}
-          </div>
-          <p className="font-mono text-[10px] uppercase tracking-widest text-[#142B45]/60 -mt-10">
-            * Proposed event targets for TAKSH 2027.
-          </p>
-        </div>
-      </section>
 
       {/* ============================================================
           ACT 03 — SPEAKERS ("Learn from those who build.")
@@ -644,11 +663,11 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-6 sm:px-10 py-14 sm:py-16 grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
           <div className="space-y-4 lg:col-span-2">
             <Image
-              src="/logo/taksh-logo-frost.svg"
+              src="/TAKSH_WEB_DESIGN_KIT/02_full_lockup_horizontal/lockup_transparent_white.svg"
               alt="TAKSH 2027"
-              width={1200}
+              width={1490}
               height={420}
-              className="h-9 w-auto"
+              className="h-10 w-auto"
             />
             <p className="font-serif italic text-xl text-[#83BBD4]">
               Ancient Roots. Future Founders.

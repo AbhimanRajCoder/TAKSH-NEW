@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TAKSH 2027 — Color Palette & Brand Guide</title>
+  <style>
+    :root {
+      --bg-top: #d2e3eb;
+      --bg-mid: #e3eef2;
+      --bg-light: #eff4f6;
+      --celadon: #cfe5e5;
+      --navy: #132b45;
+      --basalt: #26323f;
+      --cobalt: #2b468b;
+      --teal: #368b9e;
+      --cyan: #a6edff;
+      --gold: #9e7c44;
+      --brass: #c2a060;
+      --ivory: #e8dac0;
+      --porcelain: #edf5fa;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", sans-serif;
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 35%, var(--bg-light) 100%);
+      color: var(--navy);
+      min-height: 100vh;
+      padding: 40px 20px 64px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    header {
+      border-bottom: 2px solid var(--navy);
+      padding-bottom: 28px;
+      margin-bottom: 40px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .eyebrow {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 5vw, 3.4rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 0.95;
+    }
+
+    .tagline {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: 1.25rem;
+      color: var(--cobalt);
+      margin-top: 8px;
+    }
+
+    .badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      background: var(--navy);
+      color: var(--porcelain);
+      padding: 8px 16px;
+      border-radius: 999px;
+    }
+
+    section {
+      margin-bottom: 44px;
+    }
+
+    h2 {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--navy);
+      border-left: 4px solid var(--gold);
+      padding-left: 12px;
+      margin-bottom: 18px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .swatch {
+      background: #f8fbfc;
+      border: 2px solid var(--navy);
+      box-shadow: 5px 5px 0 var(--navy);
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      overflow: hidden;
+    }
+
+    .swatch:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 7px 7px 0 var(--teal);
+    }
+
+    .color-box {
+      height: 112px;
+      width: 100%;
+      border-bottom: 2px solid var(--navy);
+      position: relative;
+    }
+
+    .copy-pill {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--navy);
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(19, 43, 69, 0.25);
+    }
+
+    .swatch-info {
+      padding: 14px 16px;
+    }
+
+    .swatch-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .swatch-role {
+      font-size: 12px;
+      color: var(--cobalt);
+      margin-bottom: 10px;
+    }
+
+    .swatch-meta {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid rgba(19, 43, 69, 0.14);
+      padding-top: 8px;
+      color: var(--basalt);
+    }
+
+    .ratio-bar {
+      display: flex;
+      height: 44px;
+      border: 2px solid var(--navy);
+      box-shadow: 5px 5px 0 var(--navy);
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .ratio-60 {
+      flex: 6;
+      background: linear-gradient(90deg, var(--bg-light), var(--bg-top));
+      display: flex;
+      align-items: center;
+      padding: 0 14px;
+      font-family: ui-monospace, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--navy);
+      border-right: 2px solid var(--navy);
+    }
+
+    .ratio-30 {
+      flex: 3;
+      background: var(--navy);
+      color: var(--porcelain);
+      display: flex;
+      align-items: center;
+      padding: 0 14px;
+      font-family: ui-monospace, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      border-right: 2px solid var(--navy);
+    }
+
+    .ratio-10 {
+      flex: 1;
+      background: linear-gradient(135deg, var(--gold), var(--brass));
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: ui-monospace, monospace;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .cards-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .info-card {
+      background: #f8fbfc;
+      border: 2px solid var(--navy);
+      padding: 20px 22px;
+      box-shadow: 5px 5px 0 var(--navy);
+    }
+
+    .info-card h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .info-card ul {
+      list-style: none;
+      font-size: 13.5px;
+      color: var(--basalt);
+    }
+
+    .info-card li {
+      padding: 4px 0;
+      border-bottom: 1px dashed rgba(19, 43, 69, 0.14);
+    }
+
+    .info-card li:last-child {
+      border-bottom: none;
+    }
+
+    footer {
+      border-top: 2px solid var(--navy);
+      padding-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--navy);
+    }
+
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--navy);
+      color: var(--cyan);
+      font-family: ui-monospace, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: 2px solid var(--cyan);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 20px;
+      }
+      .swatch, .info-card, .ratio-bar {
+        box-shadow: none;
+      }
+      .copy-pill {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <p class="eyebrow">Newton School of Technology · Pune</p>
+        <h1>TAKSH 2027</h1>
+        <p class="tagline">The Art of Creating Tomorrow.</p>
+      </div>
+      <div class="badge">Instagram &amp; Brand Palette · Click Any Swatch to Copy</div>
+    </header>
+
+    <section>
+      <h2>01 / Core Backgrounds — Frost &amp; Cold Paper</h2>
+      <div class="grid" id="group-bg"></div>
+    </section>
+
+    <section>
+      <h2>02 / Primary Dark &amp; Carved Stone</h2>
+      <div class="grid" id="group-dark"></div>
+    </section>
+
+    <section>
+      <h2>03 / Signature Accents — Heritage Gold &amp; Cold Pop</h2>
+      <div class="grid" id="group-accent"></div>
+    </section>
+
+    <section>
+      <h2>04 / Instagram 60–30–10 Formula</h2>
+      <div class="ratio-bar">
+        <div class="ratio-60">60% · #EFF4F6 → #D2E3EB</div>
+        <div class="ratio-30">30% · #132B45</div>
+        <div class="ratio-10">10% · Gold</div>
+      </div>
+      <div class="cards-2">
+        <div class="info-card">
+          <h3>Recommended Font Pairing</h3>
+          <ul>
+            <li><strong>Headlines / Display:</strong> Syne (Bold / ExtraBold)</li>
+            <li><strong>Taglines / Italic Quotes:</strong> Cormorant Garamond (Italic)</li>
+            <li><strong>Body Copy / Captions:</strong> Plus Jakarta Sans</li>
+            <li><strong>Dates / Tags / Numbers:</strong> JetBrains Mono (Uppercase)</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h3>Quick Post Recipes</h3>
+          <ul>
+            <li><strong>Light Announcement:</strong> #EFF4F6 bg + #132B45 text + #9E7C44 border</li>
+            <li><strong>Dark Spotlight:</strong> #132B45 bg + #EDF5FA text + #A6EDFF badge</li>
+            <li><strong>Bold Poster Band:</strong> #368B9E bg + #EDF5FA text + #C2A060 accent</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>TAKSH 2027 · Flagship E-Summit</span>
+      <span>Organised by Shark Sphere · 29 January 2027</span>
+    </footer>
+  </div>
+
+  <div id="toast">Copied!</div>
+
+  <script>
+    const PALETTE = {
+      bg: [
+        { name: "Glacial Sky", role: "Hero Top Sky", hex: "#D2E3EB", rgb: "210, 227, 235" },
+        { name: "Frost Mist", role: "Hero Mid Mist", hex: "#E3EEF2", rgb: "227, 238, 242" },
+        { name: "Snow Paper", role: "Light Post Canvas", hex: "#EFF4F6", rgb: "239, 244, 246" },
+        { name: "Celadon Mist", role: "Soft Card / Tint", hex: "#CFE5E5", rgb: "207, 229, 229" },
+      ],
+      dark: [
+        { name: "Himalayan Navy", role: "Primary Ink / Dark BG", hex: "#132B45", rgb: "19, 43, 69" },
+        { name: "Midnight Navy", role: "Deep Contrast / Footer", hex: "#142B45", rgb: "20, 43, 69" },
+        { name: "Carved Basalt", role: "Stone Slab Base", hex: "#26323F", rgb: "38, 50, 63" },
+        { name: "Glacier Cobalt", role: "Secondary Heading", hex: "#2B468B", rgb: "43, 70, 139" },
+      ],
+      accent: [
+        { name: "Winter Teal", role: "Bold Poster Band", hex: "#368B9E", rgb: "54, 139, 158" },
+        { name: "Ion Cyan", role: "Pop Badge / Active CTA", hex: "#A6EDFF", rgb: "166, 237, 255" },
+        { name: "Antique Gold", role: "Mandala / Hairline Trim", hex: "#9E7C44", rgb: "158, 124, 68" },
+        { name: "Champagne Brass", role: "Carved Lettering", hex: "#C2A060", rgb: "194, 160, 96" },
+        { name: "Weathered Ivory", role: "Engraved Highlight", hex: "#E8DAC0", rgb: "232, 218, 192" },
+        { name: "Porcelain White", role: "Text on Dark BG", hex: "#EDF5FA", rgb: "237, 245, 250" },
+      ],
+    };
+
+    const toast = document.getElementById("toast");
+    let toastTimer;
+
+    function copyHex(hex) {
+      navigator.clipboard?.writeText(hex);
+      toast.textContent = `Copied ${hex}`;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 1600);
+    }
+
+    function renderGroup(id, items) {
+      const container = document.getElementById(id);
+      container.innerHTML = items
+        .map(
+          (c) => `
+          <div class="swatch" onclick="copyHex('${c.hex}')" title="Click to copy ${c.hex}">
+            <div class="color-box" style="background: ${c.hex};">
+              <span class="copy-pill">Copy</span>
+            </div>
+            <div class="swatch-info">
+              <div class="swatch-name">${c.name}</div>
+              <div class="swatch-role">${c.role}</div>
+              <div class="swatch-meta">
+                <span><strong>${c.hex}</strong></span>
+                <span>RGB ${c.rgb}</span>
+              </div>
+            </div>
+          </div>`
+        )
+        .join("");
+    }
+
+    renderGroup("group-bg", PALETTE.bg);
+    renderGroup("group-dark", PALETTE.dark);
+    renderGroup("group-accent", PALETTE.accent);
+  </script>
+</body>
+</html>

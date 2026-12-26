@@ -1,0 +1,43 @@
+{
+  "brand": "TAKSH",
+  "logo": "Rounded Hex Portal Emblem + Chiseled TAKSH Wordmark (no top bar, no Devanagari)",
+  "palettes": {
+    "emerald_peach": {
+      "fg": "#F5C69E",
+      "bg": "#062D22"
+    },
+    "himalayan_frost": {
+      "fg": "#C2DDF2",
+      "bg": "#0C1722"
+    },
+    "ancient_copper": {
+      "fg": "#DF9664",
+      "bg": "#1A100C"
+    },
+    "imperial_heritage": {
+      "fg": "#EAD08B",
+      "bg": "#260911"
+    },
+    "cold_monument": {
+      "fg": "#E6E9EE",
+      "bg": "#141619"
+    },
+    "midnight_indigo": {
+      "fg": "#8CE0F5",
+      "bg": "#080E23"
+    },
+    "white": {
+      "fg": "#FFFFFF",
+      "bg": "#111111"
+    },
+    "black": {
+      "fg": "#111111",
+      "bg": "#F7F5F0"
+    }
+  },
+  "viewBoxes": {
+    "emblem": "0 0 512 512",
+    "lockup": "0 0 1490 420",
+    "wordmark": "390 92 1050 248"
+  }
+}

@@ -6,6 +6,7 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 
 interface NavbarProps {
   onRegister: () => void;
+  hidden?: boolean;
 }
 
 const NAV_LINKS = [
@@ -15,20 +16,31 @@ const NAV_LINKS = [
   { label: "Agenda", href: "#agenda" },
 ];
 
-export function Navbar({ onRegister }: NavbarProps) {
+export function Navbar({ onRegister, hidden = false }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="fixed top-4 left-0 right-0 z-40 px-4 sm:px-6 pointer-events-none">
-      <div className="max-w-5xl mx-auto rounded-full bg-[#EBF3F1]/92 backdrop-blur-md border-2 border-[#142B45] shadow-[4px_4px_0px_#142B45] px-4 sm:px-6 h-14 flex items-center justify-between gap-4 pointer-events-auto">
+    <header
+      aria-hidden={hidden}
+      className={`fixed top-4 left-0 right-0 z-40 px-4 sm:px-6 transition-all duration-300 ease-out ${
+        hidden
+          ? "-translate-y-24 opacity-0 pointer-events-none"
+          : "translate-y-0 opacity-100 pointer-events-none"
+      }`}
+    >
+      <div
+        className={`max-w-5xl mx-auto rounded-full bg-[#EBF3F1]/92 backdrop-blur-md border-2 border-[#142B45] shadow-[4px_4px_0px_#142B45] px-4 sm:px-6 h-14 flex items-center justify-between gap-4 ${
+          hidden ? "pointer-events-none" : "pointer-events-auto"
+        }`}
+      >
         <a href="#arrival" className="flex items-center gap-2 shrink-0">
           <Image
-            src="/logo/taksh-logo-dark.svg"
+            src="/TAKSH_WEB_DESIGN_KIT/02_full_lockup_horizontal/lockup_transparent_black.svg"
             alt="TAKSH"
-            width={1200}
+            width={1490}
             height={420}
             priority
-            className="h-6 w-auto"
+            className="h-7 w-auto"
           />
           <span className="font-mono text-[9px] font-bold uppercase tracking-[0.16em] rounded-full px-2 py-0.5 bg-[#A6EDFF] border border-[#142B45] text-[#142B45]">
             2027

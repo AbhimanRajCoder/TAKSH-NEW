@@ -33,18 +33,28 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "TAKSH 2027 — Ancient Roots. Future Founders.",
+  title: "TAKSH 2027",
   description:
     "TAKSH 2027 E-Summit · 29 January 2027 · Newton School of Technology, Pune. Organised by Shark Sphere.",
+  openGraph: {
+    title: "TAKSH 2027",
+    description:
+      "TAKSH 2027 E-Summit · 29 January 2027 · Newton School of Technology, Pune. Organised by Shark Sphere.",
+    images: ["/TAKSH_WEB_DESIGN_KIT/05_social_and_og/og-image-midnight-1200x630.png"],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${syne.variable} ${cormorant.variable} ${plusJakarta.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      suppressHydrationWarning
+      className={`${syne.variable} ${cormorant.variable} ${plusJakarta.variable} ${jetbrainsMono.variable} antialiased`}
     >
-      <body className="min-h-full bg-[#081321] text-[#EDF5FA] font-sans selection:bg-[#A6EDFF]/20 selection:text-[#A6EDFF]">
+      <body
+        suppressHydrationWarning
+        className="min-h-full bg-[#081321] text-[#EDF5FA] font-sans selection:bg-[#A6EDFF]/20 selection:text-[#A6EDFF]"
+      >
         {children}
       </body>
     </html>
