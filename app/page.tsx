@@ -247,7 +247,7 @@ export default function HomePage() {
                 to share unfiltered playbooks from zero to scale.
               </p>
             </div>
-            <div className="block lg:col-span-5 h-52 sm:h-72 lg:h-80 w-full">
+            <div className="hidden md:block lg:col-span-5 h-52 sm:h-72 lg:h-80 w-full">
               <OutlineGlbViewer
                 modelUrl="/models/fleur-de-lotus.glb"
                 solidMode
