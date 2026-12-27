@@ -329,10 +329,10 @@ export default function HomePage() {
           </div>
 
           {/* ASYMMETRIC EDITORIAL ROSTER — 6 SHARKSPHERE ECOSYSTEM SPEAKERS */}
-          <div className="grid lg:grid-cols-12 gap-8 items-start pt-4">
+          <div className="grid lg:grid-cols-12 gap-6 lg:gap-8 items-start pt-4 min-w-0 w-full">
             {/* Left: Active Speaker Spotlight Plate */}
-            <div className="lg:col-span-5 bg-[#EBF3F1] text-[#142B45] pop-box overflow-hidden">
-              <div className="relative h-80 sm:h-96 w-full bg-[#CFE5E5] border-b-2 border-[#142B45] overflow-hidden">
+            <div className="lg:col-span-5 min-w-0 w-full bg-[#EBF3F1] text-[#142B45] pop-box overflow-hidden">
+              <div className="relative h-72 sm:h-96 w-full bg-[#CFE5E5] border-b-2 border-[#142B45] overflow-hidden">
                 <Image
                   key={activeSpeaker.id}
                   src={activeSpeaker.photo}
@@ -341,19 +341,19 @@ export default function HomePage() {
                   sizes="(max-width: 1024px) 100vw, 42vw"
                   className="object-cover object-top"
                 />
-                <span className="absolute top-4 left-4 font-mono text-xs font-bold px-2.5 py-1 bg-[#142B45] text-[#A6EDFF]">
+                <span className="absolute top-3 left-3 sm:top-4 sm:left-4 font-mono text-xs font-bold px-2.5 py-1 bg-[#142B45] text-[#A6EDFF]">
                   0{activeSpeakerIdx + 2} /
                 </span>
-                <span className="absolute top-4 right-4 font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 bg-[#A6EDFF] border border-[#142B45] text-[#142B45]">
+                <span className="absolute top-3 right-3 sm:top-4 sm:right-4 font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 bg-[#A6EDFF] border border-[#142B45] text-[#142B45]">
                   {activeSpeaker.tag}
                 </span>
               </div>
 
-              <div className="p-6 sm:p-7 space-y-3">
-                <h3 className="font-display text-2xl sm:text-3xl font-extrabold leading-tight">
+              <div className="p-5 sm:p-7 space-y-2.5 sm:space-y-3 min-w-0">
+                <h3 className="font-display text-xl sm:text-3xl font-extrabold leading-tight break-words">
                   {activeSpeaker.name}
                 </h3>
-                <p className="font-mono text-[11px] uppercase tracking-wider text-[#2B468B]">
+                <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-[#2B468B] break-words">
                   {activeSpeaker.role} · {activeSpeaker.org}
                 </p>
                 <p className="text-sm text-[#142B45]/85 leading-relaxed">
@@ -363,7 +363,7 @@ export default function HomePage() {
             </div>
 
             {/* Right: Sleek Interactive Numbered Roster */}
-            <div className="lg:col-span-7 border-t-2 border-[#EDF5FA]/40 divide-y divide-[#EDF5FA]/25">
+            <div className="lg:col-span-7 min-w-0 w-full border-t-2 border-[#EDF5FA]/40 divide-y divide-[#EDF5FA]/25 overflow-hidden">
               {ECOSYSTEM_SPEAKERS.map((sp, idx) => {
                 const isActive = idx === activeSpeakerIdx;
                 return (
@@ -372,22 +372,22 @@ export default function HomePage() {
                     type="button"
                     onMouseEnter={() => setActiveSpeakerIdx(idx)}
                     onClick={() => setActiveSpeakerIdx(idx)}
-                    className={`w-full text-left py-4 px-4 sm:px-5 flex items-center justify-between gap-4 transition-all cursor-pointer ${
+                    className={`w-full max-w-full min-w-0 overflow-hidden text-left py-3.5 sm:py-4 px-3 sm:px-5 flex items-center justify-between gap-3 sm:gap-4 transition-all cursor-pointer ${
                       isActive
                         ? "bg-[#142B45] text-[#EDF5FA]"
                         : "hover:bg-[#142B45]/40 text-[#EDF5FA]"
                     }`}
                   >
-                    <div className="flex items-center gap-4 min-w-0">
+                    <div className="flex items-center gap-3 sm:gap-4 min-w-0 flex-1">
                       <span
-                        className={`font-mono text-xs font-bold shrink-0 ${
+                        className={`font-mono text-[11px] sm:text-xs font-bold shrink-0 ${
                           isActive ? "text-[#A6EDFF]" : "text-[#EDF5FA]/65"
                         }`}
                       >
                         0{idx + 2}
                       </span>
 
-                      <div className="relative w-12 h-12 rounded-full overflow-hidden border-2 border-[#A6EDFF]/60 shrink-0 bg-[#CFE5E5]">
+                      <div className="relative w-10 h-10 sm:w-12 sm:h-12 rounded-full overflow-hidden border-2 border-[#A6EDFF]/60 shrink-0 bg-[#CFE5E5]">
                         <Image
                           src={sp.photo}
                           alt={sp.name}
@@ -397,8 +397,8 @@ export default function HomePage() {
                         />
                       </div>
 
-                      <div className="min-w-0">
-                        <div className="font-display text-lg sm:text-xl font-bold truncate">
+                      <div className="min-w-0 flex-1">
+                        <div className="font-display text-base sm:text-xl font-bold truncate">
                           {sp.name}
                         </div>
                         <div className="font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-[#A6EDFF]/85 truncate">
