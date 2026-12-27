@@ -297,7 +297,8 @@ export function ManifestoFullscreen() {
           >
             <video
               ref={videoRef}
-              src="/taksh-manifesto%20copy.webm"
+              src="/taksh-manifesto-web/taksh-manifesto-720p.webm"
+              poster="/taksh-manifesto-web/poster-720p.jpg"
               loop
               muted
               playsInline

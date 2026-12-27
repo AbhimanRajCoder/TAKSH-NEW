@@ -198,7 +198,8 @@ export function ManifestoScreen() {
         >
           <video
             ref={inlineVideoRef}
-            src="/TAKSH_2027_Cinematic.mp4"
+            src="/taksh-manifesto-web/taksh-manifesto-720p.webm"
+            poster="/taksh-manifesto-web/poster-720p.jpg"
             autoPlay
             loop
             muted
@@ -253,7 +254,8 @@ export function ManifestoScreen() {
             >
               <video
                 ref={fullVideoRef}
-                src="/TAKSH_2027_Cinematic.mp4"
+                src="/taksh-manifesto-web/taksh-manifesto-720p.webm"
+            poster="/taksh-manifesto-web/poster-720p.jpg"
                 playsInline
                 onClick={togglePlay}
                 onTimeUpdate={() => {
