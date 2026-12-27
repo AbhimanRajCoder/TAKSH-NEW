@@ -247,7 +247,7 @@ export default function HomePage() {
                 to share unfiltered playbooks from zero to scale.
               </p>
             </div>
-            <div className="hidden md:block lg:col-span-5 h-64 sm:h-80">
+            <div className="block lg:col-span-5 h-52 sm:h-72 lg:h-80 w-full">
               <OutlineGlbViewer
                 modelUrl="/models/fleur-de-lotus.glb"
                 solidMode
@@ -649,10 +649,10 @@ export default function HomePage() {
           />
         </div>
 
-        {/* Bottom-left minimal rotating tinted lotus flower (desktop/tablet only) */}
+        {/* Bottom-left minimal rotating tinted lotus flower */}
         <div
           aria-hidden="true"
-          className="pointer-events-none hidden md:block absolute -bottom-20 -left-20 w-[360px] lg:w-[420px] aspect-square opacity-50"
+          className="pointer-events-none block absolute -bottom-10 -left-10 sm:-bottom-20 sm:-left-20 w-[180px] sm:w-[320px] lg:w-[420px] aspect-square opacity-35 sm:opacity-50"
         >
           <OutlineGlbViewer
             modelUrl="/models/fleur-de-lotus.glb"
