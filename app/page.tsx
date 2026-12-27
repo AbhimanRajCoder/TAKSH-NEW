@@ -139,27 +139,26 @@ export default function HomePage() {
       <section
         ref={heroSectionRef}
         id="arrival"
-        className="relative min-h-[100svh] w-full overflow-hidden bg-gradient-to-b from-[#D2E3EB] via-[#E3EEF2] to-[#EFF4F6] text-[#132B45] flex items-center pt-24 pb-12"
+        className="relative min-h-[100svh] w-full overflow-hidden cold-sky-bg text-[#1B2A5A] flex items-center pt-24 pb-12"
       >
-        <div className="hidden md:block">
-          <VoxelHeritageLayer
-            progressRef={pillarProgressRef}
-            portalProgressRef={portalProgressRef}
-            heroContentRef={heroContentRef}
-          />
-        </div>
-
         <div
           ref={heroContentRef}
           className="relative z-20 w-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 grid lg:grid-cols-12 gap-10 lg:gap-20 xl:gap-28 items-center will-change-transform"
         >
-          {/* LEFT SIDE — Monumental Seven-Slab 3D Pillar (Desktop/Tablet) */}
-          <div className="hidden md:block lg:col-span-6 w-full h-[64vh] lg:h-[90vh] relative order-2 lg:order-1">
-            <SevenSlabPillar progressRef={pillarProgressRef} />
+          {/* RIGHT SIDE — Monumental Seven-Slab 3D Pillar + Concentric Enamel Wheel */}
+          <div className="hidden md:flex lg:col-span-6 w-full h-[64vh] lg:h-[90vh] relative items-center justify-center order-2 lg:order-2">
+            <VoxelHeritageLayer
+              part="ring"
+              progressRef={pillarProgressRef}
+              portalProgressRef={portalProgressRef}
+            />
+            <div className="relative z-10 w-full h-full">
+              <SevenSlabPillar progressRef={pillarProgressRef} />
+            </div>
           </div>
 
-          {/* RIGHT SIDE — TAKSH 1.0 Event Branding */}
-          <div className="lg:col-span-6 flex justify-center lg:justify-end lg:pl-8 xl:pl-14 order-1 lg:order-2">
+          {/* LEFT SIDE — TAKSH 1.0 Event Branding */}
+          <div className="lg:col-span-6 flex justify-center lg:justify-start lg:pr-8 xl:pr-14 order-1 lg:order-1">
             <div className="w-full max-w-xl flex flex-col items-center text-center">
               {/* 1. Presents line */}
               <p className="font-mono text-[11px] sm:text-xs font-bold uppercase tracking-[0.22em] text-[#368B9E] mb-4">
@@ -554,7 +553,7 @@ export default function HomePage() {
       ============================================================ */}
       <section
         id="agenda"
-        className="relative bg-[#EBF3F1] cold-riso-light py-20 sm:py-28"
+        className="relative cold-sky-bg py-20 sm:py-28"
       >
         <div className="max-w-7xl mx-auto px-6 sm:px-10 space-y-20">
           {/* Clean Numbered Timetable Agenda with Suitari corner ornaments */}
@@ -634,7 +633,7 @@ export default function HomePage() {
       {/* ============================================================
           FULL-SCREEN FINALE — Pure White + Rotating Corner Rangoli
       ============================================================ */}
-      <section className="relative min-h-screen w-full bg-white text-[#142B45] border-y border-[#142B45]/12 overflow-hidden flex items-center justify-center">
+      <section className="relative min-h-screen w-full cold-sky-bg text-[#1B2A5A] border-y border-[#142B45]/12 overflow-hidden flex items-center justify-center">
         {/* Top-right minimal rotating cool enamel rangoli */}
         <div
           aria-hidden="true"
@@ -705,7 +704,7 @@ export default function HomePage() {
       {/* ============================================================
           FAQ SECTION
       ============================================================ */}
-      <section className="relative bg-[#EBF3F1] cold-riso-light py-20 sm:py-28">
+      <section className="relative cold-sky-bg py-20 sm:py-28">
         <div className="max-w-7xl mx-auto px-6 sm:px-10">
           <FaqAccordion items={FAQ_ITEMS} />
         </div>

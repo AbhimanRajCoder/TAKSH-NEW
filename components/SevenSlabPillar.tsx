@@ -574,7 +574,7 @@ function PillarScene({ progressRef, pointerRef }: PillarSceneProps) {
   });
 
   return (
-    <group ref={rootGroupRef} position={[0, 0.1, 0]}>
+    <group ref={rootGroupRef} position={[0, -0.35, 0]}>
       {SLAB_LABELS.map((entry, i) => (
         <group
           key={entry.title}
@@ -647,7 +647,7 @@ export function SevenSlabPillar({ progressRef }: SevenSlabPillarProps) {
       <Canvas
         frameloop={inView ? "always" : "never"}
         dpr={[1, 1.5]}
-        camera={{ position: [0, 0, 21], fov: 36 }}
+        camera={{ position: [0, 0, 28], fov: 36 }}
         gl={{
           antialias: true,
           alpha: true,

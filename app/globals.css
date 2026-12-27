@@ -34,6 +34,11 @@ section[id] {
   scroll-margin-top: 64px;
 }
 
+/* Soft icy-sky vertical gradient */
+.cold-sky-bg {
+  background: linear-gradient(180deg, #EBF2F8 0%, #D2E3F3 48%, #8EB6DF 100%);
+}
+
 /* Tactile risograph grain */
 .cold-riso-light {
   background-image: radial-gradient(rgba(20, 43, 69, 0.065) 1px, transparent 1px);

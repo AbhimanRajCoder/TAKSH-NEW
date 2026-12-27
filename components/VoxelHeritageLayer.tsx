@@ -1,13 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import Image from "next/image";
-import { Volume2, VolumeX } from "lucide-react";
 
 interface VoxelHeritageLayerProps {
   progressRef: React.MutableRefObject<number>;
   portalProgressRef?: React.MutableRefObject<number>;
   heroContentRef?: React.RefObject<HTMLDivElement | null>;
+  part?: "ring" | "hud";
 }
 
 function easeInOutCubic(t: number): number {
@@ -100,18 +100,14 @@ export function VoxelHeritageLayer({
   progressRef,
   portalProgressRef,
   heroContentRef,
+  part,
 }: VoxelHeritageLayerProps) {
   const ringRef = useRef<HTMLDivElement>(null);
   const readoutRef = useRef<HTMLSpanElement>(null);
   const barRef = useRef<HTMLDivElement>(null);
   const audioCtxRef = useRef<AudioContext | null>(null);
   const lastSlabRef = useRef(-1);
-  const [soundOn, setSoundOn] = useState(false);
   const soundOnRef = useRef(false);
-
-  useEffect(() => {
-    soundOnRef.current = soundOn;
-  }, [soundOn]);
 
   useEffect(() => {
     // Unlock Web Audio on first user gesture
@@ -183,6 +179,7 @@ export function VoxelHeritageLayer({
       if (slabPhase > 0.02 && activeSlab > lastSlabRef.current) {
         lastSlabRef.current = activeSlab;
         if (
+          part !== "ring" &&
           soundOnRef.current &&
           audioCtxRef.current &&
           audioCtxRef.current.state === "running"
@@ -215,61 +212,27 @@ export function VoxelHeritageLayer({
       window.removeEventListener("wheel", unlock);
       window.removeEventListener("keydown", unlock);
     };
-  }, [progressRef, portalProgressRef, heroContentRef]);
+  }, [progressRef, portalProgressRef, heroContentRef, part]);
 
-  return (
-    <div
-      aria-hidden="false"
-      className="pointer-events-none absolute inset-0 z-10 overflow-hidden"
-    >
-      {/* Giant cold-themed enamel wheel centered cleanly behind the 7-slab pillar */}
+  if (part === "ring") {
+    return (
       <div
         ref={ringRef}
-        className="absolute top-1/2 left-1/2 lg:left-[28%] w-[520px] sm:w-[680px] lg:w-[760px] aspect-square will-change-transform opacity-95"
-        style={{ transform: "translate(-50%, -50%)" }}
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/2 left-1/2 w-[min(78vh,680px)] aspect-square will-change-transform opacity-95 z-0"
+        style={{ transform: "translate3d(-50%, -50%, 0)" }}
       >
         <Image
           src="/TAKSH-Enamel-Ring-Cold.png"
           alt=""
           fill
-          sizes="(max-width: 640px) 520px, (max-width: 1024px) 700px, 820px"
+          sizes="(max-width: 640px) 520px, (max-width: 1024px) 640px, 740px"
           priority
           className="object-contain"
         />
       </div>
+    );
+  }
 
-      {/* Bottom assembly telemetry strip + sound toggle */}
-      <div className="absolute bottom-7 left-6 sm:left-10 right-6 sm:right-10 flex items-center justify-between gap-6 font-mono text-[10px] uppercase tracking-[0.22em] text-[#8A6730]">
-        <div className="flex items-center gap-3">
-          <span>Assembly</span>
-          <span ref={readoutRef} className="text-[#132B45] font-bold">
-            ALIGNING
-          </span>
-          <div className="hidden sm:block w-28 h-[2px] bg-[#9E7C44]/20 overflow-hidden">
-            <div
-              ref={barRef}
-              className="h-full w-full bg-gradient-to-r from-[#132B45] to-[#368B9E] origin-left"
-              style={{ transform: "scaleX(0.06)" }}
-            />
-          </div>
-        </div>
-
-        <button
-          type="button"
-          onClick={() => setSoundOn((prev) => !prev)}
-          className="pointer-events-auto inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#9E7C44]/40 bg-[#EFF4F6]/80 hover:border-[#132B45] text-[#132B45] transition-colors cursor-pointer"
-          aria-label={soundOn ? "Mute chime sound" : "Enable chime sound"}
-        >
-          {soundOn ? (
-            <Volume2 className="w-3.5 h-3.5 text-[#368B9E]" />
-          ) : (
-            <VolumeX className="w-3.5 h-3.5 text-[#8A6730]" />
-          )}
-          <span className="hidden sm:inline">{soundOn ? "Sound On" : "Muted"}</span>
-        </button>
-
-        <span className="text-[#132B45]">Scroll ↓</span>
-      </div>
-    </div>
-  );
+  return null;
 }
