@@ -218,11 +218,13 @@ export function ManifestoFullscreen({
   };
 
   const toggleFullscreen = async () => {
-    const box = playerBoxRef.current;
     const v = videoRef.current as
-      | (HTMLVideoElement & { webkitEnterFullscreen?: () => void })
+      | (HTMLVideoElement & {
+          requestFullscreen?: () => Promise<void>;
+          webkitEnterFullscreen?: () => void;
+        })
       | null;
-    if (!box || !v) return;
+    if (!v) return;
 
     try {
       const fsEl =
@@ -232,8 +234,8 @@ export function ManifestoFullscreen({
 
       if (fsEl) {
         await document.exitFullscreen();
-      } else if (box.requestFullscreen) {
-        await box.requestFullscreen();
+      } else if (v.requestFullscreen) {
+        await v.requestFullscreen();
         const orientation = screen.orientation as ScreenOrientation & {
           lock?: (o: string) => Promise<void>;
         };
