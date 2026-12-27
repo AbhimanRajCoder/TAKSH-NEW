@@ -46,7 +46,6 @@ export default function HomePage() {
   );
   const [registerTrack, setRegisterTrack] = useState("General Summit Pass");
   const [selectedComp, setSelectedComp] = useState<Competition | null>(null);
-  const [hideNav, setHideNav] = useState(false);
 
   const heroSectionRef = useRef<HTMLElement>(null);
   const heroContentRef = useRef<HTMLDivElement>(null);
@@ -60,8 +59,9 @@ export default function HomePage() {
     const prefersReduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
+    const isMobile = window.innerWidth < 768;
 
-    if (prefersReduced) {
+    if (prefersReduced || isMobile) {
       pillarProgressRef.current = 1;
       portalProgressRef.current = 0;
       return;
@@ -128,10 +128,10 @@ export default function HomePage() {
     ECOSYSTEM_SPEAKERS[activeSpeakerIdx] ?? ECOSYSTEM_SPEAKERS[0];
 
   return (
-    <div className="min-h-screen bg-[#EBF3F1] text-[#142B45] relative">
+    <div className="min-h-screen bg-[#EBF3F1] text-[#142B45] relative overflow-x-clip">
       <SmoothScroll />
       <ColdAtmosphere />
-      <Navbar hidden={hideNav} onRegister={() => openReg("attendee")} />
+      <Navbar onRegister={() => openReg("attendee")} />
 
       {/* ============================================================
           ACT 01 — THE ARRIVAL (Seven-Slab Scroll-Driven Pillar + Branding)
@@ -139,20 +139,22 @@ export default function HomePage() {
       <section
         ref={heroSectionRef}
         id="arrival"
-        className="relative min-h-screen w-full overflow-hidden bg-gradient-to-b from-[#D2E3EB] via-[#E3EEF2] to-[#EFF4F6] text-[#132B45] flex items-center pt-20 pb-8"
+        className="relative min-h-[100svh] w-full overflow-hidden bg-gradient-to-b from-[#D2E3EB] via-[#E3EEF2] to-[#EFF4F6] text-[#132B45] flex items-center pt-24 pb-12"
       >
-        <VoxelHeritageLayer
-          progressRef={pillarProgressRef}
-          portalProgressRef={portalProgressRef}
-          heroContentRef={heroContentRef}
-        />
+        <div className="hidden md:block">
+          <VoxelHeritageLayer
+            progressRef={pillarProgressRef}
+            portalProgressRef={portalProgressRef}
+            heroContentRef={heroContentRef}
+          />
+        </div>
 
         <div
           ref={heroContentRef}
           className="relative z-20 w-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 grid lg:grid-cols-12 gap-10 lg:gap-20 xl:gap-28 items-center will-change-transform"
         >
-          {/* LEFT SIDE — Monumental Seven-Slab 3D Pillar */}
-          <div className="lg:col-span-6 w-full h-[56vh] sm:h-[64vh] lg:h-[90vh] relative order-2 lg:order-1">
+          {/* LEFT SIDE — Monumental Seven-Slab 3D Pillar (Desktop/Tablet) */}
+          <div className="hidden md:block lg:col-span-6 w-full h-[64vh] lg:h-[90vh] relative order-2 lg:order-1">
             <SevenSlabPillar progressRef={pillarProgressRef} />
           </div>
 
@@ -165,7 +167,7 @@ export default function HomePage() {
               </p>
 
               {/* 2. TAKSH 1.0 Logo */}
-              <div className="w-full max-w-[300px] sm:max-w-[440px] mb-4">
+              <div className="w-full max-w-[240px] sm:max-w-[440px] mb-4">
                 <Image
                   src="/TAKSH_WEB_DESIGN_KIT/02_full_lockup_horizontal/lockup_transparent_black.svg"
                   alt="TAKSH 1.0"
@@ -220,7 +222,7 @@ export default function HomePage() {
       {/* ============================================================
           ACT 02 — "INDIA NEEDS FOUNDERS." -> Fullscreen Cinematic Video
       ============================================================ */}
-      <ManifestoFullscreen onActiveChange={setHideNav} />
+      <ManifestoFullscreen />
 
       <ColdMarqueeTicker />
 
@@ -234,8 +236,8 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-6 sm:px-10 space-y-12">
           <div className="grid lg:grid-cols-12 gap-8 items-end">
             <div className="lg:col-span-7 space-y-4">
-              <span className="inline-block font-mono text-[11px] font-bold uppercase tracking-[0.18em] px-3 py-1 bg-[#142B45] text-[#A6EDFF] -rotate-1 sticker-cut">
-                03 / SPEAKERS · SHARKSPHERE ECOSYSTEM
+              <span className="inline-block font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.14em] sm:tracking-[0.18em] px-3 py-1 bg-[#142B45] text-[#A6EDFF] -rotate-1 sticker-cut">
+                03 / SPEAKERS · SHARKSPHERE
               </span>
               <h2 className="font-display text-4xl sm:text-6xl font-extrabold tracking-[-0.03em] leading-[0.95]">
                 Learn from those who build.
@@ -245,7 +247,7 @@ export default function HomePage() {
                 to share unfiltered playbooks from zero to scale.
               </p>
             </div>
-            <div className="lg:col-span-5 h-64 sm:h-80">
+            <div className="hidden md:block lg:col-span-5 h-64 sm:h-80">
               <OutlineGlbViewer
                 modelUrl="/models/fleur-de-lotus.glb"
                 solidMode
@@ -258,7 +260,7 @@ export default function HomePage() {
           </div>
 
           {/* ULTRA-HIGHLIGHTED HEADLINER — AMAN GUPTA */}
-          <div className="relative bg-[#142B45] text-[#EDF5FA] border-2 border-[#EDF5FA] shadow-[10px_10px_0px_#A6EDFF] overflow-hidden">
+          <div className="relative bg-[#142B45] text-[#EDF5FA] border-2 border-[#EDF5FA] shadow-[6px_6px_0px_#A6EDFF] sm:shadow-[10px_10px_0px_#A6EDFF] overflow-hidden">
             {/* Oversized Watermark */}
             <span
               aria-hidden="true"
@@ -273,16 +275,17 @@ export default function HomePage() {
                   src={FEATURED_SPEAKER.photo}
                   alt={FEATURED_SPEAKER.name}
                   fill
+                  sizes="(max-width: 1024px) 100vw, 42vw"
                   priority
                   className="object-cover object-top"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#142B45] via-transparent to-transparent opacity-60" />
-                <div className="absolute top-5 left-5 inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#A6EDFF] text-[#142B45] font-mono text-[11px] font-bold uppercase tracking-[0.18em] -rotate-2 sticker-cut-ink">
+                <div className="absolute bottom-4 left-4 inline-flex items-center gap-2 px-3 py-1.5 bg-[#A6EDFF] text-[#142B45] font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] -rotate-1 sticker-cut-ink">
                   ★ {FEATURED_SPEAKER.tag}
                 </div>
               </div>
 
-              <div className="lg:col-span-7 p-8 sm:p-12 flex flex-col justify-between gap-8 relative z-10">
+              <div className="lg:col-span-7 p-6 sm:p-12 flex flex-col justify-between gap-8 relative z-10">
                 <div className="space-y-4">
                   <div className="flex flex-wrap items-center gap-3">
                     <span className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#A6EDFF]">
@@ -293,7 +296,7 @@ export default function HomePage() {
                     </span>
                   </div>
 
-                  <h3 className="font-display text-5xl sm:text-7xl font-extrabold tracking-[-0.04em] leading-[0.9] text-[#EDF5FA]">
+                  <h3 className="font-display text-4xl sm:text-7xl font-extrabold tracking-[-0.04em] leading-[0.9] text-[#EDF5FA]">
                     AMAN
                     <br />
                     <span className="text-[#A6EDFF]">GUPTA</span>
@@ -335,6 +338,7 @@ export default function HomePage() {
                   src={activeSpeaker.photo}
                   alt={activeSpeaker.name}
                   fill
+                  sizes="(max-width: 1024px) 100vw, 42vw"
                   className="object-cover object-top"
                 />
                 <span className="absolute top-4 left-4 font-mono text-xs font-bold px-2.5 py-1 bg-[#142B45] text-[#A6EDFF]">
@@ -388,6 +392,7 @@ export default function HomePage() {
                           src={sp.photo}
                           alt={sp.name}
                           fill
+                          sizes="48px"
                           className="object-cover object-top"
                         />
                       </div>
@@ -439,8 +444,8 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-6 sm:px-10 space-y-12">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div className="space-y-3">
-              <span className="inline-block font-mono text-[11px] font-bold uppercase tracking-[0.18em] px-3 py-1 bg-[#142B45] text-[#EDF5FA]">
-                04 / THE ARENA · 02 NATIONAL COMPETITIONS
+              <span className="inline-block font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.14em] sm:tracking-[0.18em] px-3 py-1 bg-[#142B45] text-[#EDF5FA]">
+                04 / THE ARENA · 02 COMPETITIONS
               </span>
               <h2 className="font-display text-4xl sm:text-6xl font-extrabold tracking-[-0.03em] text-[#142B45]">
                 Ideas are meant to be tested.
@@ -470,9 +475,9 @@ export default function HomePage() {
             {COMPETITIONS.map((comp) => (
               <article
                 key={comp.id}
-                className="bg-[#EBF3F1] pop-box-teal grid lg:grid-cols-12 items-center overflow-hidden"
+                className="bg-[#EBF3F1] pop-box-teal grid lg:grid-cols-12 items-center overflow-hidden min-w-0"
               >
-                <div className="lg:col-span-3 relative h-64 sm:h-72 lg:h-64 bg-[#CFE5E5]/60 border-b-2 lg:border-b-0 lg:border-r-2 border-[#142B45] overflow-hidden">
+                <div className="lg:col-span-3 min-w-0 relative aspect-[4/5] lg:aspect-auto lg:h-64 bg-[#CFE5E5]/60 border-b-2 lg:border-b-0 lg:border-r-2 border-[#142B45] overflow-hidden">
                   <Image
                     src={comp.posterUrl}
                     alt={`${comp.name} poster`}
@@ -482,30 +487,30 @@ export default function HomePage() {
                   />
                 </div>
 
-                <div className="lg:col-span-6 p-6 sm:p-8 space-y-3">
-                  <div className="flex flex-wrap items-center gap-3">
-                    <span className="font-mono text-[11px] uppercase tracking-wider text-[#368B9E] font-bold">
+                <div className="lg:col-span-6 min-w-0 p-5 sm:p-8 space-y-3">
+                  <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+                    <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-[#368B9E] font-bold">
                       {comp.index}
                     </span>
                     <span className="font-mono text-xs font-bold px-2.5 py-0.5 bg-[#A6EDFF] border border-[#142B45] text-[#142B45]">
                       {comp.prize}
                     </span>
                   </div>
-                  <h3 className="font-display text-3xl sm:text-4xl font-extrabold text-[#142B45]">
+                  <h3 className="font-display text-2xl sm:text-4xl font-extrabold text-[#142B45] break-words">
                     {comp.name}
                   </h3>
-                  <p className="font-serif italic text-xl text-[#2B468B]">
+                  <p className="font-serif italic text-lg sm:text-xl text-[#2B468B]">
                     {comp.tagline}
                   </p>
                   <p className="text-sm text-[#142B45]/80">{comp.summary}</p>
                 </div>
 
-                <div className="lg:col-span-3 p-6 sm:p-8 border-t-2 lg:border-t-0 lg:border-l-2 border-[#142B45] flex flex-col justify-between gap-4 bg-[#EBF3F1]">
-                  <div className="space-y-1.5">
+                <div className="lg:col-span-3 min-w-0 p-5 sm:p-8 border-t-2 lg:border-t-0 lg:border-l-2 border-[#142B45] flex flex-col justify-between gap-4 bg-[#EBF3F1]">
+                  <div className="space-y-2">
                     {comp.rounds.map((r) => (
                       <div
                         key={r.step}
-                        className="flex items-center justify-between text-xs border-b border-[#142B45]/15 pb-1"
+                        className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 text-xs border-b border-[#142B45]/15 pb-1.5"
                       >
                         <span className="font-medium">
                           <span className="font-mono text-[#368B9E] mr-1">
@@ -513,7 +518,7 @@ export default function HomePage() {
                           </span>
                           {r.title}
                         </span>
-                        <span className="font-mono text-[10px] uppercase text-[#2B468B]">
+                        <span className="font-mono text-[10px] uppercase text-[#2B468B] shrink-0">
                           {r.format}
                         </span>
                       </div>
@@ -553,11 +558,11 @@ export default function HomePage() {
       >
         <div className="max-w-7xl mx-auto px-6 sm:px-10 space-y-20">
           {/* Clean Numbered Timetable Agenda with Suitari corner ornaments */}
-          <div className="relative bg-[#CFE5E5]/55 pop-box-teal p-7 sm:p-11 overflow-visible">
+          <div className="relative bg-[#CFE5E5]/55 pop-box-teal p-6 sm:p-14 overflow-visible">
             {/* Top-left corner Suitari */}
             <div
               aria-hidden="true"
-              className="pointer-events-none hidden md:block absolute -top-16 -left-16 w-48 h-48 z-30 -rotate-12"
+              className="pointer-events-none hidden md:block absolute -top-24 -left-24 w-44 h-44 z-30 -rotate-12"
             >
               <OutlineGlbViewer
                 modelUrl="/models/taksh-tutari.glb"
@@ -573,7 +578,7 @@ export default function HomePage() {
             {/* Bottom-right corner Suitari (mirrored) */}
             <div
               aria-hidden="true"
-              className="pointer-events-none hidden md:block absolute -bottom-16 -right-16 w-48 h-48 z-30 rotate-[168deg]"
+              className="pointer-events-none hidden md:block absolute -bottom-24 -right-24 w-44 h-44 z-30 rotate-[168deg]"
             >
               <OutlineGlbViewer
                 modelUrl="/models/taksh-tutari.glb"
@@ -633,21 +638,21 @@ export default function HomePage() {
         {/* Top-right minimal rotating cool enamel rangoli */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-24 -right-24 sm:-top-32 sm:-right-32 w-[260px] sm:w-[360px] lg:w-[440px] aspect-square opacity-35 animate-[spin_60s_linear_infinite]"
+          className="pointer-events-none absolute -top-20 -right-20 sm:-top-32 sm:-right-32 w-[200px] sm:w-[360px] lg:w-[440px] aspect-square opacity-20 sm:opacity-35 animate-[spin_60s_linear_infinite]"
         >
           <Image
             src="/TAKSH-Rangoli-WhiteBG.png"
             alt=""
             fill
-            sizes="(max-width: 640px) 260px, (max-width: 1024px) 360px, 440px"
+            sizes="(max-width: 640px) 200px, (max-width: 1024px) 360px, 440px"
             className="object-contain"
           />
         </div>
 
-        {/* Bottom-left minimal rotating tinted lotus flower */}
+        {/* Bottom-left minimal rotating tinted lotus flower (desktop/tablet only) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -bottom-16 -left-16 sm:-bottom-20 sm:-left-20 w-[260px] sm:w-[360px] lg:w-[420px] aspect-square opacity-50"
+          className="pointer-events-none hidden md:block absolute -bottom-20 -left-20 w-[360px] lg:w-[420px] aspect-square opacity-50"
         >
           <OutlineGlbViewer
             modelUrl="/models/fleur-de-lotus.glb"
@@ -667,7 +672,7 @@ export default function HomePage() {
             <p className="font-serif italic font-normal text-4xl sm:text-6xl lg:text-7xl tracking-[-0.01em] text-[#2B468B] leading-[1.02]">
               Built in India.
             </p>
-            <h2 className="font-display font-extrabold text-5xl sm:text-7xl lg:text-[6.2rem] tracking-[-0.04em] text-[#142B45] leading-[0.92]">
+            <h2 className="font-display font-extrabold text-4xl sm:text-7xl lg:text-[6.2rem] tracking-[-0.04em] text-[#142B45] leading-[0.92]">
               Shaping Tomorrow<span className="text-[#368B9E]">.</span>
             </h2>
           </div>

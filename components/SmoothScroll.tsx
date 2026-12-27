@@ -18,7 +18,9 @@ export function SmoothScroll() {
     const prefersReduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
-    if (prefersReduced) return;
+    const isTouchOrMobile =
+      window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 1024;
+    if (prefersReduced || isTouchOrMobile) return;
 
     const lenis = new Lenis({
       duration: 0.9,

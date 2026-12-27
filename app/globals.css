@@ -19,6 +19,11 @@
   --font-mono: var(--font-jetbrains-mono), monospace;
 }
 
+html,
+body {
+  overflow-x: clip;
+}
+
 html {
   /* Lenis handles smooth scrolling; CSS scroll-behavior: smooth breaks Lenis & ScrollTrigger */
   background-color: var(--cold-mist);

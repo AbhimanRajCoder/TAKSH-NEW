@@ -105,7 +105,7 @@ export const COMPETITIONS: Competition[] = [
     prize: "₹1,00,000",
     summary:
       "Identify a real-world problem and develop a viable, scalable startup idea from zero to pitch-ready.",
-    posterUrl: "/posters/venture-forge.png",
+    posterUrl: "/posters/venture-forge.webp",
     rounds: [
       { step: "01", title: "Idea submission", format: "Online" },
       { step: "02", title: "Venture presentation", format: "Online" },
@@ -125,7 +125,7 @@ export const COMPETITIONS: Competition[] = [
     prize: "₹40,000",
     summary:
       "Craft an unforgettable positioning, go-to-market campaign, and market narrative for a breakthrough product.",
-    posterUrl: "/posters/brand-storm.png",
+    posterUrl: "/posters/brand-storm.webp",
     rounds: [
       { step: "01", title: "Campaign concept", format: "Online" },
       { step: "02", title: "GTM & creative pitch", format: "Online" },

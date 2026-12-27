@@ -225,7 +225,7 @@ export function VoxelHeritageLayer({
       {/* Giant cold-themed enamel wheel centered cleanly behind the 7-slab pillar */}
       <div
         ref={ringRef}
-        className="absolute top-1/2 left-1/2 lg:left-[26%] w-[520px] sm:w-[700px] lg:w-[820px] aspect-square will-change-transform opacity-95"
+        className="absolute top-1/2 left-1/2 lg:left-[28%] w-[520px] sm:w-[680px] lg:w-[760px] aspect-square will-change-transform opacity-95"
         style={{ transform: "translate(-50%, -50%)" }}
       >
         <Image

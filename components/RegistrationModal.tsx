@@ -34,11 +34,11 @@ export function RegistrationModal({
       aria-modal="true"
       aria-label="Register for TAKSH 2027"
     >
-      <div className="relative w-full max-w-lg cold-glass rounded-3xl p-6 sm:p-8 border border-[#A6EDFF]/25 shadow-2xl text-[#EDF5FA]">
+      <div className="relative w-full max-w-lg max-h-[90svh] overflow-y-auto cold-glass rounded-3xl p-6 sm:p-8 border border-[#A6EDFF]/25 shadow-2xl text-[#EDF5FA]">
         <button
           type="button"
           onClick={handleClose}
-          className="absolute top-5 right-5 p-2 rounded-full border border-[#304D78] text-[#83BBD4] hover:text-[#A6EDFF] hover:border-[#A6EDFF] transition-colors cursor-pointer"
+          className="absolute top-4 right-4 inline-flex items-center justify-center w-10 h-10 rounded-full border border-[#304D78] text-[#83BBD4] hover:text-[#A6EDFF] hover:border-[#A6EDFF] transition-colors cursor-pointer"
           aria-label="Close modal"
         >
           <X className="w-4 h-4" />
@@ -93,19 +93,19 @@ export function RegistrationModal({
                     ? "Full Name"
                     : "Founder / Startup Name"
                 }
-                className="w-full rounded-xl bg-[#081321]/75 border border-[#304D78] focus:border-[#A6EDFF] focus:outline-none px-4 py-2.5 text-sm text-[#EDF5FA] placeholder:text-[#83BBD4]/50"
+                className="w-full rounded-xl bg-[#081321]/75 border border-[#304D78] focus:border-[#A6EDFF] focus:outline-none px-4 py-3 text-base sm:text-sm text-[#EDF5FA] placeholder:text-[#83BBD4]/50"
               />
               <div className="grid sm:grid-cols-2 gap-3">
                 <input
                   required
                   type="email"
                   placeholder="Email Address"
-                  className="w-full rounded-xl bg-[#081321]/75 border border-[#304D78] focus:border-[#A6EDFF] focus:outline-none px-4 py-2.5 text-sm text-[#EDF5FA] placeholder:text-[#83BBD4]/50"
+                  className="w-full rounded-xl bg-[#081321]/75 border border-[#304D78] focus:border-[#A6EDFF] focus:outline-none px-4 py-3 text-base sm:text-sm text-[#EDF5FA] placeholder:text-[#83BBD4]/50"
                 />
                 <select
                   value={track}
                   onChange={(e) => setTrack(e.target.value)}
-                  className="w-full rounded-xl bg-[#081321]/90 border border-[#304D78] focus:border-[#A6EDFF] focus:outline-none px-3 py-2.5 text-sm text-[#EDF5FA]"
+                  className="w-full rounded-xl bg-[#081321]/90 border border-[#304D78] focus:border-[#A6EDFF] focus:outline-none px-3 py-3 text-base sm:text-sm text-[#EDF5FA]"
                 >
                   {mode === "attendee" ? (
                     <>
@@ -137,7 +137,7 @@ export function RegistrationModal({
                     ? "Institution / Organisation"
                     : "One-line Venture Summary"
                 }
-                className="w-full rounded-xl bg-[#081321]/75 border border-[#304D78] focus:border-[#A6EDFF] focus:outline-none px-4 py-2.5 text-sm text-[#EDF5FA] placeholder:text-[#83BBD4]/50"
+                className="w-full rounded-xl bg-[#081321]/75 border border-[#304D78] focus:border-[#A6EDFF] focus:outline-none px-4 py-3 text-base sm:text-sm text-[#EDF5FA] placeholder:text-[#83BBD4]/50"
               />
               <button
                 type="submit"

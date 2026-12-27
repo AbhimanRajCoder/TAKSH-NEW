@@ -9,7 +9,8 @@ export function ColdAtmosphere() {
     const prefersReduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
-    if (prefersReduced) return;
+    const isMobile = window.innerWidth < 768;
+    if (prefersReduced || isMobile) return;
 
     const canvas = canvasRef.current;
     if (!canvas) return;
