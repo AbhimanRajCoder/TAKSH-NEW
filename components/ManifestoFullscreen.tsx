@@ -236,12 +236,6 @@ export function ManifestoFullscreen({
         await document.exitFullscreen();
       } else if (v.requestFullscreen) {
         await v.requestFullscreen();
-        const orientation = screen.orientation as ScreenOrientation & {
-          lock?: (o: string) => Promise<void>;
-        };
-        if (orientation?.lock) {
-          orientation.lock("landscape").catch(() => {});
-        }
       } else if (v.webkitEnterFullscreen) {
         v.webkitEnterFullscreen();
       }
@@ -311,17 +305,9 @@ export function ManifestoFullscreen({
       >
         <div
           ref={playerBoxRef}
-          className={`flex flex-col justify-center w-full h-full ${
-            isFullscreen ? "bg-[#081321] w-screen h-screen" : "space-y-4 md:space-y-0"
-          }`}
+          className="flex flex-col justify-center w-full h-full space-y-4 md:space-y-0"
         >
-          <div
-            className={`relative w-full overflow-hidden bg-[#081321] ${
-              isFullscreen
-                ? "flex-1 flex items-center justify-center"
-                : "aspect-video md:aspect-auto md:h-full border-2 border-[#142B45] shadow-[6px_6px_0px_#368B9E] md:border-0 md:shadow-none"
-            }`}
-          >
+          <div className="relative w-full overflow-hidden bg-[#081321] aspect-video md:aspect-auto md:h-full border-2 border-[#142B45] shadow-[6px_6px_0px_#368B9E] md:border-0 md:shadow-none">
             <video
               ref={videoRef}
               src="/taksh-manifesto-web/taksh-manifesto-720p.webm"
@@ -426,7 +412,10 @@ export function ManifestoFullscreen({
 
             <button
               type="button"
-              onClick={toggleFullscreen}
+              onClick={(e) => {
+                e.stopPropagation();
+                toggleFullscreen();
+              }}
               className="inline-flex items-center justify-center w-9 h-9 rounded-full border border-[#A6EDFF]/40 hover:border-[#A6EDFF] text-[#EDF5FA] transition-colors cursor-pointer shrink-0"
               aria-label={isFullscreen ? "Exit fullscreen" : "Enter fullscreen"}
             >
