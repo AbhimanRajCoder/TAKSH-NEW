@@ -14,7 +14,13 @@ function formatTime(seconds: number): string {
   return `${mins}:${secs < 10 ? "0" : ""}${secs}`;
 }
 
-export function ManifestoFullscreen() {
+interface ManifestoFullscreenProps {
+  onActiveChange?: (active: boolean) => void;
+}
+
+export function ManifestoFullscreen({
+  onActiveChange,
+}: ManifestoFullscreenProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const zoomStageRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLDivElement>(null);
@@ -24,6 +30,7 @@ export function ManifestoFullscreen() {
   const isSeekingRef = useRef(false);
   const videoVisibleRef = useRef(false);
   const userPausedRef = useRef(false);
+  const isFullscreenRef = useRef(false);
 
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(true);
@@ -43,7 +50,10 @@ export function ManifestoFullscreen() {
         document.fullscreenElement ||
         (document as unknown as { webkitFullscreenElement?: Element })
           .webkitFullscreenElement;
-      setIsFullscreen(Boolean(fsEl));
+      const active = Boolean(fsEl);
+      isFullscreenRef.current = active;
+      setIsFullscreen(active);
+      if (active) onActiveChange?.(true);
     };
 
     document.addEventListener("fullscreenchange", onFsChange);
@@ -52,7 +62,7 @@ export function ManifestoFullscreen() {
       document.removeEventListener("fullscreenchange", onFsChange);
       document.removeEventListener("webkitfullscreenchange", onFsChange);
     };
-  }, []);
+  }, [onActiveChange]);
 
   // Desktop-only pinned GSAP choreography (>= 768px)
   useEffect(() => {
@@ -112,6 +122,7 @@ export function ManifestoFullscreen() {
           refreshPriority: 5,
           invalidateOnRefresh: true,
           onUpdate: (self) => {
+            if (isFullscreenRef.current) return;
             const isVideoOnScreen = self.progress >= 0.48 && self.progress < 0.995;
             if (isVideoOnScreen && !videoVisibleRef.current) {
               videoVisibleRef.current = true;
@@ -123,7 +134,12 @@ export function ManifestoFullscreen() {
               pauseVideo();
             }
           },
+          onEnter: () => {
+            onActiveChange?.(true);
+          },
           onEnterBack: (self) => {
+            onActiveChange?.(true);
+            if (isFullscreenRef.current) return;
             if (self.progress >= 0.48 && self.progress < 0.995) {
               videoVisibleRef.current = true;
               if (!userPausedRef.current) {
@@ -133,8 +149,14 @@ export function ManifestoFullscreen() {
               pauseVideo();
             }
           },
-          onLeave: () => pauseVideo(),
+          onLeave: () => {
+            if (isFullscreenRef.current) return;
+            onActiveChange?.(false);
+            pauseVideo();
+          },
           onLeaveBack: () => {
+            if (isFullscreenRef.current) return;
+            onActiveChange?.(false);
             userPausedRef.current = false;
             pauseVideo();
           },
@@ -168,8 +190,11 @@ export function ManifestoFullscreen() {
       tl.to(videoWrap, { opacity: 1, duration: 0.2 });
     }, section);
 
-    return () => ctx.revert();
-  }, []);
+    return () => {
+      onActiveChange?.(false);
+      ctx.revert();
+    };
+  }, [onActiveChange]);
 
   const togglePlay = () => {
     const v = videoRef.current;

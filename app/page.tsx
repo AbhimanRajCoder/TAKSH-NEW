@@ -46,6 +46,7 @@ export default function HomePage() {
   );
   const [registerTrack, setRegisterTrack] = useState("General Summit Pass");
   const [selectedComp, setSelectedComp] = useState<Competition | null>(null);
+  const [hideNav, setHideNav] = useState(false);
 
   const heroSectionRef = useRef<HTMLElement>(null);
   const heroContentRef = useRef<HTMLDivElement>(null);
@@ -103,14 +104,19 @@ export default function HomePage() {
       });
     }, section);
 
-    // Ensure child ScrollTriggers (ManifestoFullscreen) recalculate below the hero pin-spacer
-    const refreshId = window.requestAnimationFrame(() => {
+    // Ensure child ScrollTriggers recalculate reliably even on cached loads / back-navigation
+    const handleRefresh = () => {
       ScrollTrigger.sort();
       ScrollTrigger.refresh();
-    });
+    };
+    const refreshId = window.requestAnimationFrame(handleRefresh);
+    const timerId = window.setTimeout(handleRefresh, 300);
+    window.addEventListener("load", handleRefresh);
 
     return () => {
       window.cancelAnimationFrame(refreshId);
+      window.clearTimeout(timerId);
+      window.removeEventListener("load", handleRefresh);
       ctx.revert();
     };
   }, []);
@@ -131,7 +137,7 @@ export default function HomePage() {
     <div className="min-h-screen bg-[#EBF3F1] text-[#142B45] relative overflow-x-clip">
       <SmoothScroll />
       <ColdAtmosphere />
-      <Navbar onRegister={() => openReg("attendee")} />
+      <Navbar hidden={hideNav} onRegister={() => openReg("attendee")} />
 
       {/* ============================================================
           ACT 01 — THE ARRIVAL (Seven-Slab Scroll-Driven Pillar + Branding)
@@ -221,7 +227,7 @@ export default function HomePage() {
       {/* ============================================================
           ACT 02 — "INDIA NEEDS FOUNDERS." -> Fullscreen Cinematic Video
       ============================================================ */}
-      <ManifestoFullscreen />
+      <ManifestoFullscreen onActiveChange={setHideNav} />
 
       <ColdMarqueeTicker />
 
