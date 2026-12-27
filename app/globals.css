@@ -92,6 +92,22 @@ section[id] {
   animation: voxel-drift 13s ease-in-out infinite reverse;
 }
 
+@keyframes footer-texture-pan {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-texture-fill {
+  animation: footer-texture-pan 22s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

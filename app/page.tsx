@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowDown, ArrowUpRight, Info } from "lucide-react";
@@ -9,6 +10,7 @@ import { Navbar } from "@/components/Navbar";
 import { OutlineGlbViewer } from "@/components/OutlineGlbViewer";
 import { ManifestoFullscreen } from "@/components/ManifestoFullscreen";
 import { SmoothScroll } from "@/components/SmoothScroll";
+import { TakshFooter } from "@/components/TakshFooter";
 import { RegistrationModal } from "@/components/RegistrationModal";
 import { CompetitionModal } from "@/components/CompetitionModal";
 import { ColdAtmosphere } from "@/components/ColdAtmosphere";
@@ -527,14 +529,13 @@ export default function HomePage() {
                       <span>Register</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
                     </button>
-                    <button
-                      type="button"
-                      onClick={() => setSelectedComp(comp)}
-                      className="inline-flex items-center gap-1 rounded-full border-2 border-[#142B45] hover:bg-[#A6EDFF] text-[#142B45] font-mono text-xs uppercase px-3.5 py-2 transition-colors cursor-pointer"
+                    <Link
+                      href={`/events/${comp.id}`}
+                      className="inline-flex items-center gap-1 rounded-full border-2 border-[#142B45] hover:bg-[#A6EDFF] text-[#142B45] font-mono text-xs uppercase px-3.5 py-2 transition-colors"
                     >
                       <Info className="w-3.5 h-3.5" />
-                      <span>Rules</span>
-                    </button>
+                      <span>View</span>
+                    </Link>
                   </div>
                 </div>
               </article>
@@ -705,87 +706,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Proper Full-Bleed Cold-Pop Footer */}
-      <footer className="bg-[#142B45] text-[#EDF5FA] border-t-2 border-[#142B45]">
-        <div className="max-w-7xl mx-auto px-6 sm:px-10 py-14 sm:py-16 grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
-          <div className="space-y-4 lg:col-span-2">
-            <Image
-              src="/TAKSH_WEB_DESIGN_KIT/02_full_lockup_horizontal/lockup_transparent_white.svg"
-              alt="TAKSH 2027"
-              width={1490}
-              height={420}
-              className="h-10 w-auto"
-            />
-            <p className="font-serif italic text-xl text-[#83BBD4]">
-              Ancient Roots. Future Founders.
-            </p>
-            <p className="text-sm text-[#EDF5FA]/70 max-w-md leading-relaxed">
-              The flagship E-Summit organised by Shark Sphere at Newton School
-              of Technology, Pune.
-            </p>
-          </div>
-
-          <div className="space-y-3">
-            <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#A6EDFF]">
-              Navigate
-            </p>
-            <ul className="space-y-2 text-sm text-[#EDF5FA]/80">
-              <li>
-                <a href="#arrival" className="hover:text-[#A6EDFF] transition-colors">
-                  Home
-                </a>
-              </li>
-              <li>
-                <a href="#awakening" className="hover:text-[#A6EDFF] transition-colors">
-                  Manifesto
-                </a>
-              </li>
-              <li>
-                <a href="#experiences" className="hover:text-[#A6EDFF] transition-colors">
-                  Speakers
-                </a>
-              </li>
-              <li>
-                <a href="#competitions" className="hover:text-[#A6EDFF] transition-colors">
-                  The Arena
-                </a>
-              </li>
-              <li>
-                <a href="#agenda" className="hover:text-[#A6EDFF] transition-colors">
-                  Agenda &amp; FAQ
-                </a>
-              </li>
-            </ul>
-          </div>
-
-          <div className="space-y-3">
-            <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#A6EDFF]">
-              Event Details
-            </p>
-            <ul className="space-y-2 text-sm text-[#EDF5FA]/80">
-              <li>29 January 2027</li>
-              <li>Newton School of Technology</li>
-              <li>Pune, Maharashtra</li>
-              <li className="pt-2">
-                <button
-                  type="button"
-                  onClick={() => openReg("attendee")}
-                  className="font-mono text-xs uppercase tracking-wider text-[#A6EDFF] hover:underline cursor-pointer"
-                >
-                  Register now ↗
-                </button>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <div className="border-t border-[#EDF5FA]/15">
-          <div className="max-w-7xl mx-auto px-6 sm:px-10 py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-[0.18em] text-[#83BBD4]">
-            <span>© 2027 TAKSH E-Summit · All rights reserved</span>
-            <span>Organised by Shark Sphere</span>
-          </div>
-        </div>
-      </footer>
+      <TakshFooter onRegister={() => openReg("attendee")} />
 
       <RegistrationModal
         key={`${registerMode}-${registerTrack}-${registerOpen}`}
