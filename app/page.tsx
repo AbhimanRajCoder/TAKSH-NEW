@@ -57,52 +57,61 @@ export default function HomePage() {
     const section = heroSectionRef.current;
     if (!section) return;
 
-    const prefersReduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    const isMobile = window.innerWidth < 768;
+    const mm = gsap.matchMedia();
 
-    if (prefersReduced || isMobile) {
-      pillarProgressRef.current = 1;
-      portalProgressRef.current = 0;
-      return;
-    }
+    mm.add(
+      {
+        isDesktop: "(min-width: 768px) and (prefers-reduced-motion: no-preference)",
+        isMobileOrReduced:
+          "(max-width: 767px), (prefers-reduced-motion: reduce)",
+      },
+      (context) => {
+        const { isDesktop } = context.conditions as {
+          isDesktop: boolean;
+          isMobileOrReduced: boolean;
+        };
 
-    const ctx = gsap.context(() => {
-      ScrollTrigger.create({
-        trigger: section,
-        start: "top top",
-        end: "+=420%",
-        pin: true,
-        pinSpacing: true,
-        scrub: true,
-        anticipatePin: 1,
-        refreshPriority: 10,
-        invalidateOnRefresh: true,
-        onUpdate: (self) => {
-          const clamped = Math.max(0, Math.min(1, self.progress));
-          // One-way latch for the 7-slab assembly (never un-builds on reverse scroll)
-          if (clamped > pillarProgressRef.current) {
-            pillarProgressRef.current = clamped;
-          }
-          // Live progress for the 80%->100% wheel zoom transition into Section 2
-          portalProgressRef.current = Math.max(
-            0,
-            Math.min(1, (clamped - 0.8) / 0.2)
-          );
-        },
-        onLeave: () => {
+        if (!isDesktop) {
           pillarProgressRef.current = 1;
-          portalProgressRef.current = 1;
-        },
-        onEnterBack: () => {
-          pillarProgressRef.current = 1;
-        },
-        onLeaveBack: () => {
           portalProgressRef.current = 0;
-        },
-      });
-    }, section);
+          return;
+        }
+
+        ScrollTrigger.create({
+          trigger: section,
+          start: "top top",
+          end: "+=420%",
+          pin: true,
+          pinSpacing: true,
+          scrub: true,
+          anticipatePin: 1,
+          refreshPriority: 10,
+          invalidateOnRefresh: true,
+          onUpdate: (self) => {
+            const clamped = Math.max(0, Math.min(1, self.progress));
+            // One-way latch for the 7-slab assembly (never un-builds on reverse scroll)
+            if (clamped > pillarProgressRef.current) {
+              pillarProgressRef.current = clamped;
+            }
+            // Live progress for the 80%->100% wheel zoom transition into Section 2
+            portalProgressRef.current = Math.max(
+              0,
+              Math.min(1, (clamped - 0.8) / 0.2)
+            );
+          },
+          onLeave: () => {
+            pillarProgressRef.current = 1;
+            portalProgressRef.current = 1;
+          },
+          onEnterBack: () => {
+            pillarProgressRef.current = 1;
+          },
+          onLeaveBack: () => {
+            portalProgressRef.current = 0;
+          },
+        });
+      }
+    );
 
     // Ensure child ScrollTriggers recalculate reliably even on cached loads / back-navigation
     const handleRefresh = () => {
@@ -117,7 +126,7 @@ export default function HomePage() {
       window.cancelAnimationFrame(refreshId);
       window.clearTimeout(timerId);
       window.removeEventListener("load", handleRefresh);
-      ctx.revert();
+      mm.revert();
     };
   }, []);
 

@@ -72,17 +72,6 @@ export function ManifestoFullscreen({
     const videoWrap = videoWrapRef.current;
     if (!section || !zoomStage || !title || !videoWrap) return;
 
-    const prefersReduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    const isMobile = window.innerWidth < 768;
-    if (prefersReduced || isMobile) {
-      gsap.set(zoomStage, { opacity: 1, scale: 1 });
-      gsap.set(title, { opacity: 1, scale: 1 });
-      gsap.set(videoWrap, { opacity: 1, scale: 1 });
-      return;
-    }
-
     const pauseVideo = () => {
       videoVisibleRef.current = false;
       const v = videoRef.current;
@@ -90,9 +79,29 @@ export function ManifestoFullscreen({
       setPlaying(false);
     };
 
-    const ctx = gsap.context(() => {
-      // Entry zoom on dedicated outer wrapper so reverse scroll stays conflict-free
-      gsap.fromTo(
+    const mm = gsap.matchMedia();
+
+    mm.add(
+      {
+        isDesktop: "(min-width: 768px) and (prefers-reduced-motion: no-preference)",
+        isMobileOrReduced:
+          "(max-width: 767px), (prefers-reduced-motion: reduce)",
+      },
+      (context) => {
+        const { isDesktop } = context.conditions as {
+          isDesktop: boolean;
+          isMobileOrReduced: boolean;
+        };
+
+        if (!isDesktop) {
+          gsap.set(zoomStage, { opacity: 1, scale: 1 });
+          gsap.set(title, { opacity: 1, scale: 1 });
+          gsap.set(videoWrap, { opacity: 1, scale: 1 });
+          return;
+        }
+
+        // Entry zoom on dedicated outer wrapper so reverse scroll stays conflict-free
+        gsap.fromTo(
         zoomStage,
         { scale: 0.76, opacity: 0.2 },
         {
@@ -186,13 +195,14 @@ export function ManifestoFullscreen({
         0.48
       );
 
-      // Phase 4 (0.80 -> 1.00): Hold full screen
-      tl.to(videoWrap, { opacity: 1, duration: 0.2 });
-    }, section);
+        // Phase 4 (0.80 -> 1.00): Hold full screen
+        tl.to(videoWrap, { opacity: 1, duration: 0.2 });
+      }
+    );
 
     return () => {
       onActiveChange?.(false);
-      ctx.revert();
+      mm.revert();
     };
   }, [onActiveChange]);
 
