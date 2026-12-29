@@ -17,6 +17,7 @@ import {
 import { EventPoster } from "@/components/EventPoster";
 import { EventTabs } from "@/components/EventTabs";
 import { RegisterLink } from "@/components/RegisterLink";
+import { TakshFooter } from "@/components/TakshFooter";
 import { contactHref, dateBadge } from "@/lib/event-form";
 import { getEvents } from "@/lib/events";
 
@@ -451,6 +452,8 @@ export default async function EventDetailPage({ params }: Props) {
       <div className="lg:hidden sticky bottom-0 z-20 border-t border-[#142B45]/20 bg-white px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
         <RegisterLink event={event} className="w-full rounded-full" />
       </div>
+      {/* After the sticky bar, so the bar never covers the footer. */}
+      <TakshFooter />
     </div>
   );
 }

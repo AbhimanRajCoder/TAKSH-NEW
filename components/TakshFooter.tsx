@@ -3,6 +3,15 @@ import Link from "next/link";
 import { RegisterNowLink } from "@/components/RegisterNowLink";
 import { ArrowUpRight } from "lucide-react";
 
+const SOCIALS = [
+  { label: "Instagram", href: "https://www.instagram.com/taksh.esummit/" },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/company/shark-sphere/",
+  },
+  { label: "shark-sphere.com", href: "https://www.shark-sphere.com/" },
+];
+
 export function TakshFooter() {
   return (
     <footer className="relative bg-[#142C45] text-[#EEF5F0] cold-riso-dark border-t-2 border-[#142C45] overflow-hidden">
@@ -27,6 +36,25 @@ export function TakshFooter() {
             Technology, Pune — bringing together founders, investors, and
             student builders.
           </p>
+          <ul className="flex flex-wrap gap-x-6 text-sm font-semibold">
+            {SOCIALS.map((item) => (
+              <li key={item.href}>
+                <a
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 min-h-11 hover:text-[#9DE8F5] transition-colors"
+                >
+                  {item.label}
+                  <ArrowUpRight
+                    className="w-3.5 h-3.5 text-[#9DE8F5]"
+                    aria-hidden="true"
+                  />
+                  <span className="sr-only">(opens in a new tab)</span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
 
         {/* Center: Explore */}
@@ -97,7 +125,9 @@ export function TakshFooter() {
       <div className="relative z-10 border-t border-[#9DE8F5]/20">
         <div className="max-w-7xl mx-auto px-6 sm:px-10 py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 font-mono text-xs sm:text-[10px] uppercase tracking-[0.18em] text-[#EEF5F0]/65">
           <span>© 2027 TAKSH E-Summit · All rights reserved</span>
-          <span>Organised by Shark Sphere · NST Pune</span>
+          <span>
+            Organised by Shark Sphere at Newton School of Technology, Pune
+          </span>
         </div>
       </div>
     </footer>
