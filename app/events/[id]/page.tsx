@@ -119,7 +119,7 @@ export default async function EventDetailPage({ params }: Props) {
   return (
     <div className="min-h-screen bg-[#EBF3F1] text-[#142B45]">
       <header className="sticky top-0 z-30 bg-[#EBF3F1] border-b border-[#142B45]/20">
-        <div className="max-w-6xl mx-auto lg:px-8 lg:flex lg:items-center lg:justify-between lg:gap-8">
+        <div className="max-w-[90rem] mx-auto lg:px-8 lg:flex lg:items-center lg:justify-between lg:gap-8">
           <div className="h-14 lg:h-16 px-5 sm:px-8 lg:px-0 flex items-center justify-between gap-6">
             <Link href="/" className="shrink-0 py-2">
               <Image
@@ -149,12 +149,12 @@ export default async function EventDetailPage({ params }: Props) {
         </div>
       </header>
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-8 py-5 sm:py-8 grid lg:grid-cols-[minmax(0,1fr)_20rem] gap-6 lg:gap-9 items-start">
+      <div className="max-w-[90rem] mx-auto px-4 sm:px-8 py-5 sm:py-8 grid lg:grid-cols-[minmax(0,1fr)_20rem] gap-6 lg:gap-9 items-start">
         <main className="min-w-0 space-y-4">
           <div className="relative aspect-[16/9] sm:aspect-[5/2] rounded-2xl overflow-hidden bg-[#CFE5E5]">
             <EventPoster
               event={event}
-              sizes="(max-width: 1024px) 100vw, 760px"
+              sizes="(max-width: 1024px) 100vw, 1020px"
               preload
             />
           </div>
