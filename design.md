@@ -145,7 +145,6 @@ Rendered with pure flat Emission shaders (no specular plastic or chrome), orthog
 | **Startup Ecosystem (`#ecosystem`)** | 12-col split: 5-col summary + dual CTAs (`Apply as Startup` vs `Attendee Pass`); 7-col hairline-divided list (`Investor Arena`, `Startup Dealroom`, `Emerging Ventures Showcase`, `Mentor Hours`) + `Startup Foundry · 6-Month Mentorship` 2×2 grid. |
 | **Speakers & Agenda (`#agenda`)** | 12-col split: 5-col Speakers list (`To be announced`) + 7-col numbered Summit Agenda (`01`–`07`, `29 January 2027 · NST Pune`). |
 | **Footer** | Twilight periwinkle-to-indigo sky with snowfall & spirit bird, closing `India's future. Your move.` heading, Berry-Crimson `Register for TAKSH ↗` pill, and single-line venue/organiser strip (`Organised by Shark Sphere`). |
-| **Modals** | [RegistrationModal.tsx](file:///Users/abhimanraj/taksh-esummit/components/RegistrationModal.tsx) (dual Attendee / Startup flows) and [CompetitionDetailsModal.tsx](file:///Users/abhimanraj/taksh-esummit/components/CompetitionDetailsModal.tsx) (rules & round details). |
 
 ---
 

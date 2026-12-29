@@ -1,14 +1,8 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
-interface TakshFooterProps {
-  onRegister: () => void;
-}
-
-export function TakshFooter({ onRegister }: TakshFooterProps) {
+export function TakshFooter() {
   return (
     <footer className="relative bg-[#142C45] text-[#EEF5F0] cold-riso-dark border-t-2 border-[#142C45] overflow-hidden">
       {/* Main 3-column editorial footer */}
@@ -41,45 +35,45 @@ export function TakshFooter({ onRegister }: TakshFooterProps) {
           </p>
           <ul className="space-y-2.5 text-sm text-[#EEF5F0]/80">
             {[
-              { label: "Home", href: "#arrival" },
-              { label: "Manifesto", href: "#awakening" },
-              { label: "Speakers", href: "#experiences" },
-              { label: "The Arena", href: "#competitions" },
-              { label: "Summit Agenda", href: "#agenda" },
+              { label: "Home", href: "/#arrival" },
+              { label: "Manifesto", href: "/#awakening" },
+              { label: "Speakers", href: "/#experiences" },
+              { label: "The Arena", href: "/#competitions" },
+              { label: "Summit Agenda", href: "/#agenda" },
             ].map((item) => (
               <li key={item.href}>
-                <a
+                <Link
                   href={item.href}
                   className="inline-block hover:text-[#9DE8F5] hover:translate-x-1 transition-all duration-200"
                 >
                   {item.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
         </div>
 
-        {/* Right: Competitions & Info */}
+        {/* Right: Events & Info */}
         <div className="md:col-span-4 space-y-4">
           <p className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#9DE8F5]">
-            Competitions &amp; Info
+            Events &amp; Info
           </p>
           <ul className="space-y-2.5 text-sm text-[#EEF5F0]/80">
             <li>
               <Link
-                href="/events/ventureforge"
+                href="/events"
                 className="inline-flex items-center gap-1.5 hover:text-[#9DE8F5] hover:translate-x-1 transition-all duration-200"
               >
-                <span>VentureForge</span>
+                <span>All Events</span>
                 <ArrowUpRight className="w-3.5 h-3.5 text-[#9DE8F5]" />
               </Link>
             </li>
             <li>
               <Link
-                href="/events/brandstorm"
+                href="/sponsors"
                 className="inline-flex items-center gap-1.5 hover:text-[#9DE8F5] hover:translate-x-1 transition-all duration-200"
               >
-                <span>BrandStorm</span>
+                <span>Sponsors</span>
                 <ArrowUpRight className="w-3.5 h-3.5 text-[#9DE8F5]" />
               </Link>
             </li>
@@ -87,14 +81,13 @@ export function TakshFooter({ onRegister }: TakshFooterProps) {
               29 January 2027 · Newton School of Technology, Pune
             </li>
             <li className="pt-2">
-              <button
-                type="button"
-                onClick={onRegister}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#9DE8F5] hover:bg-[#EEF5F0] text-[#142C45] font-mono text-xs font-bold uppercase tracking-[0.14em] px-5 py-2.5 transition-colors cursor-pointer"
+              <Link
+                href="/events"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#9DE8F5] hover:bg-[#EEF5F0] text-[#142C45] font-mono text-xs font-bold uppercase tracking-[0.14em] px-5 py-2.5 transition-colors"
               >
                 <span>Register Now</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
-              </button>
+              </Link>
             </li>
           </ul>
         </div>
