@@ -15,7 +15,7 @@ export function FaqAccordion({ items }: FaqAccordionProps) {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b-2 border-[#142B45] pb-4">
         <div>
-          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#368B9E] font-bold">
+          <p className="font-mono text-xs sm:text-[11px] uppercase tracking-[0.18em] text-[#368B9E] font-bold mb-2">
             Logistics &amp; Details
           </p>
           <h2 className="font-display text-3xl sm:text-5xl font-extrabold text-[#142B45]">
@@ -36,7 +36,7 @@ export function FaqAccordion({ items }: FaqAccordionProps) {
                 type="button"
                 onClick={() => setOpenId(isOpen ? null : item.id)}
                 aria-expanded={isOpen}
-                className={`w-full text-left px-6 py-5 flex items-center justify-between gap-4 transition-colors cursor-pointer ${
+                className={`w-full text-left px-4 sm:px-6 py-5 flex items-center justify-between gap-4 transition-colors cursor-pointer ${
                   isOpen
                     ? "bg-[#CFE5E5]/65 text-[#142B45]"
                     : "hover:bg-[#CFE5E5]/35 text-[#142B45]"
@@ -61,7 +61,7 @@ export function FaqAccordion({ items }: FaqAccordionProps) {
               </button>
 
               {isOpen && (
-                <div className="px-6 pb-6 pt-1 pl-14 sm:pl-16 text-sm sm:text-base text-[#142B45]/85 leading-relaxed max-w-3xl">
+                <div className="px-4 sm:px-6 pb-6 pt-3 sm:pl-16 text-sm sm:text-base text-[#142B45]/85 leading-relaxed max-w-3xl">
                   {item.answer}
                 </div>
               )}

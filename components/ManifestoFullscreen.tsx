@@ -279,12 +279,12 @@ export function ManifestoFullscreen({
       <div className="md:hidden text-center space-y-3 mb-8">
         <div className="inline-flex items-center gap-3">
           <span className="h-[1px] w-6 bg-[#142B45]/35" />
-          <span className="font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-[#2B5B9E]">
+          <span className="font-mono text-xs sm:text-[10px] font-bold uppercase tracking-[0.22em] text-[#2B5B9E]">
             02 / TAKSH 2027 Film
           </span>
           <span className="h-[1px] w-6 bg-[#1B2A5A]/30" />
         </div>
-        <h2 className="font-display text-4xl font-extrabold tracking-[-0.04em] leading-[0.95] text-[#1B2A5A]">
+        <h2 className="font-display text-[min(8.6vw,3.5rem)] font-extrabold tracking-[-0.04em] leading-[0.95] text-[#1B2A5A]">
           INDIA NEEDS
           <br />
           <span className="text-[#2B5B9E]">FOUNDERS.</span>
@@ -300,7 +300,7 @@ export function ManifestoFullscreen({
         className="hidden md:flex absolute inset-0 z-10 items-center justify-center will-change-transform"
       >
         <div ref={titleRef} className="px-6 text-center will-change-transform">
-          <h2 className="font-display text-8xl lg:text-[9.5rem] font-extrabold tracking-[-0.04em] leading-[0.88] text-[#1B2A5A] select-none">
+          <h2 className="font-display text-[min(9.2vw,9.5rem)] font-extrabold tracking-[-0.04em] leading-[0.88] text-[#1B2A5A] select-none">
             INDIA NEEDS
             <br />
             <span className="text-[#2B5B9E]">FOUNDERS.</span>
@@ -372,7 +372,7 @@ export function ManifestoFullscreen({
             <button
               type="button"
               onClick={togglePlay}
-              className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-[#A6EDFF] hover:bg-[#EDF5FA] text-[#081321] transition-colors cursor-pointer shrink-0"
+              className="inline-flex items-center justify-center w-11 h-11 sm:w-9 sm:h-9 rounded-full bg-[#A6EDFF] hover:bg-[#EDF5FA] text-[#081321] transition-colors cursor-pointer shrink-0"
               aria-label={playing ? "Pause film" : "Play film"}
             >
               {playing ? (
@@ -382,7 +382,7 @@ export function ManifestoFullscreen({
               )}
             </button>
 
-            <span className="font-mono text-[10px] sm:text-[11px] tabular-nums text-[#EDF5FA]/80 shrink-0 min-w-[30px]">
+            <span className="font-mono text-xs sm:text-[11px] tabular-nums text-[#EDF5FA]/80 shrink-0 min-w-[30px]">
               {formatTime(currentTime)}
             </span>
 
@@ -403,14 +403,14 @@ export function ManifestoFullscreen({
               className="flex-1 min-w-0 h-1.5 accent-[#A6EDFF] cursor-pointer"
             />
 
-            <span className="hidden sm:inline font-mono text-[11px] tabular-nums text-[#EDF5FA]/65 shrink-0 min-w-[34px] text-right">
+            <span className="hidden sm:inline font-mono text-xs sm:text-[11px] tabular-nums text-[#EDF5FA]/65 shrink-0 min-w-[34px] text-right">
               {formatTime(duration)}
             </span>
 
             <button
               type="button"
               onClick={toggleMute}
-              className="inline-flex items-center justify-center w-9 h-9 rounded-full border border-[#A6EDFF]/40 hover:border-[#A6EDFF] text-[#EDF5FA] transition-colors cursor-pointer shrink-0"
+              className="inline-flex items-center justify-center w-11 h-11 sm:w-9 sm:h-9 rounded-full border border-[#A6EDFF]/40 hover:border-[#A6EDFF] text-[#EDF5FA] transition-colors cursor-pointer shrink-0"
               aria-label={muted ? "Unmute film" : "Mute film"}
             >
               {muted ? (
@@ -426,7 +426,7 @@ export function ManifestoFullscreen({
                 e.stopPropagation();
                 toggleFullscreen();
               }}
-              className="inline-flex items-center justify-center w-9 h-9 rounded-full border border-[#A6EDFF]/40 hover:border-[#A6EDFF] text-[#EDF5FA] transition-colors cursor-pointer shrink-0"
+              className="inline-flex items-center justify-center w-11 h-11 sm:w-9 sm:h-9 rounded-full border border-[#A6EDFF]/40 hover:border-[#A6EDFF] text-[#EDF5FA] transition-colors cursor-pointer shrink-0"
               aria-label={isFullscreen ? "Exit fullscreen" : "Enter fullscreen"}
             >
               {isFullscreen ? (

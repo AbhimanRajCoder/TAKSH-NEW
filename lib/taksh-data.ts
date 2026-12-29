@@ -1,8 +1,10 @@
+import type { TakshEvent } from "@/lib/events";
+
 export const MANIFESTO_STATS = [
   { value: "1,000+", label: "Expected attendees" },
   { value: "20–25", label: "Target startups" },
   { value: "3", label: "National competitions" },
-  { value: "₹2 Lakh", label: "Proposed prize pool" },
+  { value: "₹90,000", label: "Proposed prize pool" },
 ];
 
 export interface Speaker {
@@ -12,20 +14,8 @@ export interface Speaker {
   org: string;
   tag: string;
   photo: string;
-  featured?: boolean;
   bio: string;
 }
-
-export const FEATURED_SPEAKER: Speaker = {
-  id: "aman-gupta",
-  name: "Aman Gupta",
-  role: "Co-Founder & CMO",
-  org: "boAt Lifestyle · Shark Tank India",
-  tag: "HEADLINER · KEYNOTE",
-  photo: "/speakers/aman_gupta2.png",
-  featured: true,
-  bio: "Building one of India's most iconic consumer-tech brands from the ground up—ambition, brand obsession, and scaling for Gen-Z India.",
-};
 
 export const ECOSYSTEM_SPEAKERS: Speaker[] = [
   {
@@ -84,58 +74,170 @@ export const ECOSYSTEM_SPEAKERS: Speaker[] = [
   },
 ];
 
-export interface Competition {
-  id: "ventureforge" | "brandstorm";
-  index: string;
-  name: string;
-  tagline: string;
-  prize: string;
-  summary: string;
-  posterUrl: string;
-  rounds: { step: string; title: string; format: string }[];
-  rules: string[];
-}
-
-export const COMPETITIONS: Competition[] = [
+/** Hosts of earlier Shark Sphere masterclasses. Source: ecosystem.shark-sphere.com */
+/** `focus` is the horizontal crop point, for photos where the face is off centre. */
+export const PAST_SPEAKERS = [
   {
-    id: "ventureforge",
-    index: "01 / ENTREPRENEURSHIP",
-    name: "VentureForge",
-    tagline: "From problem to venture.",
-    prize: "₹1,00,000",
-    summary:
-      "Identify a real-world problem and develop a viable, scalable startup idea from zero to pitch-ready.",
-    posterUrl: "/posters/venture-forge.webp",
-    rounds: [
-      { step: "01", title: "Idea submission", format: "Online" },
-      { step: "02", title: "Venture presentation", format: "Online" },
-      { step: "03", title: "Grand finale", format: "Top 6 teams · NST Pune" },
-    ],
-    rules: [
-      "Teams of 2–4 · Online preliminaries · Offline finals at NST Pune.",
-      "Original problem statement, market validation, and revenue/impact model required.",
-      "Top 6 shortlisted teams pitch live before founders and investors.",
-    ],
+    name: "Udit Goyal",
+    role: "COO",
+    org: "Google Cloud India",
+    photo: "/speakers/past/udit_goyal.webp",
+    focus: "96%",
+    linkedin: "https://www.linkedin.com/in/uditgoyal/",
   },
   {
+    name: "Dr. Anil K. Khandelwal",
+    role: "Chairman & Managing Director",
+    org: "Bank of Baroda",
+    photo: "/speakers/past/anil_khandelwal.webp",
+    linkedin: "https://www.linkedin.com/in/dr-anil-k-khandelwal-19b54334/",
+  },
+  {
+    name: "Shashank Tomar",
+    role: "Scientist, URSC",
+    org: "ISRO",
+    photo: "/speakers/past/shashank_tomar.webp",
+    linkedin: "https://www.linkedin.com/in/shashank-tomar-1a4b6a248/",
+  },
+  {
+    name: "Onkar Inamdar",
+    role: "VP Engineering",
+    org: "Mastercard",
+    photo: "/speakers/past/onkar_inamdar.webp",
+    linkedin: "https://www.linkedin.com/in/onkarinamdar/",
+  },
+  {
+    name: "Amol Dhondse",
+    role: "Chief Architect",
+    org: "IBM",
+    photo: "/speakers/past/amol_dhondse.webp",
+    focus: "62%",
+    linkedin: "https://www.linkedin.com/in/amoldhondse",
+  },
+  {
+    name: "Himani Apte",
+    role: "Senior Engineering Leader",
+    org: "Google",
+    photo: "/speakers/past/himani_apte.webp",
+    linkedin: "https://www.linkedin.com/in/himaniapte/",
+  },
+  {
+    name: "Rakshit Suri",
+    role: "Director of Product",
+    org: "Walmart",
+    photo: "/speakers/past/rakshit_suri.webp",
+    linkedin: "https://www.linkedin.com/in/rakshitsuri",
+  },
+  {
+    name: "Akhil Chugh",
+    role: "Director of Product",
+    org: "Adobe",
+    photo: "/speakers/past/akhil_chugh.webp",
+    linkedin: "https://www.linkedin.com/in/akhilchugh/",
+  },
+  {
+    name: "Murali Krishna",
+    role: "Director of Engineering",
+    org: "Visa",
+    photo: "/speakers/past/murali_krishna.webp",
+    focus: "43%",
+    linkedin: "https://www.linkedin.com/in/murali-krishna-923b7326/",
+  },
+  {
+    name: "Shyam Musuvathi",
+    role: "Director of Product Management",
+    org: "Freshworks",
+    photo: "/speakers/past/shyam_musuvathi.webp",
+    linkedin: "https://www.linkedin.com/in/shyam-musuvathi/",
+  },
+  {
+    name: "Anil Gorti",
+    role: "Head of Product",
+    org: "Upwork",
+    photo: "/speakers/past/anil_gorti.webp",
+    linkedin: "https://www.linkedin.com/in/anilgorti/",
+  },
+  {
+    name: "Dr. Abhishek Gupta",
+    role: "Associate Professor",
+    org: "The Ohio State University",
+    photo: "/speakers/past/abhishek_gupta.webp",
+    linkedin: "https://www.linkedin.com/in/abhishek-gupta-profile/",
+  },
+];
+
+export interface Sponsor {
+  name: string;
+  /** For example "Title Sponsor" or "Community Partner". */
+  tier: string;
+  /** Path in /public, for example "/sponsors/acme.svg". */
+  logo: string;
+  url: string;
+}
+
+/** Add confirmed sponsors here. The sponsors page shows an open call while this list is empty. */
+export const SPONSORS: Sponsor[] = [];
+
+const EVENT_DEFAULTS = {
+  about: "",
+  details: "Teams of 2–4 · NST Pune",
+  unstop_url: null,
+  prizes: [],
+  announcements: [],
+  contacts: [],
+  faqs: [],
+  published: true,
+};
+
+/** Shown only when Supabase is not configured. The live events are in the Supabase `events` table. */
+export const FALLBACK_EVENTS: TakshEvent[] = [
+  {
+    ...EVENT_DEFAULTS,
+    id: "karobaar",
+    slug: "karobaar",
+    name: "Karobaar: The CEO Challenge",
+    category: "Startup Pitch",
+    tagline: "Think Like a Founder. Pitch Like a CEO.",
+    details: "Teams of 1–5 · ₹399 per team · Hybrid",
+    prize: "Up to ₹50,000",
+    summary:
+      "The flagship startup pitch competition of Taksh'27. Submit your pitch deck and video online, then pitch live to founders and investors at the finale.",
+    poster_url: "/posters/venture-forge.webp",
+    schedule: [
+      { title: "Round 1 opens", detail: "30 Dec 2026 · Online" },
+      { title: "Round 1 closes", detail: "17 Jan 2027, 11:59 PM IST" },
+      { title: "Finalists announced", detail: "20 Jan 2027 · Up to 8–10 teams" },
+      { title: "Grand Finale", detail: "29 Jan 2027 · NST Pune" },
+    ],
+    rules: [
+      "Open to current school, UG and PG students.",
+      "₹399 per team, strictly non-refundable. Covers Round 1 only.",
+      "All members of a finalist team attend the finale in person.",
+    ],
+    sort_order: 1,
+  },
+  {
+    ...EVENT_DEFAULTS,
     id: "brandstorm",
-    index: "02 / MARKETING",
+    slug: "brandstorm",
     name: "BrandStorm",
+    category: "Marketing",
     tagline: "Build the brand. Win the market.",
     prize: "₹40,000",
     summary:
       "Craft an unforgettable positioning, go-to-market campaign, and market narrative for a breakthrough product.",
-    posterUrl: "/posters/brand-storm.webp",
-    rounds: [
-      { step: "01", title: "Campaign concept", format: "Online" },
-      { step: "02", title: "GTM & creative pitch", format: "Online" },
-      { step: "03", title: "Grand finale", format: "Top 6 teams · NST Pune" },
+    poster_url: "/posters/brand-storm.webp",
+    schedule: [
+      { title: "Campaign concept", detail: "Online" },
+      { title: "GTM & creative pitch", detail: "Online" },
+      { title: "Grand finale", detail: "Top 6 teams · NST Pune" },
     ],
     rules: [
       "Teams of 2–4 · Online preliminaries · Offline finals at NST Pune.",
       "Evaluated on market insight, distribution strategy, and creative execution.",
       "Prize pool figures represent proposed competition awards.",
     ],
+    sort_order: 2,
   },
 ];
 
@@ -203,13 +305,13 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: "team-size",
     question: "What is the team size for national competitions?",
     answer:
-      "Both national competitions—VentureForge and BrandStorm—require teams of 2 to 4 members. Inter-college and cross-disciplinary teams are allowed.",
+      "Karobaar takes teams of 1 to 5 members, so you can enter alone. BrandStorm takes teams of 2 to 4 members. Inter-college teams are allowed in both.",
   },
   {
     id: "online-vs-offline",
     question: "Are the competitions online or offline?",
     answer:
-      "Preliminary rounds (idea submission and virtual presentation) are conducted online. The top 6 shortlisted teams in each competition are invited for the offline Grand Finale at Newton School of Technology (NST), Pune on 29 January 2027.",
+      "Preliminary rounds are conducted online. Shortlisted teams (up to 8–10 for Karobaar, 6 for BrandStorm) are invited for the offline Grand Finale at Newton School of Technology (NST), Pune on 29 January 2027.",
   },
   {
     id: "accommodation",

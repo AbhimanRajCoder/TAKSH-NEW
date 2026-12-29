@@ -12,6 +12,7 @@ An editorial, scroll-driven E-Summit website built with **Next.js 16**, **React 
 
 - [Tech Stack](#tech-stack)
 - [Getting Started](#getting-started)
+- [Supabase and Admin Setup](#supabase-and-admin-setup)
 - [Available Scripts](#available-scripts)
 - [Project Structure](#project-structure)
 - [Architecture & Key Files](#architecture--key-files)
@@ -57,6 +58,34 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ---
 
+## Supabase and Admin Setup
+
+Events are in Supabase. Admins manage them at `/admin`. Without Supabase values, the site shows the two built-in events and admin login is off.
+
+1. Create a project at [supabase.com](https://supabase.com).
+2. Open the SQL Editor. Run each file in `supabase/migrations` once, in the order of the file names.
+3. Copy `.env.example` to `.env.local`. Add the project URL and the publishable key. Add the same values to your hosting provider.
+4. In **Authentication > Users**, add a user with an email and a password.
+5. In the SQL Editor, give that user admin access:
+
+   ```sql
+   insert into public.admins select id from auth.users where email = 'you@example.com';
+   ```
+
+6. Build the site again. Then sign in at `/admin`.
+
+A user account alone gives no access. Only users in the `admins` table can change events.
+
+**Posters** are in the `posters` bucket in Supabase Storage. The migrations create the bucket and its rules. Anyone can view a poster. Only admins can upload or delete one. A poster can be PNG, JPG or WebP, 4 MB or smaller. The admin panel deletes the old file when you replace a poster or delete an event.
+
+**Registration** is on Unstop only. Add the Unstop link of each event in the admin panel. Without a link, the event shows "Registration opens soon".
+
+**Sponsors** are in the `SPONSORS` list in `lib/taksh-data.ts`.
+
+To use a local database, start Docker and run `supabase start`.
+
+---
+
 ## Available Scripts
 
 | Command | Description |
@@ -65,6 +94,7 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 | `npm run build` | Creates an optimized production build |
 | `npm run start` | Serves the production build locally |
 | `npm run lint` | Runs ESLint across the repository |
+| `npm test` | Runs the event form tests |
 
 ---
 
@@ -75,19 +105,23 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 ├── app/
 │   ├── layout.tsx              # Root layout, fonts, and global metadata
 │   ├── globals.css             # Tailwind v4 imports & TAKSH 2027 design tokens
-│   ├── page.tsx                # Main landing experience
-│   └── events/[id]/            # Dynamic event detail routes
+│   ├── page.tsx                # Loads events for the landing page
+│   ├── admin/                  # Admin login, event list and event form
+│   ├── events/                 # Event list and event detail routes
+│   └── sponsors/               # Sponsors page
 ├── components/
 │   ├── AncientHeroBackdrop.tsx # Hero atmospheric backdrop
 │   ├── ColdAtmosphere.tsx      # Ambient snow/mist layer
 │   ├── ColdMarqueeTicker.tsx   # Scrolling marquee ticker
-│   ├── CompetitionModal.tsx    # Competition details modal
+│   ├── EventCard.tsx           # Event summary card (landing page and /events)
+│   ├── EventPoster.tsx         # Event poster with a fallback
 │   ├── FaqAccordion.tsx        # Collapsible FAQ section
+│   ├── HomePage.tsx            # Main landing experience
 │   ├── ManifestoFullscreen.tsx # Fullscreen manifesto experience
 │   ├── ManifestoScreen.tsx     # Manifesto section component
 │   ├── Navbar.tsx              # Top navigation bar
 │   ├── OutlineGlbViewer.tsx    # GLB outline 3D viewer
-│   ├── RegistrationModal.tsx   # Event registration modal
+│   ├── RegisterLink.tsx        # Unstop registration link
 │   ├── SevenSlabPillar.tsx     # Interactive 7-slab architectural pillar
 │   ├── SmoothScroll.tsx        # Lenis smooth-scroll provider
 │   ├── TakshFooter.tsx         # Site footer
@@ -95,7 +129,12 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 │   ├── VoxelHeritageLayer.tsx  # Voxel heritage visual layer
 │   └── VoxelSky.tsx            # Voxel sky background
 ├── lib/
-│   └── taksh-data.ts           # Structured event, speaker, FAQ, and summit data
+│   ├── events.ts               # Loads published events from Supabase
+│   ├── event-form.ts           # Validates the admin event form
+│   ├── supabase-server.ts      # Signed-in client and admin check
+│   └── taksh-data.ts           # Speaker, sponsor, FAQ, and summit data
+├── supabase/migrations/        # Database tables, access rules and poster storage
+├── proxy.ts                    # Refreshes the admin session
 ├── public/
 │   ├── draco/                  # Draco WASM/JS decoders for 3D meshes
 │   ├── hero-layers/            # Layered hero visual assets
@@ -127,7 +166,7 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ## Architecture & Key Files
 
-- **Data Layer (`lib/taksh-data.ts`):** Centralized typed content for summit tracks, events, speakers, and FAQs. Update copy and schedules here first.
+- **Data Layer (`lib/taksh-data.ts`):** Typed content for speakers, sponsors, and FAQs. Edit events in the admin panel, not here.
 - **Design Tokens (`app/globals.css`):** CSS custom properties defining the *Cold Storybook Indian Folklore* palette (`--frost-sky`, `--frost-paper`, `--glacier-mist`, `--deep-indigo`, `--berry`, etc.).
 - **3D & Performance:** Draco decoders are served locally from `public/draco/` and excluded from ESLint checks in `eslint.config.mjs`. Keep heavy GLB models optimized before placing them in `public/models/`.
 - **Dynamic Routes (`app/events/[id]/`):** Individual event pages rendered via the Next.js App Router.
