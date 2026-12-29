@@ -51,7 +51,7 @@ export function ArenaStage() {
     <div className="grid lg:grid-cols-2 items-center gap-10 lg:gap-6 bg-[#142B45] text-[#EDF5FA] shadow-[6px_6px_0px_#368B9E] sm:shadow-[10px_10px_0px_#368B9E] px-5 pt-8 sm:px-12 sm:pt-12 lg:pt-8 overflow-hidden">
       <div className="min-w-0 space-y-5 lg:pb-8">
         <span className="inline-block font-mono text-xs sm:text-[11px] font-bold uppercase tracking-[0.14em] sm:tracking-[0.18em] px-3 py-1 bg-[#A6EDFF] text-[#142B45]">
-          04 / THE ARENA
+          03 / THE ARENA
         </span>
         <h2 className="font-display text-[clamp(2rem,9.5vw,3.75rem)] lg:text-[clamp(2.75rem,4.5vw,3.75rem)] font-extrabold tracking-[-0.03em] leading-[0.98]">
           Ideas are meant to be{" "}
