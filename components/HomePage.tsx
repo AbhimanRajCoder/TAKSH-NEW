@@ -6,7 +6,7 @@ import { PastSpeakers } from "@/components/PastSpeakers";
 import { RegisterNowLink } from "@/components/RegisterNowLink";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Clock } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { OutlineGlbViewer } from "@/components/OutlineGlbViewer";
 import { ManifestoFullscreen } from "@/components/ManifestoFullscreen";
@@ -21,10 +21,7 @@ import { SevenSlabPillar } from "@/components/SevenSlabPillar";
 import { VoxelHeritageLayer } from "@/components/VoxelHeritageLayer";
 
 gsap.registerPlugin(ScrollTrigger);
-import {
-  AGENDA_ITEMS,
-  FAQ_ITEMS,
-} from "@/lib/taksh-data";
+import { FAQ_ITEMS } from "@/lib/taksh-data";
 import type { TakshEvent } from "@/lib/events";
 
 export function HomePage({ events }: { events: TakshEvent[] }) {
@@ -281,7 +278,7 @@ export function HomePage({ events }: { events: TakshEvent[] }) {
         className="relative cold-sky-bg py-20 sm:py-28"
       >
         <div className="max-w-7xl mx-auto px-6 sm:px-10 space-y-20">
-          {/* Clean Numbered Timetable Agenda with Suitari corner ornaments */}
+          {/* Agenda with Suitari corner ornaments. The programme is hidden for now: its items are AGENDA_ITEMS in lib/taksh-data.ts. */}
           <div className="relative bg-[#CFE5E5]/55 pop-box-teal p-6 sm:p-14 overflow-visible">
             {/* Top-left corner Suitari */}
             <div
@@ -315,41 +312,16 @@ export function HomePage({ events }: { events: TakshEvent[] }) {
               />
             </div>
 
-            <div className="relative z-10 space-y-6">
-              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b-2 border-[#142B45] pb-4">
-                <div>
-                  <p className="font-mono text-xs sm:text-[11px] uppercase tracking-[0.18em] text-[#368B9E] font-bold mb-2">
-                    29 January 2027 · Proposed Programme
-                  </p>
-                  <h2 className="font-display text-3xl sm:text-5xl font-extrabold text-[#142B45]">
-                    Summit Agenda
-                  </h2>
-                </div>
-                <span className="font-mono text-xs text-[#2B468B]">
-                  Final timings to be announced.
-                </span>
-              </div>
-
-              <div className="divide-y divide-[#142B45]/25 border-b border-[#142B45]/25">
-                {AGENDA_ITEMS.map((item) => (
-                  <div
-                    key={item.step}
-                    className="py-4 flex items-center justify-between gap-4"
-                  >
-                    <div className="flex items-center gap-4 sm:gap-6">
-                      <span className="font-mono text-sm font-bold text-[#368B9E]">
-                        {item.step}
-                      </span>
-                      <span className="font-display text-lg sm:text-2xl font-bold text-[#142B45]">
-                        {item.title}
-                      </span>
-                    </div>
-                    <span className="hidden sm:inline font-mono text-xs sm:text-[11px] uppercase tracking-widest text-[#2B468B]">
-                      NST Pune
-                    </span>
-                  </div>
-                ))}
-              </div>
+            <div className="relative z-10 flex flex-col items-center text-center gap-5 py-8 sm:py-12">
+              <h2 className="font-display text-3xl sm:text-5xl font-extrabold text-[#142B45]">
+                Summit Agenda
+              </h2>
+              <p className="font-serif italic text-5xl sm:text-7xl leading-none text-[#2B468B]">
+                Coming soon
+              </p>
+              <p className="text-balance text-base sm:text-lg leading-relaxed text-[#142B45]/80">
+                The programme for 29 January 2027 will be announced here.
+              </p>
             </div>
           </div>
         </div>
@@ -406,19 +378,10 @@ export function HomePage({ events }: { events: TakshEvent[] }) {
             NST Pune to turn bold ideas into lasting ventures.
           </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-3.5 pt-3">
-            <RegisterNowLink
-              className="inline-flex items-center gap-2 rounded-full bg-[#142B45] hover:bg-[#368B9E] text-white font-mono text-xs sm:text-sm font-bold uppercase tracking-[0.16em] px-8 py-4 transition-colors"
-            >
-              <span>Claim Your Pass</span>
-              <ArrowUpRight className="w-4 h-4" />
-            </RegisterNowLink>
-            <RegisterNowLink
-              className="inline-flex items-center gap-2 rounded-full border border-[#142B45]/30 hover:border-[#142B45] text-[#142B45] font-mono text-xs sm:text-sm uppercase tracking-[0.16em] px-8 py-4 transition-colors"
-            >
-              <span>Pitch Your Startup</span>
-            </RegisterNowLink>
-          </div>
+          <p className="mt-3 inline-flex items-center gap-2 rounded-full border border-[#142B45]/30 bg-[#CFE5E5] text-[#142B45] font-mono text-xs sm:text-sm font-bold uppercase tracking-[0.16em] px-8 py-4">
+            <Clock className="w-4 h-4" aria-hidden="true" />
+            Passes coming soon
+          </p>
         </div>
       </section>
 
