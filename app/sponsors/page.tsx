@@ -248,8 +248,8 @@ export default function SponsorsPage() {
                   className="w-[8.8em] h-auto"
                 />
               </div>
-              <p className="mt-[1.8em] border-t border-[#E2D9CE] pt-[0.8em] text-[0.8em] text-[#50586A]">
-                Organised by <strong className="text-[#1B2030]">Shark Sphere</strong>{" "}
+              <p className="mt-[1.8em] border-t border-[#E2D9CE] pt-[0.8em] text-[0.8em]">
+                Organised by <strong>Shark Sphere</strong>{" "}
                 — Official Entrepreneurship Cell of Newton School of Technology,
                 Pune.
               </p>
