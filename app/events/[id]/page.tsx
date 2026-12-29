@@ -125,7 +125,15 @@ export default async function EventDetailPage({ params }: Props) {
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-2">
-              <RegisterLink event={event} className="sm:!text-sm !px-8 !py-4" />
+              <RegisterLink event={event} />
+              {!event.unstop_url && event.contacts.length > 0 && (
+                <a
+                  href="#contact"
+                  className="inline-flex items-center min-h-11 rounded-full border-2 border-[#142B45] hover:bg-[#A6EDFF] text-sm font-bold px-5 transition-colors"
+                >
+                  Ask the organisers
+                </a>
+              )}
               {event.details && (
                 <span className="font-mono text-xs uppercase tracking-wider text-[#2B468B] px-2">
                   {event.details}

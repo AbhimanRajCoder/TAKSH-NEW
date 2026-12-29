@@ -15,8 +15,15 @@ export type EventInput = Omit<TakshEvent, "id" | "poster_url">;
 
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
-export function isUnstopUrl(value: string) {
-  return /^https:\/\/([a-z0-9-]+\.)*unstop\.com(\/|$)/.test(value);
+/** Accepts a link as people paste it (no https://, or http://). Returns undefined if it is not an Unstop link. */
+export function toUnstopUrl(value: string) {
+  const withScheme = /^https?:\/\//i.test(value)
+    ? value.replace(/^http:/i, "https:")
+    : `https://${value}`;
+  if (!URL.canParse(withScheme)) return;
+  const { href } = new URL(withScheme);
+  // The same check is on the database column.
+  if (/^https:\/\/([a-z0-9-]+\.)*unstop\.com\//.test(href)) return href;
 }
 
 /** Turns the admin event form into a database row. Throws an Error with a message for the admin. */
@@ -54,9 +61,11 @@ export function parseEventForm(form: FormData): EventInput {
     );
   }
 
-  const unstopUrl = text("unstop_url");
-  if (unstopUrl && !isUnstopUrl(unstopUrl)) {
-    throw new Error("The registration link must start with https://unstop.com/");
+  const unstopUrl = text("unstop_url") && toUnstopUrl(text("unstop_url"));
+  if (unstopUrl === undefined) {
+    throw new Error(
+      "The registration link must be an Unstop link, for example https://unstop.com/competitions/…"
+    );
   }
 
   const sortOrder = Number(text("sort_order") || 0);

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { RegisterNowLink } from "@/components/RegisterNowLink";
 import { ArrowUpRight } from "lucide-react";
 
 export function TakshFooter() {
@@ -81,13 +82,12 @@ export function TakshFooter() {
               29 January 2027 · Newton School of Technology, Pune
             </li>
             <li className="pt-2">
-              <Link
-                href="/events"
+              <RegisterNowLink
                 className="inline-flex items-center gap-1.5 rounded-full bg-[#9DE8F5] hover:bg-[#EEF5F0] text-[#142C45] font-mono text-xs font-bold uppercase tracking-[0.14em] px-5 py-2.5 transition-colors"
               >
                 <span>Register Now</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
-              </Link>
+              </RegisterNowLink>
             </li>
           </ul>
         </div>

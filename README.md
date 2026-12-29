@@ -63,7 +63,7 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 Events are in Supabase. Admins manage them at `/admin`. Without Supabase values, the site shows the two built-in events and admin login is off.
 
 1. Create a project at [supabase.com](https://supabase.com).
-2. Open the SQL Editor. Paste the contents of `supabase/migrations/20261229000000_events.sql`. Run it once.
+2. Open the SQL Editor. Run each file in `supabase/migrations` once, in the order of the file names.
 3. Copy `.env.example` to `.env.local`. Add the project URL and the publishable key. Add the same values to your hosting provider.
 4. In **Authentication > Users**, add a user with an email and a password.
 5. In the SQL Editor, give that user admin access:

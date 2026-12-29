@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import { RegisterNowLink } from "@/components/RegisterNowLink";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
@@ -206,13 +206,12 @@ export function HomePage({ events }: { events: TakshEvent[] }) {
 
               {/* 6 & 7. CTA Buttons */}
               <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
-                <Link
-                  href="/events"
+                <RegisterNowLink
                   className="inline-flex items-center gap-2 rounded-full bg-[#142B45] hover:bg-[#368B9E] text-[#EBF3F1] text-xs sm:text-sm font-mono font-bold uppercase tracking-[0.14em] px-7 py-3.5 transition-colors"
                 >
                   <span>Register Now</span>
                   <ArrowUpRight className="w-4 h-4" />
-                </Link>
+                </RegisterNowLink>
                 <a
                   href="#competitions"
                   className="inline-flex items-center gap-2 rounded-full border-2 border-[#142B45] hover:bg-[#142B45] hover:text-[#EBF3F1] text-[#142B45] text-xs sm:text-sm font-mono font-bold uppercase tracking-[0.14em] px-7 py-3 transition-colors"
@@ -322,13 +321,12 @@ export function HomePage({ events }: { events: TakshEvent[] }) {
                   <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#A6EDFF]">
                     29 January 2027 · NST Pune
                   </span>
-                  <Link
-                    href="/events"
+                  <RegisterNowLink
                     className="inline-flex items-center gap-2 rounded-full bg-[#A6EDFF] hover:bg-[#EDF5FA] text-[#142B45] font-mono text-xs font-bold uppercase tracking-wider px-6 py-3 transition-colors"
                   >
                     <span>Reserve Keynote Seat</span>
                     <ArrowUpRight className="w-4 h-4" />
-                  </Link>
+                  </RegisterNowLink>
                 </div>
               </div>
             </div>
@@ -678,19 +676,17 @@ export function HomePage({ events }: { events: TakshEvent[] }) {
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-3.5 pt-3">
-            <Link
-              href="/events"
+            <RegisterNowLink
               className="inline-flex items-center gap-2 rounded-full bg-[#142B45] hover:bg-[#368B9E] text-white font-mono text-xs sm:text-sm font-bold uppercase tracking-[0.16em] px-8 py-4 transition-colors"
             >
               <span>Claim Your Pass</span>
               <ArrowUpRight className="w-4 h-4" />
-            </Link>
-            <Link
-              href="/events"
+            </RegisterNowLink>
+            <RegisterNowLink
               className="inline-flex items-center gap-2 rounded-full border border-[#142B45]/30 hover:border-[#142B45] text-[#142B45] font-mono text-xs sm:text-sm uppercase tracking-[0.16em] px-8 py-4 transition-colors"
             >
               <span>Pitch Your Startup</span>
-            </Link>
+            </RegisterNowLink>
           </div>
         </div>
       </section>

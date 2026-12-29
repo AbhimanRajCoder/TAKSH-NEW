@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { EventCard } from "@/components/EventCard";
 import { Navbar } from "@/components/Navbar";
+import { RegisterPanel } from "@/components/RegisterPanel";
 import { TakshFooter } from "@/components/TakshFooter";
 import { getEvents } from "@/lib/events";
 
@@ -26,12 +27,13 @@ export default async function EventsPage() {
           </h1>
           <p className="text-base sm:text-lg text-[#142B45]/80 max-w-xl leading-relaxed">
             Pick your challenge. Open an event for its schedule, prizes and
-            rules. Registration is on Unstop.
+            rules.
           </p>
         </div>
 
         {events.length > 0 ? (
           <div className="space-y-6">
+            <RegisterPanel events={events} />
             {events.map((event) => (
               <EventCard key={event.id} event={event} />
             ))}

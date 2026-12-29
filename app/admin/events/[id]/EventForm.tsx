@@ -1,11 +1,16 @@
 "use client";
 
 import { startTransition, useActionState, useState } from "react";
-import type { ComponentProps } from "react";
-import { POSTER_MAX_BYTES, POSTER_TOO_LARGE } from "@/lib/event-form";
+import type { ComponentProps, ReactNode } from "react";
+import { EventPoster } from "@/components/EventPoster";
+import {
+  LIST_FIELDS,
+  POSTER_MAX_BYTES,
+  POSTER_TOO_LARGE,
+} from "@/lib/event-form";
 import type { EventItem, TakshEvent } from "@/lib/events";
 import { saveEvent } from "../../actions";
-import { INPUT, PRIMARY, SECONDARY } from "../../styles";
+import { CARD, INPUT, PRIMARY, SECONDARY } from "../../styles";
 
 function Field({
   label,
@@ -35,16 +40,50 @@ function TextArea({
   );
 }
 
+const SECTIONS = [
+  ["basics", "Basics"],
+  ["registration", "Registration"],
+  ["poster", "Poster"],
+  ["about", "About and rules"],
+  ["schedule", "Schedule"],
+  ["prizes", "Prizes"],
+  ["announcements", "Announcements"],
+  ["contacts", "Contacts"],
+  ["faqs", "Q&A"],
+] as const;
+
+function Section({
+  id,
+  hint,
+  children,
+}: {
+  id: (typeof SECTIONS)[number][0];
+  hint?: string;
+  children: ReactNode;
+}) {
+  return (
+    <section id={id} className={`${CARD} scroll-mt-6 p-5 sm:p-7 space-y-5`}>
+      <div>
+        <h2 className="text-xl font-bold">
+          {SECTIONS.find(([key]) => key === id)?.[1]}
+        </h2>
+        {hint && <p className="mt-1 text-sm text-[#142B45]/80">{hint}</p>}
+      </div>
+      {children}
+    </section>
+  );
+}
+
 /** A list of title and detail pairs. The server reads the `<name>.title` and `<name>.detail` fields in order. */
 function ListField({
-  legend,
   name,
+  hint,
   items = [],
   titleLabel,
   detailLabel,
 }: {
-  legend: string;
-  name: string;
+  name: (typeof LIST_FIELDS)[number];
+  hint: string;
   items?: EventItem[];
   titleLabel: string;
   detailLabel: string;
@@ -55,8 +94,7 @@ function ListField({
   const [nextKey, setNextKey] = useState(items.length);
 
   return (
-    <fieldset className="space-y-4">
-      <legend className="text-xl font-bold">{legend}</legend>
+    <Section id={name} hint={hint}>
       {rows.map((row, idx) => (
         <div
           key={row.key}
@@ -81,7 +119,7 @@ function ListField({
           </label>
           <button
             type="button"
-            aria-label={`Remove row ${idx + 1} from ${legend}`}
+            aria-label={`Remove row ${idx + 1} from ${name}`}
             onClick={() => setRows(rows.filter((r) => r.key !== row.key))}
             className={`${SECONDARY} sm:mt-7 justify-self-start`}
           >
@@ -99,7 +137,7 @@ function ListField({
       >
         Add row
       </button>
-    </fieldset>
+    </Section>
   );
 }
 
@@ -122,152 +160,188 @@ export function EventForm({ event }: { event: TakshEvent | null }) {
         if (tooLarge) return;
         startTransition(() => action(form));
       }}
-      className="space-y-10"
+      className="grid lg:grid-cols-[11rem_minmax(0,1fr)] gap-8 items-start"
     >
       <input type="hidden" name="id" value={event?.id ?? ""} />
 
-      <div className="space-y-5">
-        <Field label="Name" name="name" required defaultValue={event?.name} />
-        <Field
-          label="Page address"
-          name="slug"
-          defaultValue={event?.slug}
-          hint="The last part of /events/… Leave it empty to make it from the name. If you change it, old links stop working."
-        />
-        <Field
-          label="Unstop registration link"
-          name="unstop_url"
-          type="url"
-          placeholder="https://unstop.com/…"
-          defaultValue={event?.unstop_url ?? ""}
-          hint='Without a link, the page shows "Registration opens soon".'
-        />
-        <div className="grid sm:grid-cols-2 gap-5">
-          <Field
-            label="Category"
-            name="category"
-            placeholder="Marketing"
-            defaultValue={event?.category}
-          />
-          <Field
-            label="Prize pool"
-            name="prize"
-            placeholder="₹40,000"
-            defaultValue={event?.prize}
-          />
-          <Field
-            label="Team size and venue"
-            name="details"
-            placeholder="Teams of 2–4 · NST Pune"
-            defaultValue={event?.details}
-          />
-          <Field
-            label="Display order"
-            name="sort_order"
-            type="number"
-            defaultValue={event?.sort_order ?? 0}
-            hint="Lower numbers show first."
-          />
-        </div>
-        <Field label="Tagline" name="tagline" defaultValue={event?.tagline} />
-        <TextArea
-          label="Short description"
-          name="summary"
-          rows={2}
-          defaultValue={event?.summary}
-          hint="Shows on event cards and at the top of the event page."
-        />
-        <TextArea
-          label="About"
-          name="about"
-          rows={7}
-          defaultValue={event?.about}
-        />
-        <div>
-          <Field
-            label="Poster"
-            name="poster"
-            type="file"
-            accept="image/png,image/jpeg,image/webp"
-            hint="PNG, JPG or WebP. 4 MB or smaller. A 4:5 portrait shape fits best."
-          />
-          {event?.poster_url && (
-            <p className="mt-1 text-sm">
+      <nav aria-label="Form sections" className="hidden lg:block sticky top-6">
+        <ul className="border-l-2 border-[#142B45]/20">
+          {SECTIONS.map(([id, label]) => (
+            <li key={id}>
               <a
-                href={event.poster_url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline underline-offset-4"
+                href={`#${id}`}
+                className="block -ml-0.5 border-l-2 border-transparent hover:border-[#142B45] px-4 py-1.5 text-sm font-semibold"
               >
-                See the current poster
+                {label}
               </a>
-              . It stays if you do not choose a new file.
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <div className="space-y-6 min-w-0">
+        <Section id="basics">
+          <Field label="Name" name="name" required defaultValue={event?.name} />
+          <Field label="Tagline" name="tagline" defaultValue={event?.tagline} />
+          <TextArea
+            label="Short description"
+            name="summary"
+            rows={3}
+            defaultValue={event?.summary}
+            hint="Shows on event cards and at the top of the event page."
+          />
+          <div className="grid sm:grid-cols-2 gap-5">
+            <Field
+              label="Category"
+              name="category"
+              placeholder="Marketing"
+              defaultValue={event?.category}
+            />
+            <Field
+              label="Prize pool"
+              name="prize"
+              placeholder="₹40,000"
+              defaultValue={event?.prize}
+            />
+            <Field
+              label="Team size and venue"
+              name="details"
+              placeholder="Teams of 2–4 · NST Pune"
+              defaultValue={event?.details}
+            />
+            <Field
+              label="Display order"
+              name="sort_order"
+              type="number"
+              defaultValue={event?.sort_order ?? 0}
+              hint="Lower numbers show first."
+            />
+          </div>
+          <Field
+            label="Page address"
+            name="slug"
+            defaultValue={event?.slug}
+            hint="The last part of /events/… Leave it empty to make it from the name. If you change it, old links stop working."
+          />
+        </Section>
+
+        <Section
+          id="registration"
+          hint="People register on Unstop. This link opens from the Register button on the event."
+        >
+          <Field
+            label="Unstop registration link"
+            name="unstop_url"
+            inputMode="url"
+            autoComplete="off"
+            placeholder="https://unstop.com/competitions/…"
+            defaultValue={event?.unstop_url ?? ""}
+            hint='Without a link, the button says "Registration opens soon".'
+          />
+          {event?.unstop_url && (
+            <a
+              href={event.unstop_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={SECONDARY}
+            >
+              Test the saved link
+            </a>
+          )}
+        </Section>
+
+        <Section id="poster">
+          <div className="flex flex-col sm:flex-row gap-5">
+            {event?.poster_url && (
+              <div className="relative w-32 aspect-[4/5] shrink-0 border-2 border-[#142B45] overflow-hidden">
+                <EventPoster event={event} sizes="128px" />
+              </div>
+            )}
+            <div className="min-w-0 flex-1">
+              <Field
+                label={event?.poster_url ? "Replace the poster" : "Add a poster"}
+                name="poster"
+                type="file"
+                accept="image/png,image/jpeg,image/webp"
+                hint="PNG, JPG or WebP. 4 MB or smaller. A 4:5 portrait shape fits best."
+              />
+            </div>
+          </div>
+        </Section>
+
+        <Section id="about">
+          <TextArea
+            label="About"
+            name="about"
+            rows={12}
+            defaultValue={event?.about}
+          />
+          <TextArea
+            label="Rules"
+            name="rules"
+            rows={8}
+            defaultValue={event?.rules.join("\n")}
+            hint="Write one rule on each line."
+          />
+        </Section>
+
+        <ListField
+          name="schedule"
+          hint="Rounds and sessions, in order."
+          items={event?.schedule}
+          titleLabel="Round or session"
+          detailLabel="Date, time or place"
+        />
+        <ListField
+          name="prizes"
+          hint="What each position wins."
+          items={event?.prizes}
+          titleLabel="Position"
+          detailLabel="Prize"
+        />
+        <ListField
+          name="announcements"
+          hint="News for participants. Put the newest first."
+          items={event?.announcements}
+          titleLabel="Title"
+          detailLabel="Message"
+        />
+        <ListField
+          name="contacts"
+          hint="These details are public on the event page."
+          items={event?.contacts}
+          titleLabel="Name and role"
+          detailLabel="Email, phone or https link"
+        />
+        <ListField
+          name="faqs"
+          hint="Questions that participants ask."
+          items={event?.faqs}
+          titleLabel="Question"
+          detailLabel="Answer"
+        />
+
+        <div className={`${CARD} sticky bottom-4 z-10 p-4 space-y-3`}>
+          {error && (
+            <p role="alert" className="font-semibold text-red-800">
+              {error}
             </p>
           )}
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <label className="flex items-center gap-3 font-semibold">
+              <input
+                type="checkbox"
+                name="published"
+                defaultChecked={event?.published}
+                className="w-5 h-5 accent-[#142B45]"
+              />
+              Show on the website
+            </label>
+            <button type="submit" disabled={pending} className={PRIMARY}>
+              {pending ? "Saving…" : "Save event"}
+            </button>
+          </div>
         </div>
-        <TextArea
-          label="Rules"
-          name="rules"
-          rows={5}
-          defaultValue={event?.rules.join("\n")}
-          hint="Write one rule on each line."
-        />
-      </div>
-
-      <ListField
-        legend="Schedule"
-        name="schedule"
-        items={event?.schedule}
-        titleLabel="Round or session"
-        detailLabel="Date, time or place"
-      />
-      <ListField
-        legend="Prizes"
-        name="prizes"
-        items={event?.prizes}
-        titleLabel="Position"
-        detailLabel="Prize"
-      />
-      <ListField
-        legend="Announcements"
-        name="announcements"
-        items={event?.announcements}
-        titleLabel="Title"
-        detailLabel="Message"
-      />
-      <ListField
-        legend="Contacts"
-        name="contacts"
-        items={event?.contacts}
-        titleLabel="Name and role"
-        detailLabel="Email, phone or https link"
-      />
-      <ListField
-        legend="Q&A"
-        name="faqs"
-        items={event?.faqs}
-        titleLabel="Question"
-        detailLabel="Answer"
-      />
-
-      <div className="space-y-5 border-t-2 border-[#142B45] pt-6">
-        <label className="flex items-center gap-3 font-semibold">
-          <input
-            type="checkbox"
-            name="published"
-            defaultChecked={event?.published}
-            className="w-5 h-5 accent-[#142B45]"
-          />
-          Published on the website
-        </label>
-        {error && (
-          <p role="alert" className="font-semibold text-red-800">
-            {error}
-          </p>
-        )}
-        <button type="submit" disabled={pending} className={PRIMARY}>
-          {pending ? "Saving…" : "Save event"}
-        </button>
       </div>
     </form>
   );

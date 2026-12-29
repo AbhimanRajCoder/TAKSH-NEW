@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { RegisterNowLink } from "@/components/RegisterNowLink";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 
 interface NavbarProps {
@@ -74,13 +75,12 @@ export function Navbar({ hidden = false }: NavbarProps) {
         </nav>
 
         <div className="flex items-center gap-2 shrink-0">
-          <Link
-            href="/events"
+          <RegisterNowLink
             className="inline-flex items-center gap-1 sm:gap-1.5 rounded-full bg-[#142B45] hover:bg-[#368B9E] text-[#EDF5FA] text-[10px] font-mono font-bold uppercase tracking-[0.12em] sm:tracking-[0.14em] px-3 sm:px-4 py-2 transition-colors"
           >
             <span>Register</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
-          </Link>
+          </RegisterNowLink>
 
           <button
             type="button"

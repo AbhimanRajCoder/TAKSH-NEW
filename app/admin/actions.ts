@@ -84,7 +84,7 @@ export async function saveEvent(
   if (data.length === 0) return { error: "This event no longer exists." };
 
   updateTag("events");
-  redirect("/admin");
+  redirect("/admin?saved=1");
 }
 
 export async function setPublished(form: FormData) {

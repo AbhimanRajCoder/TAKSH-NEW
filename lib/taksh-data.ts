@@ -201,24 +201,26 @@ const EVENT_DEFAULTS = {
 export const FALLBACK_EVENTS: TakshEvent[] = [
   {
     ...EVENT_DEFAULTS,
-    id: "ventureforge",
-    slug: "ventureforge",
-    name: "VentureForge",
-    category: "Entrepreneurship",
-    tagline: "From problem to venture.",
-    prize: "₹1,00,000",
+    id: "karobaar",
+    slug: "karobaar",
+    name: "Karobaar: The CEO Challenge",
+    category: "Startup Pitch",
+    tagline: "Think Like a Founder. Pitch Like a CEO.",
+    details: "Teams of 1–5 · ₹399 per team · Hybrid",
+    prize: "Up to ₹50,000",
     summary:
-      "Identify a real-world problem and develop a viable, scalable startup idea from zero to pitch-ready.",
+      "The flagship startup pitch competition of Taksh'27. Submit your pitch deck and video online, then pitch live to founders and investors at the finale.",
     poster_url: "/posters/venture-forge.webp",
     schedule: [
-      { title: "Idea submission", detail: "Online" },
-      { title: "Venture presentation", detail: "Online" },
-      { title: "Grand finale", detail: "Top 6 teams · NST Pune" },
+      { title: "Round 1 opens", detail: "30 Dec 2026 · Online" },
+      { title: "Round 1 closes", detail: "17 Jan 2027, 11:59 PM IST" },
+      { title: "Finalists announced", detail: "20 Jan 2027 · Up to 8–10 teams" },
+      { title: "Grand Finale", detail: "29 Jan 2027 · NST Pune" },
     ],
     rules: [
-      "Teams of 2–4 · Online preliminaries · Offline finals at NST Pune.",
-      "Original problem statement, market validation, and revenue/impact model required.",
-      "Top 6 shortlisted teams pitch live before founders and investors.",
+      "Open to current school, UG and PG students.",
+      "₹399 per team, strictly non-refundable. Covers Round 1 only.",
+      "All members of a finalist team attend the finale in person.",
     ],
     sort_order: 1,
   },
@@ -311,13 +313,13 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: "team-size",
     question: "What is the team size for national competitions?",
     answer:
-      "Both national competitions—VentureForge and BrandStorm—require teams of 2 to 4 members. Inter-college and cross-disciplinary teams are allowed.",
+      "Karobaar takes teams of 1 to 5 members, so you can enter alone. BrandStorm takes teams of 2 to 4 members. Inter-college teams are allowed in both.",
   },
   {
     id: "online-vs-offline",
     question: "Are the competitions online or offline?",
     answer:
-      "Preliminary rounds (idea submission and virtual presentation) are conducted online. The top 6 shortlisted teams in each competition are invited for the offline Grand Finale at Newton School of Technology (NST), Pune on 29 January 2027.",
+      "Preliminary rounds are conducted online. Shortlisted teams (up to 8–10 for Karobaar, 6 for BrandStorm) are invited for the offline Grand Finale at Newton School of Technology (NST), Pune on 29 January 2027.",
   },
   {
     id: "accommodation",

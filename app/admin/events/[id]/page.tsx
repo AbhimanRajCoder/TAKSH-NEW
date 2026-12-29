@@ -28,10 +28,10 @@ export default async function EditEventPage({
   return (
     <div className="space-y-8">
       <div className="space-y-2">
-        <Link href="/admin" className="underline underline-offset-4">
+        <Link href="/admin" className="inline-block underline underline-offset-4">
           All events
         </Link>
-        <h1 className="font-display text-3xl font-extrabold break-words">
+        <h1 className="font-display text-2xl sm:text-3xl font-extrabold break-words">
           {event ? `Edit ${event.name}` : "Add event"}
         </h1>
       </div>
