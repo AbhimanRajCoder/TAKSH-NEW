@@ -12,7 +12,7 @@ interface NavbarProps {
 
 const NAV_LINKS = [
   { label: "Manifesto", href: "/#awakening" },
-  { label: "Speakers", href: "/#experiences" },
+  { label: "Speakers", href: "/#past-speakers" },
   { label: "Arena", href: "/#competitions" },
   { label: "Agenda", href: "/#agenda" },
   { label: "Events", href: "/events" },

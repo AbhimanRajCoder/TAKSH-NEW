@@ -1,79 +1,5 @@
 import type { TakshEvent } from "@/lib/events";
 
-export const MANIFESTO_STATS = [
-  { value: "1,000+", label: "Expected attendees" },
-  { value: "20–25", label: "Target startups" },
-  { value: "3", label: "National competitions" },
-  { value: "₹90,000", label: "Proposed prize pool" },
-];
-
-export interface Speaker {
-  id: string;
-  name: string;
-  role: string;
-  org: string;
-  tag: string;
-  photo: string;
-  bio: string;
-}
-
-export const ECOSYSTEM_SPEAKERS: Speaker[] = [
-  {
-    id: "nitish-venkatraman",
-    name: "Nitish Krishna Ganesan Venkatraman",
-    role: "General Partner & Venture Mentor",
-    org: "AquaTerra Capital · SharkSphere",
-    tag: "VENTURE CAPITAL",
-    photo: "/speakers/nitish_krishna.jpg",
-    bio: "Advising early-stage founders on capital-raising strategy, supply chain scaling, and institutional unit economics.",
-  },
-  {
-    id: "madhurima-agarwal",
-    name: "Madhurima Agarwal",
-    role: "Ecosystem & Startup Leader",
-    org: "SharkSphere Masterclass",
-    tag: "ECOSYSTEM",
-    photo: "/speakers/madhurima_agarwal.jpg",
-    bio: "Mentoring student founders on enterprise partnerships, product positioning, and scaling early-stage ventures.",
-  },
-  {
-    id: "vaibhav-domkundwar",
-    name: "Vaibhav Domkundwar",
-    role: "Founder & Seed Investor",
-    org: "Better Capital · SharkSphere",
-    tag: "SEED INVESTOR",
-    photo: "/speakers/vaibhav_domkundwar.jpg",
-    bio: "Backing category-defining Indian founders at day zero and helping teams sharpen product-market fit.",
-  },
-  {
-    id: "aditi-jaitly",
-    name: "Aditi Jaitly",
-    role: "Venture & Growth Operator",
-    org: "SharkSphere Masterclass",
-    tag: "GROWTH",
-    photo: "/speakers/aditi_jaitly.jpg",
-    bio: "Unpacking early distribution playbooks, customer discovery, and go-to-market execution for new startups.",
-  },
-  {
-    id: "nikhil-malankar",
-    name: "Nikhil Malankar",
-    role: "Founder & Tech Builder",
-    org: "GameEon · SharkSphere",
-    tag: "PRODUCT & TECH",
-    photo: "/speakers/nikhil_malankar.jpg",
-    bio: "Building interactive digital products from India for the world with lean, execution-focused teams.",
-  },
-  {
-    id: "vivek-sridhar",
-    name: "Vivek Sridhar",
-    role: "CTO & Developer Advocate",
-    org: "Microsoft · SharkSphere",
-    tag: "CLOUD & AI",
-    photo: "/speakers/vivek_sridhar.jpeg",
-    bio: "Empowering student builders to architect scalable cloud-native and AI-powered applications.",
-  },
-];
-
 /** Hosts of earlier Shark Sphere masterclasses. Source: ecosystem.shark-sphere.com */
 /** `focus` is the horizontal crop point, for photos where the face is off centre. */
 export const PAST_SPEAKERS = [
@@ -175,7 +101,7 @@ export interface Sponsor {
   url: string;
 }
 
-/** Add confirmed sponsors here. The sponsors page shows an open call while this list is empty. */
+/** Add confirmed sponsors here. The sponsors page hides the logo grid while this list is empty. */
 export const SPONSORS: Sponsor[] = [];
 
 const EVENT_DEFAULTS = {

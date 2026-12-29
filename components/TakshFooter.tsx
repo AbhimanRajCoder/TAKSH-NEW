@@ -38,7 +38,7 @@ export function TakshFooter() {
             {[
               { label: "Home", href: "/#arrival" },
               { label: "Manifesto", href: "/#awakening" },
-              { label: "Speakers", href: "/#experiences" },
+              { label: "Speakers", href: "/#past-speakers" },
               { label: "The Arena", href: "/#competitions" },
               { label: "Summit Agenda", href: "/#agenda" },
             ].map((item) => (

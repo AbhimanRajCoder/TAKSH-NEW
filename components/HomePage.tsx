@@ -23,25 +23,13 @@ import { VoxelHeritageLayer } from "@/components/VoxelHeritageLayer";
 gsap.registerPlugin(ScrollTrigger);
 import {
   AGENDA_ITEMS,
-  ECOSYSTEM_SPEAKERS,
   FAQ_ITEMS,
 } from "@/lib/taksh-data";
 import type { TakshEvent } from "@/lib/events";
 
-const LOTUS_PALETTE = [
-  "#A6EDFF",
-  "#83BBD4",
-  "#A5AED9",
-  "#2B468B",
-  "#142B45",
-  "#EDF5FA",
-];
-
 export function HomePage({ events }: { events: TakshEvent[] }) {
-  const [activeSpeakerIdx, setActiveSpeakerIdx] = useState(0);
   const [hideNav, setHideNav] = useState(false);
 
-  const speakerCardRef = useRef<HTMLDivElement>(null);
   const heroSectionRef = useRef<HTMLElement>(null);
   const heroContentRef = useRef<HTMLDivElement>(null);
   const pillarProgressRef = useRef<number>(0);
@@ -133,9 +121,6 @@ export function HomePage({ events }: { events: TakshEvent[] }) {
       mm.revert();
     };
   }, []);
-
-  const activeSpeaker =
-    ECOSYSTEM_SPEAKERS[activeSpeakerIdx] ?? ECOSYSTEM_SPEAKERS[0];
 
   return (
     <div className="min-h-screen bg-[#EBF3F1] text-[#142B45] relative overflow-x-clip">
@@ -234,144 +219,6 @@ export function HomePage({ events }: { events: TakshEvent[] }) {
       <ColdMarqueeTicker />
 
       {/* ============================================================
-          ACT 03 — SPEAKERS ("Learn from those who build.")
-      ============================================================ */}
-      <section
-        id="experiences"
-        className="relative bg-[#368B9E] text-[#EDF5FA] cold-riso-dark py-20 sm:py-28 border-b-2 border-[#142B45]"
-      >
-        <div className="max-w-7xl mx-auto px-6 sm:px-10 space-y-12">
-          <div className="grid lg:grid-cols-12 gap-8 items-end">
-            <div className="lg:col-span-7 space-y-4">
-              <span className="inline-block font-mono text-xs sm:text-[11px] font-bold uppercase tracking-[0.14em] sm:tracking-[0.18em] px-3 py-1 bg-[#142B45] text-[#A6EDFF] -rotate-1 sticker-cut">
-                03 / SPEAKERS · SHARKSPHERE
-              </span>
-              <h2 className="font-display text-4xl sm:text-6xl font-extrabold tracking-[-0.03em] leading-[0.95]">
-                Learn from those who build.
-              </h2>
-              <p className="text-base text-[#EDF5FA]/85 max-w-xl">
-                Founders, investors, and ecosystem operators joining TAKSH 2027
-                to share unfiltered playbooks from zero to scale.
-              </p>
-            </div>
-            <div className="hidden md:block lg:col-span-5 h-52 sm:h-72 lg:h-80 w-full">
-              <OutlineGlbViewer
-                modelUrl="/models/fleur-de-lotus.glb"
-                solidMode
-                tintPalette={LOTUS_PALETTE}
-                zoom={1.45}
-                rotateSpeed={0.22}
-                cameraPitch={0.42}
-              />
-            </div>
-          </div>
-
-          {/* ASYMMETRIC EDITORIAL ROSTER — 6 SHARKSPHERE ECOSYSTEM SPEAKERS */}
-          <div className="grid lg:grid-cols-12 gap-6 lg:gap-8 items-start pt-4 min-w-0 w-full">
-            {/* Left: Active Speaker Spotlight Plate */}
-            <div
-              ref={speakerCardRef}
-              className="scroll-mt-24 lg:col-span-5 min-w-0 w-full bg-[#EBF3F1] text-[#142B45] pop-box overflow-hidden"
-            >
-              <div className="relative h-72 sm:h-96 w-full bg-[#CFE5E5] border-b-2 border-[#142B45] overflow-hidden">
-                <Image
-                  key={activeSpeaker.id}
-                  src={activeSpeaker.photo}
-                  alt={activeSpeaker.name}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 42vw"
-                  className="object-cover object-top"
-                />
-                <span className="absolute top-3 left-3 sm:top-4 sm:left-4 font-mono text-xs font-bold px-2.5 py-1 bg-[#142B45] text-[#A6EDFF]">
-                  0{activeSpeakerIdx + 1} /
-                </span>
-                <span className="absolute top-3 right-3 sm:top-4 sm:right-4 font-mono text-xs sm:text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 bg-[#A6EDFF] border border-[#142B45] text-[#142B45]">
-                  {activeSpeaker.tag}
-                </span>
-              </div>
-
-              <div className="p-5 sm:p-7 space-y-2.5 sm:space-y-3 min-w-0">
-                <h3 className="font-display text-xl sm:text-3xl font-extrabold leading-tight break-words">
-                  {activeSpeaker.name}
-                </h3>
-                <p className="font-mono text-xs sm:text-[11px] uppercase tracking-wider text-[#2B468B] break-words">
-                  {activeSpeaker.role} · {activeSpeaker.org}
-                </p>
-                <p className="text-sm text-[#142B45]/85 leading-relaxed">
-                  {activeSpeaker.bio}
-                </p>
-              </div>
-            </div>
-
-            {/* Right: Sleek Interactive Numbered Roster */}
-            <div className="lg:col-span-7 min-w-0 w-full border-t-2 border-[#EDF5FA]/40 divide-y divide-[#EDF5FA]/25 overflow-hidden">
-              {ECOSYSTEM_SPEAKERS.map((sp, idx) => {
-                const isActive = idx === activeSpeakerIdx;
-                return (
-                  <button
-                    key={sp.id}
-                    type="button"
-                    onMouseEnter={() => setActiveSpeakerIdx(idx)}
-                    onClick={() => {
-                      setActiveSpeakerIdx(idx);
-                      // Below lg the card is above this list, so the change can be off screen.
-                      if (!window.matchMedia("(min-width: 1024px)").matches) {
-                        speakerCardRef.current?.scrollIntoView();
-                      }
-                    }}
-                    className={`w-full max-w-full min-w-0 overflow-hidden text-left py-3.5 sm:py-4 px-3 sm:px-5 flex items-center justify-between gap-3 sm:gap-4 transition-all cursor-pointer ${
-                      isActive
-                        ? "bg-[#142B45] text-[#EDF5FA]"
-                        : "hover:bg-[#142B45]/40 text-[#EDF5FA]"
-                    }`}
-                  >
-                    <div className="flex items-center gap-3 sm:gap-4 min-w-0 flex-1">
-                      <span
-                        className={`font-mono text-xs font-bold shrink-0 ${
-                          isActive ? "text-[#A6EDFF]" : "text-[#EDF5FA]/65"
-                        }`}
-                      >
-                        0{idx + 1}
-                      </span>
-
-                      <div className="relative w-10 h-10 sm:w-12 sm:h-12 rounded-full overflow-hidden border-2 border-[#A6EDFF]/60 shrink-0 bg-[#CFE5E5]">
-                        <Image
-                          src={sp.photo}
-                          alt={sp.name}
-                          fill
-                          sizes="48px"
-                          className="object-cover object-top"
-                        />
-                      </div>
-
-                      <div className="min-w-0 flex-1">
-                        <div className="font-display text-base sm:text-xl font-bold sm:truncate">
-                          {sp.name}
-                        </div>
-                        <div className="font-mono text-xs sm:text-[11px] uppercase tracking-wider text-[#A6EDFF]/85 sm:truncate">
-                          {sp.role} · {sp.org}
-                        </div>
-                      </div>
-                    </div>
-
-                    <span
-                      className={`hidden sm:inline-block shrink-0 font-mono text-xs sm:text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 border ${
-                        isActive
-                          ? "bg-[#A6EDFF] text-[#142B45] border-[#142B45]"
-                          : "border-[#EDF5FA]/35 text-[#EDF5FA]/80"
-                      }`}
-                    >
-                      {sp.tag}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ============================================================
           PAST SPEAKERS (Shark Sphere masterclasses)
       ============================================================ */}
       <section
@@ -397,7 +244,7 @@ export function HomePage({ events }: { events: TakshEvent[] }) {
       </section>
 
       {/* ============================================================
-          ACT 04 — THE ARENA (Cold Pop Stacked Competition Bands)
+          ACT 03 — THE ARENA (Cold Pop Stacked Competition Bands)
       ============================================================ */}
       <ColdMarqueeTicker
         variant="ink"
