@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- head -->
+    <title>Taksh, the E-Summit of Newton School of Technology</title>
+    <meta name="description" content="Ancient roots, infinite possibilities. One day of challenges, startup showcases and discussions, run by Shark Sphere." />
+    <meta property="og:title" content="Taksh, the E-Summit of Newton School of Technology" />
+    <meta property="og:description" content="Ancient roots, infinite possibilities. One day of challenges, startup showcases and discussions, run by Shark Sphere." />
+    <script type="module" src="/src/flight.js"></script>
+    <script type="module" src="/src/cards.js"></script>
+  </head>
+  <body>
+    <!-- header -->
+    <main id="main">
+      <section class="flight">
+        <div class="stage">
+          <picture>
+            <source media="(max-aspect-ratio: 1/1)" srcset="/flight/tall/001.webp" />
+            <img src="/flight/wide/001.webp" alt="The word Taksh in gold letters, standing in still water before a carved stone hall lit by oil lamps" fetchpriority="high" />
+          </picture>
+          <canvas aria-hidden="true"></canvas>
+          <div class="cap hero" data-from="0" data-to="0.12">
+            <h1><span class="hidden">Taksh. </span>Ancient roots. Infinite possibilities.</h1>
+            <div>
+              <p>{{when}}<br />Newton School of Technology, Pune</p>
+              <a class="button" href="/register">Register</a>
+            </div>
+          </div>
+          <p class="cap" data-from="0.30" data-to="0.45">At Takshashila, scholars crossed half a continent to ask better questions.</p>
+          <p class="cap" data-from="0.52" data-to="0.70">The questions outlived the walls. Now they are about code, companies and machines.</p>
+          <p class="cap" data-from="0.86" data-to="1.01">We know where our curiosity comes from. We don’t know how far it can take us.</p>
+        </div>
+      </section>
+
+      <section class="sand objects">
+        <h2>Pick your way in</h2>
+        <ul id="cards"></ul>
+        <a class="button dark" href="/events">See all events</a>
+      </section>
+
+      <section class="scene" style="--img: url(/img/turning.webp)">
+        <div>
+          <h2>A hall that changes as you walk through it</h2>
+          <p>It starts as carved sandstone and ends as something nobody has built yet. That is the whole idea of Taksh.</p>
+          <a class="button" href="/story">Read the story</a>
+        </div>
+      </section>
+    </main>
+    <!-- footer -->
+  </body>
+</html>

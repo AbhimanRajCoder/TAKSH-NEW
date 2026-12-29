@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- head -->
+    <title>TAKSH, the student E-Summit at Newton School of Technology, Pune</title>
+    <meta name="description" content="Pitch an idea, build a brand or meet investors at TAKSH, the one-day E-Summit at Newton School of Technology, Pune. Find an event and register on Unstop." />
+    <meta property="og:title" content="TAKSH, the student E-Summit in Pune" />
+    <meta property="og:description" content="Explore the events at Newton School of Technology, Pune, and register on Unstop." />
+    <link rel="stylesheet" href="/src/summit.css" />
+    <script type="module" src="/src/cards.js"></script>
+    <script type="module" src="/src/hero.js"></script>
+  </head>
+  <body class="home summit">
+    <!-- header -->
+    <main id="main">
+      <section class="launch" aria-labelledby="name">
+        <h1 id="name">
+          <picture>
+            <source media="(max-aspect-ratio: 1/1)" srcset="/hero/tall/21.webp" width="780" height="1442" />
+            <img src="/hero/wide/21.webp" alt="TAKSH" width="1920" height="980" fetchpriority="high" draggable="false" />
+          </picture>
+          <canvas aria-hidden="true"></canvas>
+        </h1>
+        <p class="lead">Join Pune’s student <span class="whole">E-Summit</span> to pitch an idea, build a brand or meet investors.</p>
+        <div class="place">
+          <p>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4m8-4v4"/></svg>
+            {{when}}
+          </p>
+          <p>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.75"/></svg>
+            Newton School of Technology, Pune
+          </p>
+        </div>
+        <div class="actions">
+          <a class="primary" href="/register">Register</a>
+          <a class="secondary" href="#events">See events</a>
+        </div>
+      </section>
+
+      <section class="programme" id="events" aria-labelledby="event-heading">
+        <div class="section-head">
+          <h2 id="event-heading">Find your event</h2>
+          <p>Registration is on Unstop.</p>
+        </div>
+        <div class="list-space">
+          <p id="cards-fallback"><a href="/events">View all events</a></p>
+          <p id="cards-empty" hidden>Events will be announced here.</p>
+          <ul id="cards" aria-label="Events"></ul>
+        </div>
+      </section>
+
+      <section class="organiser" aria-labelledby="cell-heading">
+        <div>
+          <h2 id="cell-heading">Shark Sphere</h2>
+          <p>We’re the entrepreneurship cell at Newton School of Technology, Pune. We run TAKSH and help students build startups year-round.</p>
+          <a href="/club">Meet the team</a>
+        </div>
+        <p><strong>₹1 crore+</strong>combined revenue from student startups</p>
+        <p><strong>30+</strong>startups built by students in the cell</p>
+      </section>
+
+      <section class="questions" aria-labelledby="questions-heading">
+        <h2 id="questions-heading">Common questions</h2>
+        <div>
+          <details>
+            <summary>Do I need a startup to attend?</summary>
+            <p>No. Bring an idea, a skill or a question.</p>
+          </details>
+          <details>
+            <summary>What can I do in one day?</summary>
+            <p>Take on a challenge, see student startups, join a discussion or meet people to build with.</p>
+          </details>
+          <details>
+            <summary>How do I register?</summary>
+            <p>Choose an event on the <a href="/register">registration page</a>. When registration opens, follow its Unstop link to complete the form.</p>
+          </details>
+          <details>
+            <summary>Can my company partner with TAKSH?</summary>
+            <p>Yes. Write to <a href="mailto:{{email}}?subject=Partnering%20with%20TAKSH">{{email}}</a>.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="closing">
+        <h2>Ancient roots. Infinite possibilities.</h2>
+        <a href="/story">Read the story behind TAKSH.</a>
+        <div class="place"><p>{{when}}</p><p>Newton School of Technology, Pune</p></div>
+        <a class="primary" href="/register">Register</a>
+      </section>
+    </main>
+    <!-- footer -->
+  </body>
+</html>

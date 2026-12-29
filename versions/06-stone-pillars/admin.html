@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- head -->
+    <title>Taksh events admin</title>
+    <meta name="robots" content="noindex" />
+    <link rel="stylesheet" href="/src/admin.css" />
+    <script type="module" src="/src/admin.js"></script>
+  </head>
+  <body class="admin">
+    <header>
+      <a href="/"><img src="/mark.svg" alt="Taksh home" width="52" height="47" /></a>
+      <h1>Events admin</h1>
+      <button id="signout" class="quiet" hidden>Sign out</button>
+    </header>
+    <main id="main">
+      <p id="status" role="status"></p>
+
+      <form id="signin" hidden>
+        <label>Admin password <input name="password" type="password" autocomplete="current-password" required /></label>
+        <button>Sign in</button>
+      </form>
+
+      <section id="list" hidden>
+        <div class="top"><h2>All events</h2><button id="add">Add an event</button></div>
+        <p>This is the order on the website. Saved changes show there within about ten seconds.</p>
+        <ul></ul>
+      </section>
+
+      <form id="edit" hidden novalidate>
+        <div class="top"><h2></h2><button type="button" class="quiet" data-close>Back to all events</button></div>
+        <fieldset>
+          <legend>Basics</legend>
+          <label>Name <input name="title" maxlength="80" required /></label>
+          <label>Type <input name="category" maxlength="60" /><small>For example: Startup challenge</small></label>
+          <label>Tagline <input name="tagline" maxlength="120" /></label>
+          <label>Short description <textarea name="summary" rows="2" maxlength="240"></textarea><small>Shown in the event lists. Needed before publishing.</small></label>
+          <label>Full description <textarea name="description" rows="7" maxlength="6000"></textarea><small>Leave an empty line between paragraphs.</small></label>
+          <label>Page address <input name="slug" maxlength="60" /><small>The end of the link, /events/your-event. Left empty, it is made from the name. Changing it breaks links already shared.</small></label>
+        </fieldset>
+        <fieldset>
+          <legend>Poster</legend>
+          <img id="poster" alt="" hidden />
+          <label>Upload a picture <input id="file" type="file" accept="image/jpeg,image/png,image/webp" /></label>
+          <button type="button" class="quiet" id="noposter" hidden>Remove the poster</button>
+          <label>What the poster shows <input name="imageAlt" maxlength="200" /><small>Read aloud to people who cannot see it.</small></label>
+        </fieldset>
+        <fieldset>
+          <legend>When, where and who</legend>
+          <label>Date and time <input name="date" maxlength="120" /></label>
+          <label>Venue <input name="venue" maxlength="120" /></label>
+          <label>Who can enter <input name="team" maxlength="80" /><small>For example: Teams of 2 to 4</small></label>
+          <label>Contact for questions <input name="contact" maxlength="200" /></label>
+        </fieldset>
+        <fieldset>
+          <legend>Registration on Unstop</legend>
+          <label>Unstop link <input name="registerUrl" type="url" inputmode="url" maxlength="500" placeholder="https://unstop.com/" /></label>
+          <label>Register by <input name="deadline" maxlength="120" /></label>
+          <label class="check"><input name="needsRegistration" type="checkbox" /> Say “Registration opens here soon” until there is a link</label>
+        </fieldset>
+        <fieldset data-rows="schedule"><legend>Schedule or rounds</legend><ul></ul><button type="button" class="quiet">Add a round</button></fieldset>
+        <fieldset data-rows="prizes"><legend>Prizes</legend><ul></ul><button type="button" class="quiet">Add a prize</button></fieldset>
+        <fieldset>
+          <legend>Rules</legend>
+          <label>One rule on each line <textarea name="rules" rows="6"></textarea></label>
+        </fieldset>
+        <fieldset>
+          <legend>On the website</legend>
+          <label class="check"><input name="published" type="checkbox" /> Published</label>
+          <label class="check"><input name="featured" type="checkbox" /> Show on the home page (large, when it has a poster)</label>
+        </fieldset>
+        <p id="problem" role="alert"></p>
+        <div class="save"><button>Save</button><button type="button" class="quiet" data-close>Cancel</button></div>
+      </form>
+    </main>
+  </body>
+</html>

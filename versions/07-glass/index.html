@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- head -->
+    <title>TAKSH, the E-Summit of Newton School of Technology, Pune</title>
+    <meta name="description" content="Founders, investors and student builders meet for one day at Newton School of Technology, Pune. See the events and speakers, and register on Unstop." />
+    <meta property="og:title" content="TAKSH, the E-Summit in Pune" />
+    <meta property="og:description" content="Founders, investors and student builders, together for one day. {{when}}." />
+    <script type="module" src="/src/cards.js"></script>
+    <script type="module" src="/src/hero.js"></script>
+  </head>
+  <body class="home">
+    <!-- header -->
+    <main id="main">
+      <section class="hero" aria-labelledby="name">
+        <div class="welcome">
+          <h1 id="name" class="name">TAKSH</h1>
+          <p class="tagline">Apogee of Ambition</p>
+          <p class="where"><strong>{{when}}</strong><br />One-day E-Summit at <span>Newton School of Technology, Pune</span></p>
+          <p class="actions"><a class="button" href="/register">Register</a><a href="#events">See events</a></p>
+        </div>
+        <div class="scene" role="img" aria-label="Seven glass pillars spiral around a gold sphere">
+          <picture>
+            <source media="(max-aspect-ratio: 1/1), (max-width: 700px)" srcset="/turn/tall/01.webp" />
+            <img src="/turn/wide/01.webp" alt="" width="1600" height="1000" fetchpriority="high" draggable="false" />
+          </picture>
+          <canvas hidden></canvas>
+        </div>
+        <div class="selector" role="group" aria-label="The seven pillars of TAKSH" hidden>
+          <ol class="pillars">
+            <li><button type="button" aria-pressed="true" data-question="What can we imagine?">Vision</button></li>
+            <li><button type="button" aria-pressed="false" data-question="What can we change?">Innovation</button></li>
+            <li><button type="button" aria-pressed="false" data-question="What can we build?">Enterprise</button></li>
+            <li><button type="button" aria-pressed="false" data-question="Who will lead?">Leadership</button></li>
+            <li><button type="button" aria-pressed="false" data-question="How will we grow?">Capital</button></li>
+            <li><button type="button" aria-pressed="false" data-question="Who will build with us?">Collaboration</button></li>
+            <li><button type="button" aria-pressed="false" data-question="What will we leave behind?">Impact</button></li>
+          </ol>
+          <p id="ask" aria-live="polite" aria-atomic="true">What can we imagine?</p>
+        </div>
+      </section>
+      <noscript><p class="after"><a href="/story">Explore the seven pillars of TAKSH</a></p></noscript>
+
+      <section class="film" aria-labelledby="film-heading">
+        <h2 id="film-heading">India needs founders.</h2>
+        <div class="screen">
+          <video id="film" poster="/film/poster.webp" width="1280" height="720" controls muted playsinline preload="none" aria-label="The TAKSH film. Its words are written on screen.">
+            <source src="/film/taksh.webm" type="video/webm" />
+            <source src="/film/taksh.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <p class="actions"><button class="button" type="button" id="sound" hidden>Play with sound</button> <span>1 minute 25 seconds</span></p>
+      </section>
+
+      <section class="programme" id="events" aria-labelledby="events-heading">
+        <div class="head">
+          <h2 id="events-heading">Events</h2>
+          <p><strong>₹2,00,000</strong> prize pool</p>
+        </div>
+        <p id="cards-empty" hidden>Events will be announced here.</p>
+        <ul id="cards" class="cards" aria-label="Events"></ul>
+        <ul id="others" class="shelf" aria-label="More events"></ul>
+        <p class="after"><a href="/events">See all events</a></p>
+      </section>
+
+      <section class="speakers" id="speakers" aria-labelledby="speakers-heading">
+        <h2 id="speakers-heading">Speakers</h2>
+        <article class="lead">
+          <img src="/speakers/aman-gupta.webp" alt="Aman Gupta" width="1022" height="1043" loading="lazy" />
+          <div>
+            <h3>Aman Gupta</h3>
+            <p class="role">Co-founder and CMO of boAt Lifestyle, Shark Tank India</p>
+            <p>He built one of India’s most iconic consumer tech brands from the ground up. Hear him on ambition, brand obsession and scaling for Gen Z India.</p>
+            <p class="slot">Main stage keynote</p>
+          </div>
+        </article>
+        <ul class="people">
+          <li><h3>Nitish Krishna Ganesan Venkatraman</h3><p>General Partner, AquaTerra Capital</p></li>
+          <li><h3>Madhurima Agarwal</h3><p>Ecosystem and startup leader</p></li>
+          <li><h3>Vaibhav Domkundwar</h3><p>Founder and seed investor, Better Capital</p></li>
+          <li><h3>Aditi Jaitly</h3><p>Venture and growth operator</p></li>
+          <li><h3>Nikhil Malankar</h3><p>Founder, GameEon</p></li>
+          <li><h3>Vivek Sridhar</h3><p>CTO and developer advocate, Microsoft</p></li>
+        </ul>
+      </section>
+
+      <section class="day" id="day" aria-labelledby="day-heading">
+        <div class="head">
+          <h2 id="day-heading">The day</h2>
+          <p>{{when}}. Timings will be announced.</p>
+        </div>
+        <ol>
+          <li>Opening ceremony</li>
+          <li>Founder keynote and conversations</li>
+          <li>Parallel learning experiences</li>
+          <li>Startup showcase and networking</li>
+          <li>Investors Arena and competition finals</li>
+          <li>Dealroom and Mentor Hours</li>
+          <li>Awards and closing ceremony</li>
+        </ol>
+      </section>
+
+      <section class="questions" id="questions" aria-labelledby="questions-heading">
+        <h2 id="questions-heading">Questions</h2>
+        <div>
+          <details name="faq" open><summary>Who can attend?</summary><p>University students, aspiring founders, early-stage startup teams, mentors and investors from across India.</p></details>
+          <details name="faq"><summary>How do I register?</summary><p>Every registration is on Unstop. Open the <a href="/register">registration page</a>, choose your event and follow its link.</p></details>
+          <details name="faq"><summary>What is the team size?</summary><p>VentureForge and BrandStorm need teams of 2 to 4. You can team up across colleges and courses.</p></details>
+          <details name="faq"><summary>Are the competitions online?</summary><p>The first rounds are online. The top six teams in each competition come to Newton School of Technology, Pune for the grand finale on {{when}}.</p></details>
+          <details name="faq"><summary>Is there a place to stay?</summary><p>Shortlisted finalists from outside Pune will get guidance on stays near the campus once results are out.</p></details>
+          <details name="faq"><summary>Can my company partner with TAKSH?</summary><p>Yes. Write to <a href="mailto:{{email}}?subject=Partnering%20with%20TAKSH">{{email}}</a>.</p></details>
+        </div>
+      </section>
+    </main>
+    <!-- footer -->
+  </body>
+</html>

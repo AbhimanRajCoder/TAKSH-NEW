@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- head -->
+    <title>Register for TAKSH — Newton School of Technology, Pune</title>
+    <meta name="description" content="Check which TAKSH events are open for registration and go directly to their Unstop forms." />
+    <meta property="og:title" content="Register for TAKSH" />
+    <meta property="og:description" content="Check event registration at the student E-Summit of Newton School of Technology, Pune." />
+    <link rel="stylesheet" href="/src/summit.css" />
+    <script type="module" src="/src/cards.js"></script>
+  </head>
+  <body class="register summit">
+    <!-- header -->
+    <main id="main">
+      <section class="registration">
+        <h1>Register for TAKSH</h1>
+        <div class="place"><p>{{when}}</p><p>Newton School of Technology, Pune</p></div>
+      </section>
+      <section class="programme" aria-labelledby="event-heading">
+        <h2 class="hidden" id="event-heading">Event registration</h2>
+        <div class="availability" aria-live="polite">
+          <p id="register-soon" hidden><strong>Registration hasn’t opened yet.</strong> Follow <a href="https://www.instagram.com/taksh.esummit/">TAKSH on Instagram</a> for the announcement.</p>
+          <p id="register-open" hidden><strong>Registration is open.</strong> Choose your event and complete its form on Unstop.</p>
+          <p id="cards-fallback">Registration is on Unstop. <a href="/events">Check the event pages for registration links.</a></p>
+        </div>
+        <div class="list-space">
+          <p id="cards-empty" hidden>No registration forms are listed yet.</p>
+          <ul id="cards" data-registration aria-label="Events with registration"></ul>
+        </div>
+        <div class="registration-help">
+          <a href="/#events">See all events</a>
+          <p>Questions? <a href="mailto:{{email}}">{{email}}</a></p>
+        </div>
+      </section>
+    </main>
+    <!-- footer -->
+  </body>
+</html>

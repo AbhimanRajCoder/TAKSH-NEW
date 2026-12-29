@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- head -->
+    <title>TAKSH — E-Summit at Newton School of Technology, Pune</title>
+    <meta name="description" content="Join Shark Sphere for TAKSH, the E-Summit of Newton School of Technology, Pune. Explore the events and register on Unstop." />
+    <meta property="og:title" content="TAKSH — Newton School of Technology, Pune" />
+    <meta property="og:description" content="Ancient roots. Infinite possibilities. One day of entrepreneurship with Shark Sphere." />
+    <link rel="stylesheet" href="/src/home.css" />
+    <script type="module" src="/src/home.js"></script>
+  </head>
+  <body class="home">
+    <!-- header -->
+    <main id="main">
+      <section class="cover cloth" aria-labelledby="summit">
+        <h1 id="summit" class="hidden">TAKSH</h1>
+        <div class="relics" aria-hidden="true">
+          <img class="relic sun" src="/img/sun.webp" width="430" height="429" alt="" />
+          <img class="relic tree" src="/img/tree.webp" width="330" height="330" alt="" />
+          <img class="relic wheel" src="/img/wheel.webp" width="352" height="362" alt="" />
+        </div>
+        <p class="summit-date"><span></span>{{when}}<span></span></p>
+        <div class="mint">
+          <button type="button" class="ingot" aria-label="Strike the silver">
+            <img id="silver" src="/img/taksh.webp" alt="TAKSH carved into a hand-cut silver bar between the Taksh mark and a sun punch" width="2048" height="589" fetchpriority="high" />
+            <canvas id="metal" aria-hidden="true"></canvas>
+            <span class="spark" aria-hidden="true"></span>
+          </button>
+          <button class="cue" type="button">
+            <svg viewBox="0 0 80 54" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" aria-hidden="true">
+              <path d="M74 46C37 55 11 34 13 5M3 18L13 4L24 17"/>
+            </svg>
+            Strike the silver
+          </button>
+        </div>
+        <div class="invitation">
+          <p class="motto">Ancient roots. Infinite possibilities.</p>
+          <p class="host">The E-Summit of <span>Newton School of Technology, Pune</span></p>
+          <div class="actions">
+            <a class="pass" href="/register">Register</a>
+            <a class="outline" href="/events">Explore events</a>
+          </div>
+        </div>
+        <p id="strike-status" class="hidden" role="status"></p>
+      </section>
+
+      <section class="ledger paper" aria-labelledby="programme">
+        <div class="margin">
+          <h2 id="programme">Events</h2>
+          <p>Pick an event to see the details. Strike its symbol into your silver.</p>
+          <div id="impressions" aria-hidden="true"></div>
+          <a class="piece-link" href="#piece">See your silver</a>
+        </div>
+        <div class="entries">
+          <ul id="cards"></ul>
+          <a class="outline" href="/events">See all events</a>
+        </div>
+      </section>
+
+      <section class="origin">
+        <img src="/img/strike.webp" alt="A steel punch pressed into silver beside two deeply struck suns" width="1820" height="728" loading="lazy" />
+        <div>
+          <h2>It starts with<br />a strike.</h2>
+          <p>At Takshashila, people cut silver into pieces and struck them with symbols to make some of the earliest coins in South Asia.</p>
+          <p>Our name comes from the Sanskrit root <i lang="sa-Latn">takṣ</i>. To cut, to carve, to make.</p>
+          <a href="/story">Our story</a>
+        </div>
+      </section>
+
+      <section class="cell paper">
+        <div>
+          <h2>Beyond the summit</h2>
+          <p>Shark Sphere runs TAKSH. All year, our entrepreneurship cell helps students turn ideas into businesses.</p>
+          <a href="/club">Meet Shark Sphere</a>
+        </div>
+        <p><strong>₹1 crore+</strong> in combined revenue from student startups</p>
+        <p><strong>30+</strong> startups built by students in the cell</p>
+      </section>
+
+      <section class="keepsake cloth" id="piece">
+        <div class="finished">
+          <img src="/img/mirror.webp" alt="A polished silver bar with precision-cut edges" width="1240" height="596" loading="lazy" />
+          <canvas id="keepsake" width="1240" height="596" role="img" aria-label="Your TAKSH silver"></canvas>
+        </div>
+        <div>
+          <h2>Your silver</h2>
+          <p id="tally" aria-live="polite">Give your piece its first strike.</p>
+          <div class="actions">
+            <a class="pass" href="/register">Register</a>
+            <button type="button" class="outline" id="save">Strike the silver</button>
+          </div>
+          <p class="fine">{{when}}<br />Newton School of Technology, Pune</p>
+        </div>
+      </section>
+    </main>
+    <!-- footer -->
+  </body>
+</html>
