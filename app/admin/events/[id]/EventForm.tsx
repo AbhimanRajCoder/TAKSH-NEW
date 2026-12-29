@@ -275,6 +275,7 @@ export function EventForm({ event }: { event: TakshEvent | null }) {
             name="about"
             rows={12}
             defaultValue={event?.about}
+            hint="Leave an empty line between paragraphs. Start a line with • to make a list. The line above a list becomes its heading."
           />
           <TextArea
             label="Rules"

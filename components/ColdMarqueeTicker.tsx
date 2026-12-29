@@ -4,7 +4,7 @@ const DEFAULT_ITEMS = [
   "TAKSH '27",
   "ANCIENT ROOTS · FUTURE FOUNDERS",
   "29 JAN 2027 · NST PUNE",
-  "₹2,00,000 PRIZE POOL",
+  "₹90,000 PRIZE POOL",
   "3 NATIONAL COMPETITIONS",
   "6-MONTH STARTUP FOUNDRY",
   "SHARK SPHERE",
@@ -32,7 +32,7 @@ export function ColdMarqueeTicker({
         {[...items, ...items].map((text, idx) => (
           <span
             key={idx}
-            className="mx-6 font-mono text-[11px] sm:text-xs font-bold uppercase tracking-[0.2em] flex items-center gap-6"
+            className="mx-6 font-mono text-xs font-bold uppercase tracking-[0.2em] flex items-center gap-6"
           >
             <span>{text}</span>
             <span className={variant === "ink" ? "text-[#EDF5FA]" : "text-[#A6EDFF]"}>

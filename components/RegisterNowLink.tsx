@@ -3,7 +3,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-/** Opens the registration panel on the events page. */
+/** Opens the event cards, where each event has its Unstop button. */
 export function RegisterNowLink({
   className,
   children,

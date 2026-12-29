@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { PastSpeakers } from "@/components/PastSpeakers";
 import { RegisterNowLink } from "@/components/RegisterNowLink";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -12,6 +13,7 @@ import { ManifestoFullscreen } from "@/components/ManifestoFullscreen";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { TakshFooter } from "@/components/TakshFooter";
 import { EventCard } from "@/components/EventCard";
+import { ArenaStage } from "@/components/ArenaStage";
 import { ColdAtmosphere } from "@/components/ColdAtmosphere";
 import { ColdMarqueeTicker } from "@/components/ColdMarqueeTicker";
 import { FaqAccordion } from "@/components/FaqAccordion";
@@ -23,8 +25,6 @@ import {
   AGENDA_ITEMS,
   ECOSYSTEM_SPEAKERS,
   FAQ_ITEMS,
-  FEATURED_SPEAKER,
-  PAST_SPEAKERS,
 } from "@/lib/taksh-data";
 import type { TakshEvent } from "@/lib/events";
 
@@ -41,6 +41,7 @@ export function HomePage({ events }: { events: TakshEvent[] }) {
   const [activeSpeakerIdx, setActiveSpeakerIdx] = useState(0);
   const [hideNav, setHideNav] = useState(false);
 
+  const speakerCardRef = useRef<HTMLDivElement>(null);
   const heroSectionRef = useRef<HTMLElement>(null);
   const heroContentRef = useRef<HTMLDivElement>(null);
   const pillarProgressRef = useRef<number>(0);
@@ -170,7 +171,7 @@ export function HomePage({ events }: { events: TakshEvent[] }) {
           <div className="lg:col-span-6 flex justify-center lg:justify-start lg:pr-8 xl:pr-14 order-1 lg:order-1">
             <div className="w-full max-w-xl flex flex-col items-center text-center">
               {/* 1. Presents line */}
-              <p className="font-mono text-[11px] sm:text-xs font-bold uppercase tracking-[0.22em] text-[#368B9E] mb-4">
+              <p className="font-mono text-xs font-bold uppercase tracking-[0.22em] text-[#368B9E] mb-4">
                 Newton School of Technology Presents
               </p>
 
@@ -199,7 +200,7 @@ export function HomePage({ events }: { events: TakshEvent[] }) {
                 <p className="font-mono text-xs sm:text-sm font-bold tracking-[0.18em] uppercase text-[#142B45]">
                   Flagship E-Summit <span className="text-[#368B9E] mx-1.5">|</span> Pune 2027
                 </p>
-                <p className="font-mono text-[11px] sm:text-xs tracking-[0.2em] uppercase text-[#2B468B]">
+                <p className="font-mono text-xs tracking-[0.2em] uppercase text-[#2B468B]">
                   January 2027 <span className="text-[#368B9E] mx-1.5">|</span> Pune
                 </p>
               </div>
@@ -242,7 +243,7 @@ export function HomePage({ events }: { events: TakshEvent[] }) {
         <div className="max-w-7xl mx-auto px-6 sm:px-10 space-y-12">
           <div className="grid lg:grid-cols-12 gap-8 items-end">
             <div className="lg:col-span-7 space-y-4">
-              <span className="inline-block font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.14em] sm:tracking-[0.18em] px-3 py-1 bg-[#142B45] text-[#A6EDFF] -rotate-1 sticker-cut">
+              <span className="inline-block font-mono text-xs sm:text-[11px] font-bold uppercase tracking-[0.14em] sm:tracking-[0.18em] px-3 py-1 bg-[#142B45] text-[#A6EDFF] -rotate-1 sticker-cut">
                 03 / SPEAKERS · SHARKSPHERE
               </span>
               <h2 className="font-display text-4xl sm:text-6xl font-extrabold tracking-[-0.03em] leading-[0.95]">
@@ -265,77 +266,13 @@ export function HomePage({ events }: { events: TakshEvent[] }) {
             </div>
           </div>
 
-          {/* ULTRA-HIGHLIGHTED HEADLINER — AMAN GUPTA */}
-          <div className="relative bg-[#142B45] text-[#EDF5FA] border-2 border-[#EDF5FA] shadow-[6px_6px_0px_#A6EDFF] sm:shadow-[10px_10px_0px_#A6EDFF] overflow-hidden">
-            {/* Oversized Watermark */}
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute -top-6 right-6 font-display text-[10rem] sm:text-[14rem] font-extrabold leading-none text-[#A6EDFF]/10 select-none"
-            >
-              01
-            </span>
-
-            <div className="grid lg:grid-cols-12 items-stretch">
-              <div className="lg:col-span-5 relative min-h-[360px] sm:min-h-[440px] bg-[#081321] border-b-2 lg:border-b-0 lg:border-r-2 border-[#A6EDFF]/40 overflow-hidden">
-                <Image
-                  src={FEATURED_SPEAKER.photo}
-                  alt={FEATURED_SPEAKER.name}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 42vw"
-                  priority
-                  className="object-cover object-top"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#142B45] via-transparent to-transparent opacity-60" />
-                <div className="absolute bottom-4 left-4 inline-flex items-center gap-2 px-3 py-1.5 bg-[#A6EDFF] text-[#142B45] font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] -rotate-1 sticker-cut-ink">
-                  ★ {FEATURED_SPEAKER.tag}
-                </div>
-              </div>
-
-              <div className="lg:col-span-7 p-6 sm:p-12 flex flex-col justify-between gap-8 relative z-10">
-                <div className="space-y-4">
-                  <div className="flex flex-wrap items-center gap-3">
-                    <span className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-[#A6EDFF]">
-                      MAIN STAGE KEYNOTE
-                    </span>
-                    <span className="font-mono text-[11px] uppercase tracking-wider px-3 py-1 rounded-full border border-[#A6EDFF]/40 text-[#EDF5FA]">
-                      {FEATURED_SPEAKER.org}
-                    </span>
-                  </div>
-
-                  <h3 className="font-display text-4xl sm:text-7xl font-extrabold tracking-[-0.04em] leading-[0.9] text-[#EDF5FA]">
-                    AMAN
-                    <br />
-                    <span className="text-[#A6EDFF]">GUPTA</span>
-                  </h3>
-
-                  <p className="font-serif italic text-2xl sm:text-3xl text-[#83BBD4]">
-                    {FEATURED_SPEAKER.role} · boAt Lifestyle
-                  </p>
-
-                  <p className="text-base sm:text-lg text-[#EDF5FA]/85 max-w-xl leading-relaxed pt-1">
-                    {FEATURED_SPEAKER.bio}
-                  </p>
-                </div>
-
-                <div className="pt-6 border-t border-[#A6EDFF]/25 flex flex-wrap items-center justify-between gap-4">
-                  <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#A6EDFF]">
-                    29 January 2027 · NST Pune
-                  </span>
-                  <RegisterNowLink
-                    className="inline-flex items-center gap-2 rounded-full bg-[#A6EDFF] hover:bg-[#EDF5FA] text-[#142B45] font-mono text-xs font-bold uppercase tracking-wider px-6 py-3 transition-colors"
-                  >
-                    <span>Reserve Keynote Seat</span>
-                    <ArrowUpRight className="w-4 h-4" />
-                  </RegisterNowLink>
-                </div>
-              </div>
-            </div>
-          </div>
-
           {/* ASYMMETRIC EDITORIAL ROSTER — 6 SHARKSPHERE ECOSYSTEM SPEAKERS */}
           <div className="grid lg:grid-cols-12 gap-6 lg:gap-8 items-start pt-4 min-w-0 w-full">
             {/* Left: Active Speaker Spotlight Plate */}
-            <div className="lg:col-span-5 min-w-0 w-full bg-[#EBF3F1] text-[#142B45] pop-box overflow-hidden">
+            <div
+              ref={speakerCardRef}
+              className="scroll-mt-24 lg:col-span-5 min-w-0 w-full bg-[#EBF3F1] text-[#142B45] pop-box overflow-hidden"
+            >
               <div className="relative h-72 sm:h-96 w-full bg-[#CFE5E5] border-b-2 border-[#142B45] overflow-hidden">
                 <Image
                   key={activeSpeaker.id}
@@ -346,9 +283,9 @@ export function HomePage({ events }: { events: TakshEvent[] }) {
                   className="object-cover object-top"
                 />
                 <span className="absolute top-3 left-3 sm:top-4 sm:left-4 font-mono text-xs font-bold px-2.5 py-1 bg-[#142B45] text-[#A6EDFF]">
-                  0{activeSpeakerIdx + 2} /
+                  0{activeSpeakerIdx + 1} /
                 </span>
-                <span className="absolute top-3 right-3 sm:top-4 sm:right-4 font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 bg-[#A6EDFF] border border-[#142B45] text-[#142B45]">
+                <span className="absolute top-3 right-3 sm:top-4 sm:right-4 font-mono text-xs sm:text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 bg-[#A6EDFF] border border-[#142B45] text-[#142B45]">
                   {activeSpeaker.tag}
                 </span>
               </div>
@@ -357,7 +294,7 @@ export function HomePage({ events }: { events: TakshEvent[] }) {
                 <h3 className="font-display text-xl sm:text-3xl font-extrabold leading-tight break-words">
                   {activeSpeaker.name}
                 </h3>
-                <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-[#2B468B] break-words">
+                <p className="font-mono text-xs sm:text-[11px] uppercase tracking-wider text-[#2B468B] break-words">
                   {activeSpeaker.role} · {activeSpeaker.org}
                 </p>
                 <p className="text-sm text-[#142B45]/85 leading-relaxed">
@@ -375,7 +312,13 @@ export function HomePage({ events }: { events: TakshEvent[] }) {
                     key={sp.id}
                     type="button"
                     onMouseEnter={() => setActiveSpeakerIdx(idx)}
-                    onClick={() => setActiveSpeakerIdx(idx)}
+                    onClick={() => {
+                      setActiveSpeakerIdx(idx);
+                      // Below lg the card is above this list, so the change can be off screen.
+                      if (!window.matchMedia("(min-width: 1024px)").matches) {
+                        speakerCardRef.current?.scrollIntoView();
+                      }
+                    }}
                     className={`w-full max-w-full min-w-0 overflow-hidden text-left py-3.5 sm:py-4 px-3 sm:px-5 flex items-center justify-between gap-3 sm:gap-4 transition-all cursor-pointer ${
                       isActive
                         ? "bg-[#142B45] text-[#EDF5FA]"
@@ -384,11 +327,11 @@ export function HomePage({ events }: { events: TakshEvent[] }) {
                   >
                     <div className="flex items-center gap-3 sm:gap-4 min-w-0 flex-1">
                       <span
-                        className={`font-mono text-[11px] sm:text-xs font-bold shrink-0 ${
+                        className={`font-mono text-xs font-bold shrink-0 ${
                           isActive ? "text-[#A6EDFF]" : "text-[#EDF5FA]/65"
                         }`}
                       >
-                        0{idx + 2}
+                        0{idx + 1}
                       </span>
 
                       <div className="relative w-10 h-10 sm:w-12 sm:h-12 rounded-full overflow-hidden border-2 border-[#A6EDFF]/60 shrink-0 bg-[#CFE5E5]">
@@ -402,17 +345,17 @@ export function HomePage({ events }: { events: TakshEvent[] }) {
                       </div>
 
                       <div className="min-w-0 flex-1">
-                        <div className="font-display text-base sm:text-xl font-bold truncate">
+                        <div className="font-display text-base sm:text-xl font-bold sm:truncate">
                           {sp.name}
                         </div>
-                        <div className="font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-[#A6EDFF]/85 truncate">
+                        <div className="font-mono text-xs sm:text-[11px] uppercase tracking-wider text-[#A6EDFF]/85 sm:truncate">
                           {sp.role} · {sp.org}
                         </div>
                       </div>
                     </div>
 
                     <span
-                      className={`hidden sm:inline-block shrink-0 font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 border ${
+                      className={`hidden sm:inline-block shrink-0 font-mono text-xs sm:text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 border ${
                         isActive
                           ? "bg-[#A6EDFF] text-[#142B45] border-[#142B45]"
                           : "border-[#EDF5FA]/35 text-[#EDF5FA]/80"
@@ -437,7 +380,7 @@ export function HomePage({ events }: { events: TakshEvent[] }) {
       >
         <div className="max-w-7xl mx-auto px-6 sm:px-10 space-y-10">
           <div className="space-y-3">
-            <span className="inline-block font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.14em] sm:tracking-[0.18em] px-3 py-1 bg-[#142B45] text-[#EDF5FA]">
+            <span className="inline-block font-mono text-xs sm:text-[11px] font-bold uppercase tracking-[0.14em] sm:tracking-[0.18em] px-3 py-1 bg-[#142B45] text-[#EDF5FA]">
               Shark Sphere Masterclasses
             </span>
             <h2 className="font-display text-4xl sm:text-6xl font-extrabold tracking-[-0.03em] text-[#142B45]">
@@ -449,40 +392,7 @@ export function HomePage({ events }: { events: TakshEvent[] }) {
             </p>
           </div>
 
-          <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
-            {PAST_SPEAKERS.map((speaker) => (
-              <li key={speaker.name}>
-                <a
-                  href={speaker.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${speaker.name}, ${speaker.role}, ${speaker.org}. LinkedIn (opens in a new tab)`}
-                  className="group block h-full bg-white border-2 border-[#142B45] hover:shadow-[6px_6px_0px_#368B9E] transition-shadow"
-                >
-                  <div className="relative aspect-square bg-[#CFE5E5] border-b-2 border-[#142B45] overflow-hidden">
-                    <Image
-                      src={speaker.photo}
-                      alt=""
-                      fill
-                      sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                      className="object-cover object-top"
-                    />
-                  </div>
-                  <div className="p-3 sm:p-4 space-y-1">
-                    <h3 className="font-display text-base sm:text-lg font-bold leading-tight text-[#142B45] group-hover:text-[#2B468B]">
-                      {speaker.name}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-[#142B45]/80">
-                      {speaker.role}
-                    </p>
-                    <p className="font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-[#2B468B]">
-                      {speaker.org}
-                    </p>
-                  </div>
-                </a>
-              </li>
-            ))}
-          </ul>
+          <PastSpeakers />
         </div>
       </section>
 
@@ -505,33 +415,7 @@ export function HomePage({ events }: { events: TakshEvent[] }) {
         className="relative bg-[#CFE5E5] cold-riso-light py-20 sm:py-28 border-b-2 border-[#142B45]"
       >
         <div className="max-w-7xl mx-auto px-6 sm:px-10 space-y-12">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <div className="space-y-3">
-              <span className="inline-block font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.14em] sm:tracking-[0.18em] px-3 py-1 bg-[#142B45] text-[#EDF5FA]">
-                04 / THE ARENA
-              </span>
-              <h2 className="font-display text-4xl sm:text-6xl font-extrabold tracking-[-0.03em] text-[#142B45]">
-                Ideas are meant to be tested.
-              </h2>
-              <p className="font-mono text-xs uppercase tracking-wider text-[#2B468B]">
-                Register on Unstop · Finals at NST Pune
-              </p>
-            </div>
-
-            <div className="flex items-center gap-4">
-              <span className="hidden sm:inline-block -rotate-3 px-3 py-1.5 bg-[#A5AED9] text-[#142B45] font-mono text-[11px] font-bold uppercase tracking-wider sticker-cut-ink">
-                BUILD &gt; TALK
-              </span>
-              <div className="bg-[#EBF3F1] px-6 py-4 pop-box">
-                <div className="font-mono text-[10px] uppercase tracking-widest text-[#368B9E]">
-                  Proposed Total Prize Pool
-                </div>
-                <div className="font-display text-3xl sm:text-4xl font-extrabold text-[#142B45]">
-                  ₹2,00,000
-                </div>
-              </div>
-            </div>
-          </div>
+          <ArenaStage />
 
           {/* Horizontal Editorial Competition Bands (Not Generic 3-Col Cards) */}
           <div className="space-y-6">
@@ -587,7 +471,7 @@ export function HomePage({ events }: { events: TakshEvent[] }) {
             <div className="relative z-10 space-y-6">
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b-2 border-[#142B45] pb-4">
                 <div>
-                  <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#368B9E] font-bold">
+                  <p className="font-mono text-xs sm:text-[11px] uppercase tracking-[0.18em] text-[#368B9E] font-bold mb-2">
                     29 January 2027 · Proposed Programme
                   </p>
                   <h2 className="font-display text-3xl sm:text-5xl font-extrabold text-[#142B45]">
@@ -605,7 +489,7 @@ export function HomePage({ events }: { events: TakshEvent[] }) {
                     key={item.step}
                     className="py-4 flex items-center justify-between gap-4"
                   >
-                    <div className="flex items-center gap-6">
+                    <div className="flex items-center gap-4 sm:gap-6">
                       <span className="font-mono text-sm font-bold text-[#368B9E]">
                         {item.step}
                       </span>
@@ -613,7 +497,7 @@ export function HomePage({ events }: { events: TakshEvent[] }) {
                         {item.title}
                       </span>
                     </div>
-                    <span className="hidden sm:inline font-mono text-[11px] uppercase tracking-widest text-[#2B468B]">
+                    <span className="hidden sm:inline font-mono text-xs sm:text-[11px] uppercase tracking-widest text-[#2B468B]">
                       NST Pune
                     </span>
                   </div>
@@ -657,7 +541,7 @@ export function HomePage({ events }: { events: TakshEvent[] }) {
         </div>
 
         <div className="relative z-10 w-full max-w-4xl mx-auto px-6 sm:px-10 py-24 sm:py-32 flex flex-col items-center text-center gap-7">
-          <p className="font-mono text-[11px] font-bold uppercase tracking-[0.28em] text-[#368B9E]">
+          <p className="font-mono text-xs sm:text-[11px] font-bold uppercase tracking-[0.28em] text-[#368B9E]">
             TAKSH 2027 · Apogee of Ambition
           </p>
 

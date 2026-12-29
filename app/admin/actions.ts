@@ -17,6 +17,19 @@ const POSTER_TYPES: Record<string, string> = {
   "image/webp": "webp",
 };
 
+type Supabase = Awaited<ReturnType<typeof createSupabase>>;
+
+/** Deletes an uploaded poster. Posters in /public are not in storage, so they stay. */
+async function removePoster(supabase: Supabase, url?: string | null) {
+  const path = url?.split("/storage/v1/object/public/posters/")[1];
+  if (!path) return;
+  const { data, error } = await supabase.storage.from("posters").remove([path]);
+  // The event is already saved, so a poster that stays in storage must not show as a failed save.
+  if (error || data.length === 0) {
+    console.error(`Poster ${path} was not deleted.`, error?.message ?? "");
+  }
+}
+
 export async function login(_: FormState, form: FormData): Promise<FormState> {
   const supabase = await createSupabase();
   const { error } = await supabase.auth.signInWithPassword({
@@ -62,11 +75,12 @@ export async function saveEvent(
     if (poster.size > POSTER_MAX_BYTES) {
       return { error: POSTER_TOO_LARGE };
     }
-    // shortcut: replaced posters stay in storage, delete them there if space becomes a problem.
     const path = `${crypto.randomUUID()}.${extension}`;
     const bucket = supabase.storage.from("posters");
     const { error } = await bucket.upload(path, poster, {
       contentType: poster.type,
+      // Each upload has a new name, so browsers can keep it for a year.
+      cacheControl: "31536000",
     });
     if (error) return { error: `The poster did not upload: ${error.message}` };
     row.poster_url = bucket.getPublicUrl(path).data.publicUrl;
@@ -74,14 +88,20 @@ export async function saveEvent(
 
   const id = String(form.get("id") ?? "");
   const events = supabase.from("events");
+  const { data: before } =
+    id && row.poster_url
+      ? await events.select("poster_url").eq("id", id).maybeSingle()
+      : { data: null };
   const { data, error } = await (
     id ? events.update(row).eq("id", id) : events.insert(row)
   ).select("id");
+  if (error || data.length === 0) await removePoster(supabase, row.poster_url);
   if (error?.code === "23505") {
     return { error: "Another event already uses this page address." };
   }
   if (error) return { error: `The event was not saved: ${error.message}` };
   if (data.length === 0) return { error: "This event no longer exists." };
+  await removePoster(supabase, before?.poster_url);
 
   updateTag("events");
   redirect("/admin?saved=1");
@@ -100,11 +120,13 @@ export async function setPublished(form: FormData) {
 
 export async function deleteEvent(form: FormData) {
   const supabase = await requireAdmin();
-  const { error } = await supabase
+  const { data, error } = await supabase
     .from("events")
     .delete()
-    .eq("id", String(form.get("id")));
+    .eq("id", String(form.get("id")))
+    .select("poster_url");
   if (error) throw new Error(error.message);
+  await removePoster(supabase, data[0]?.poster_url);
   updateTag("events");
   redirect("/admin");
 }

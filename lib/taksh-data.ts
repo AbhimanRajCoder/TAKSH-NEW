@@ -4,7 +4,7 @@ export const MANIFESTO_STATS = [
   { value: "1,000+", label: "Expected attendees" },
   { value: "20–25", label: "Target startups" },
   { value: "3", label: "National competitions" },
-  { value: "₹2 Lakh", label: "Proposed prize pool" },
+  { value: "₹90,000", label: "Proposed prize pool" },
 ];
 
 export interface Speaker {
@@ -14,20 +14,8 @@ export interface Speaker {
   org: string;
   tag: string;
   photo: string;
-  featured?: boolean;
   bio: string;
 }
-
-export const FEATURED_SPEAKER: Speaker = {
-  id: "aman-gupta",
-  name: "Aman Gupta",
-  role: "Co-Founder & CMO",
-  org: "boAt Lifestyle · Shark Tank India",
-  tag: "HEADLINER · KEYNOTE",
-  photo: "/speakers/aman_gupta2.png",
-  featured: true,
-  bio: "Building one of India's most iconic consumer-tech brands from the ground up—ambition, brand obsession, and scaling for Gen-Z India.",
-};
 
 export const ECOSYSTEM_SPEAKERS: Speaker[] = [
   {
@@ -87,12 +75,14 @@ export const ECOSYSTEM_SPEAKERS: Speaker[] = [
 ];
 
 /** Hosts of earlier Shark Sphere masterclasses. Source: ecosystem.shark-sphere.com */
+/** `focus` is the horizontal crop point, for photos where the face is off centre. */
 export const PAST_SPEAKERS = [
   {
     name: "Udit Goyal",
     role: "COO",
     org: "Google Cloud India",
     photo: "/speakers/past/udit_goyal.webp",
+    focus: "96%",
     linkedin: "https://www.linkedin.com/in/uditgoyal/",
   },
   {
@@ -121,6 +111,7 @@ export const PAST_SPEAKERS = [
     role: "Chief Architect",
     org: "IBM",
     photo: "/speakers/past/amol_dhondse.webp",
+    focus: "62%",
     linkedin: "https://www.linkedin.com/in/amoldhondse",
   },
   {
@@ -149,6 +140,7 @@ export const PAST_SPEAKERS = [
     role: "Director of Engineering",
     org: "Visa",
     photo: "/speakers/past/murali_krishna.webp",
+    focus: "43%",
     linkedin: "https://www.linkedin.com/in/murali-krishna-923b7326/",
   },
   {

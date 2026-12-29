@@ -105,3 +105,11 @@ export function contactHref(detail: string) {
     return `tel:${detail.replace(/[\s-]/g, "")}`;
   }
 }
+
+/** First date in a schedule detail such as "30 Dec 2026 · Online", or undefined if it has none. */
+export function dateBadge(detail: string) {
+  const match = detail.match(
+    /\b(\d{1,2})\s+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)(?:uary|ruary|ch|il|e|y|ust|t|tember|ober|ember)?\b/i
+  );
+  return match ? { day: match[1], month: match[2] } : undefined;
+}

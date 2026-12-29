@@ -37,7 +37,7 @@ export function Navbar({ hidden = false }: NavbarProps) {
       className={`fixed top-[max(0.75rem,env(safe-area-inset-top))] left-0 right-0 z-40 px-4 sm:px-6 transition-all duration-300 ease-out ${
         hidden
           ? "-translate-y-24 opacity-0 pointer-events-none"
-          : "translate-y-0 opacity-100 pointer-events-none"
+          : "opacity-100 pointer-events-none"
       }`}
     >
       <div
@@ -67,7 +67,7 @@ export function Navbar({ hidden = false }: NavbarProps) {
             <Link
               key={link.href}
               href={link.href}
-              className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#142B45]/80 hover:text-[#368B9E] transition-colors"
+              className="font-mono text-xs sm:text-[10px] font-bold uppercase tracking-[0.14em] text-[#142B45]/80 hover:text-[#368B9E] transition-colors"
             >
               {link.label}
             </Link>
@@ -76,7 +76,7 @@ export function Navbar({ hidden = false }: NavbarProps) {
 
         <div className="flex items-center gap-2 shrink-0">
           <RegisterNowLink
-            className="inline-flex items-center gap-1 sm:gap-1.5 rounded-full bg-[#142B45] hover:bg-[#368B9E] text-[#EDF5FA] text-[10px] font-mono font-bold uppercase tracking-[0.12em] sm:tracking-[0.14em] px-3 sm:px-4 py-2 transition-colors"
+            className="inline-flex items-center gap-1 sm:gap-1.5 rounded-full bg-[#142B45] hover:bg-[#368B9E] text-[#EDF5FA] text-xs sm:text-[10px] font-mono font-bold uppercase tracking-[0.12em] sm:tracking-[0.14em] min-h-10 sm:min-h-0 px-3 sm:px-4 py-2 transition-colors"
           >
             <span>Register</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
@@ -85,8 +85,9 @@ export function Navbar({ hidden = false }: NavbarProps) {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-full border border-[#142B45] text-[#142B45] cursor-pointer"
+            className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-[#142B45] text-[#142B45] cursor-pointer"
             aria-label="Toggle navigation"
+            aria-expanded={mobileOpen}
           >
             {mobileOpen ? (
               <X className="w-4 h-4" />
@@ -106,7 +107,7 @@ export function Navbar({ hidden = false }: NavbarProps) {
           />
           <nav
             aria-label="Mobile navigation"
-            className="lg:hidden max-w-5xl mx-auto mt-2 rounded-2xl px-5 py-4 flex flex-col gap-1 border-2 border-[#142B45] bg-[#EBF3F1] shadow-[4px_4px_0px_#142B45] pointer-events-auto"
+            className="lg:hidden max-w-5xl mx-auto mt-2 max-h-[calc(100svh-6rem)] overflow-y-auto rounded-2xl px-5 py-4 flex flex-col gap-1 border-2 border-[#142B45] bg-[#EBF3F1] shadow-[4px_4px_0px_#142B45] pointer-events-auto"
           >
             {NAV_LINKS.map((link) => (
               <Link

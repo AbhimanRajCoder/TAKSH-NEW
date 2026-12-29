@@ -76,6 +76,8 @@ Events are in Supabase. Admins manage them at `/admin`. Without Supabase values,
 
 A user account alone gives no access. Only users in the `admins` table can change events.
 
+**Posters** are in the `posters` bucket in Supabase Storage. The migrations create the bucket and its rules. Anyone can view a poster. Only admins can upload or delete one. A poster can be PNG, JPG or WebP, 4 MB or smaller. The admin panel deletes the old file when you replace a poster or delete an event.
+
 **Registration** is on Unstop only. Add the Unstop link of each event in the admin panel. Without a link, the event shows "Registration opens soon".
 
 **Sponsors** are in the `SPONSORS` list in `lib/taksh-data.ts`.

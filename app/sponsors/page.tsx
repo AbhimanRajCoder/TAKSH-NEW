@@ -19,7 +19,7 @@ export default function SponsorsPage() {
       <Navbar />
       <main className="max-w-7xl mx-auto px-6 sm:px-10 pt-32 sm:pt-40 pb-20 sm:pb-28 space-y-16">
         <div className="space-y-4">
-          <h1 className="font-display text-5xl sm:text-7xl font-extrabold tracking-[-0.04em] leading-[0.94]">
+          <h1 className="font-display text-[min(11.6vw,3rem)] sm:text-7xl font-extrabold tracking-[-0.04em] leading-[0.94]">
             Sponsors
           </h1>
           <p className="text-base sm:text-lg text-[#142B45]/80 max-w-xl leading-relaxed">
@@ -51,7 +51,7 @@ export default function SponsorsPage() {
                     <h2 className="font-display text-lg font-bold">
                       {sponsor.name}
                     </h2>
-                    <p className="font-mono text-[11px] uppercase tracking-wider text-[#2B468B]">
+                    <p className="font-mono text-xs sm:text-[11px] uppercase tracking-wider text-[#2B468B]">
                       {sponsor.tier}
                     </p>
                   </div>
@@ -79,7 +79,7 @@ export default function SponsorsPage() {
             {MANIFESTO_STATS.map((stat) => (
               <div key={stat.label} className="flex flex-col-reverse gap-1">
                 <dt className="text-sm text-[#EDF5FA]/80">{stat.label}</dt>
-                <dd className="font-display text-2xl sm:text-3xl font-extrabold text-[#A6EDFF]">
+                <dd className="font-display text-[min(5vw,1.5rem)] sm:text-3xl lg:text-2xl xl:text-3xl font-extrabold text-[#A6EDFF]">
                   {stat.value}
                 </dd>
               </div>

@@ -6,13 +6,13 @@ import type { TakshEvent } from "@/lib/events";
 export function EventCard({ event }: { event: TakshEvent }) {
   return (
     <article className="bg-[#EBF3F1] pop-box-teal grid lg:grid-cols-12 items-center lg:items-stretch overflow-hidden min-w-0">
-      <div className="lg:col-span-3 min-w-0 relative aspect-[4/5] sm:aspect-[16/9] lg:aspect-auto lg:h-full lg:min-h-64 bg-[#CFE5E5]/60 border-b-2 lg:border-b-0 lg:border-r-2 border-[#142B45] overflow-hidden">
+      <div className="lg:col-span-3 min-w-0 relative aspect-[16/9] lg:aspect-auto lg:h-full lg:min-h-64 bg-[#CFE5E5]/60 border-b-2 lg:border-b-0 lg:border-r-2 border-[#142B45] overflow-hidden">
         <EventPoster event={event} sizes="(max-width: 1024px) 100vw, 25vw" />
       </div>
 
       <div className="lg:col-span-5 min-w-0 p-5 sm:p-8 space-y-3 self-center">
         <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
-          <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-[#368B9E] font-bold">
+          <span className="font-mono text-xs sm:text-[11px] uppercase tracking-wider text-[#368B9E] font-bold">
             {event.category}
           </span>
           {event.prize && (
@@ -43,7 +43,7 @@ export function EventCard({ event }: { event: TakshEvent }) {
                 </span>
                 {item.title}
               </span>
-              <span className="font-mono text-[10px] uppercase text-[#2B468B]">
+              <span className="font-mono text-xs sm:text-[10px] uppercase text-[#2B468B]">
                 {item.detail}
               </span>
             </div>

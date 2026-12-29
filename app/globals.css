@@ -135,3 +135,17 @@ section[id] {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Arena seats light up under the pointer at once, then fade back. */
+.arena-seat {
+  stroke: transparent;
+  stroke-width: 10;
+  pointer-events: all;
+  transition: fill 700ms ease-out;
+}
+.arena-seat:hover,
+.arena-seat:hover + .arena-seat,
+.arena-seat:has(+ .arena-seat:hover) {
+  fill: #ffffff !important;
+  transition: none;
+}
