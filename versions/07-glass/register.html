@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- head -->
+    <title>Register for TAKSH</title>
+    <meta name="description" content="See which TAKSH events are open for registration and go straight to their Unstop forms." />
+    <meta property="og:title" content="Register for TAKSH" />
+    <meta property="og:description" content="See which events are open and register on Unstop." />
+    <script type="module" src="/src/cards.js"></script>
+  </head>
+  <body>
+    <!-- header -->
+    <main id="main">
+      <section class="intro">
+        <h1>Register</h1>
+        <p>{{when}} at Newton School of Technology, Pune</p>
+        <div aria-live="polite">
+          <p id="register-soon" hidden>Registration hasn’t opened yet. Follow <a href="https://www.instagram.com/taksh.esummit/">TAKSH on Instagram</a> for the announcement.</p>
+          <p id="register-open" hidden>Choose your event and fill in its form on Unstop.</p>
+          <p id="cards-fallback">Registration is on Unstop. <a href="/events">Open an event</a> for its link.</p>
+        </div>
+      </section>
+      <section class="programme">
+        <h2 class="hidden">Events with registration</h2>
+        <p id="cards-empty" hidden>No registration forms are listed yet.</p>
+        <ul id="cards" class="cards rows" data-registration aria-label="Events with registration"></ul>
+        <p class="after"><a href="/events">See all events</a> or write to <a href="mailto:{{email}}">{{email}}</a> with a question.</p>
+      </section>
+    </main>
+    <!-- footer -->
+  </body>
+</html>
