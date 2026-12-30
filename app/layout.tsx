@@ -53,7 +53,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body
         suppressHydrationWarning
-        className="min-h-full bg-[#081321] text-[#EDF5FA] font-sans selection:bg-[#A6EDFF]/20 selection:text-[#A6EDFF]"
+        className="min-h-full bg-[#081321] text-[#EDF5FA] font-sans selection:bg-black selection:text-white"
       >
         {children}
       </body>
