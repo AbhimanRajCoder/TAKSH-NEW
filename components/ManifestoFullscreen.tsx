@@ -14,6 +14,15 @@ function formatTime(seconds: number): string {
   return `${mins}:${secs < 10 ? "0" : ""}${secs}`;
 }
 
+const INDIC_GLYPHS = [
+  "अ", "आ", "इ", "ई", "उ", "ऊ", "ऋ", "ए", "ऐ", "ओ",
+  "क", "ख", "ग", "घ", "च", "छ", "ज", "झ", "ट", "ठ",
+  "त", "थ", "द", "ध", "न", "प", "फ", "ब", "भ", "म",
+  "य", "र", "ल", "व", "श", "ष", "स", "ह", "क्ष", "त्र",
+  "अ", "क", "त", "न", "म", "य", "र", "व", "श", "स",
+  "आ", "ग", "द", "प", "ह", "उ", "ज", "ब", "ल", "ज्ञ",
+];
+
 interface ManifestoFullscreenProps {
   onActiveChange?: (active: boolean) => void;
 }
@@ -22,18 +31,13 @@ export function ManifestoFullscreen({
   onActiveChange,
 }: ManifestoFullscreenProps) {
   const sectionRef = useRef<HTMLElement>(null);
-  const zoomStageRef = useRef<HTMLDivElement>(null);
-  const titleRef = useRef<HTMLDivElement>(null);
-  const videoWrapRef = useRef<HTMLDivElement>(null);
-  const playerBoxRef = useRef<HTMLDivElement>(null);
+  const leftCardRef = useRef<HTMLDivElement>(null);
+  const rightCardRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const isSeekingRef = useRef(false);
-  const videoVisibleRef = useRef(false);
-  const userPausedRef = useRef(false);
-  const isFullscreenRef = useRef(false);
 
   const [playing, setPlaying] = useState(false);
-  const [muted, setMuted] = useState(true);
+  const [muted, setMuted] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
@@ -51,9 +55,8 @@ export function ManifestoFullscreen({
         (document as unknown as { webkitFullscreenElement?: Element })
           .webkitFullscreenElement;
       const active = Boolean(fsEl);
-      isFullscreenRef.current = active;
       setIsFullscreen(active);
-      if (active) onActiveChange?.(true);
+      onActiveChange?.(active);
     };
 
     document.addEventListener("fullscreenchange", onFsChange);
@@ -61,160 +64,74 @@ export function ManifestoFullscreen({
     return () => {
       document.removeEventListener("fullscreenchange", onFsChange);
       document.removeEventListener("webkitfullscreenchange", onFsChange);
+      onActiveChange?.(false);
     };
   }, [onActiveChange]);
 
-  // Desktop-only pinned GSAP choreography (>= 768px)
+  // Scroll-triggered split entrance for left card & right video
   useEffect(() => {
     const section = sectionRef.current;
-    const zoomStage = zoomStageRef.current;
-    const title = titleRef.current;
-    const videoWrap = videoWrapRef.current;
-    if (!section || !zoomStage || !title || !videoWrap) return;
-
-    const pauseVideo = () => {
-      videoVisibleRef.current = false;
-      const v = videoRef.current;
-      if (v && !v.paused) v.pause();
-      setPlaying(false);
-    };
+    const leftCard = leftCardRef.current;
+    const rightCard = rightCardRef.current;
+    if (!section || !leftCard || !rightCard) return;
 
     const mm = gsap.matchMedia();
 
     mm.add(
       {
-        isDesktop: "(min-width: 768px) and (prefers-reduced-motion: no-preference)",
-        isMobileOrReduced:
-          "(max-width: 767px), (prefers-reduced-motion: reduce)",
+        isDesktop: "(min-width: 1024px) and (prefers-reduced-motion: no-preference)",
+        isMobile: "(max-width: 1023px) and (prefers-reduced-motion: no-preference)",
       },
       (context) => {
         const { isDesktop } = context.conditions as {
           isDesktop: boolean;
-          isMobileOrReduced: boolean;
+          isMobile: boolean;
         };
 
-        if (!isDesktop) {
-          gsap.set(zoomStage, { opacity: 1, scale: 1 });
-          gsap.set(title, { opacity: 1, scale: 1 });
-          gsap.set(videoWrap, { opacity: 1, scale: 1 });
-          return;
-        }
-
-        // Entry zoom on dedicated outer wrapper so reverse scroll stays conflict-free
-        gsap.fromTo(
-        zoomStage,
-        { scale: 0.76, opacity: 0.2 },
-        {
-          scale: 1,
-          opacity: 1,
-          ease: "none",
+        const tl = gsap.timeline({
           scrollTrigger: {
             trigger: section,
-            start: "top bottom",
-            end: "top top",
-            scrub: true,
-            refreshPriority: 6,
-            invalidateOnRefresh: true,
+            start: "top 85%",
+            once: true,
           },
+        });
+
+        if (isDesktop) {
+          tl.fromTo(
+            leftCard,
+            { x: -28, opacity: 0 },
+            { x: 0, opacity: 1, duration: 0.7, ease: "power3.out" }
+          ).fromTo(
+            rightCard,
+            { x: 28, scale: 0.97, opacity: 0 },
+            { x: 0, scale: 1, opacity: 1, duration: 0.75, ease: "power3.out" },
+            "-=0.55"
+          );
+        } else {
+          tl.fromTo(
+            leftCard,
+            { y: 20, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.55, ease: "power2.out" }
+          ).fromTo(
+            rightCard,
+            { y: 24, scale: 0.98, opacity: 0 },
+            { y: 0, scale: 1, opacity: 1, duration: 0.6, ease: "power2.out" },
+            "-=0.4"
+          );
         }
-      );
-
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: section,
-          start: "top top",
-          end: "+=420%",
-          pin: true,
-          pinSpacing: true,
-          scrub: true,
-          anticipatePin: 1,
-          refreshPriority: 5,
-          invalidateOnRefresh: true,
-          onUpdate: (self) => {
-            if (isFullscreenRef.current) return;
-            const isVideoOnScreen = self.progress >= 0.48 && self.progress < 0.995;
-            if (isVideoOnScreen && !videoVisibleRef.current) {
-              videoVisibleRef.current = true;
-              const v = videoRef.current;
-              if (v && !userPausedRef.current) {
-                v.play().catch(() => {});
-              }
-            } else if (!isVideoOnScreen && videoVisibleRef.current) {
-              pauseVideo();
-            }
-          },
-          onEnter: () => {
-            onActiveChange?.(true);
-          },
-          onEnterBack: (self) => {
-            onActiveChange?.(true);
-            if (isFullscreenRef.current) return;
-            if (self.progress >= 0.48 && self.progress < 0.995) {
-              videoVisibleRef.current = true;
-              if (!userPausedRef.current) {
-                videoRef.current?.play().catch(() => {});
-              }
-            } else {
-              pauseVideo();
-            }
-          },
-          onLeave: () => {
-            if (isFullscreenRef.current) return;
-            onActiveChange?.(false);
-            pauseVideo();
-          },
-          onLeaveBack: () => {
-            if (isFullscreenRef.current) return;
-            onActiveChange?.(false);
-            userPausedRef.current = false;
-            pauseVideo();
-          },
-        },
-      });
-
-      // Phase 1 (0 -> 0.38): Hold "INDIA NEEDS FOUNDERS." full size
-      tl.fromTo(
-        title,
-        { opacity: 1, scale: 1, y: 0 },
-        { opacity: 1, scale: 1.03, y: 0, duration: 0.38, ease: "none" },
-        0
-      );
-
-      // Phase 2 (0.38 -> 0.68): Slow fade & dissolve
-      tl.to(
-        title,
-        { opacity: 0, scale: 1.09, y: -28, duration: 0.3, ease: "power1.inOut" },
-        0.38
-      );
-
-      // Phase 3 (0.48 -> 0.80): Video expands smoothly into full screen
-      tl.fromTo(
-        videoWrap,
-        { opacity: 0, scale: 0.8, y: 44 },
-        { opacity: 1, scale: 1, y: 0, duration: 0.32, ease: "power2.out" },
-        0.48
-      );
-
-        // Phase 4 (0.80 -> 1.00): Hold full screen
-        tl.to(videoWrap, { opacity: 1, duration: 0.2 });
       }
     );
 
-    return () => {
-      onActiveChange?.(false);
-      mm.revert();
-    };
-  }, [onActiveChange]);
+    return () => mm.revert();
+  }, []);
 
   const togglePlay = () => {
     const v = videoRef.current;
     if (!v) return;
     if (v.paused) {
-      userPausedRef.current = false;
       v.play().catch(() => {});
       setPlaying(true);
     } else {
-      userPausedRef.current = true;
       v.pause();
       setPlaying(false);
     }
@@ -273,57 +190,99 @@ export function ManifestoFullscreen({
     <section
       ref={sectionRef}
       id="awakening"
-      className="relative md:h-[100svh] w-full overflow-hidden cold-sky-bg text-[#1B2A5A] py-14 md:py-0 px-5 md:px-0 border-b-2 border-[#142B45]"
+      className="relative w-full overflow-hidden bg-[#EDF5FA] cold-riso-light text-[#142B45] py-8 sm:py-12 lg:py-14 px-4 sm:px-8 lg:px-12 border-b-2 border-[#142B45]"
     >
-      {/* Mobile-only compact editorial header */}
-      <div className="md:hidden text-center space-y-3 mb-8">
-        <div className="inline-flex items-center gap-3">
-          <span className="h-[1px] w-6 bg-[#142B45]/35" />
-          <span className="font-mono text-xs sm:text-[10px] font-bold uppercase tracking-[0.22em] text-[#2B5B9E]">
-            02 / TAKSH 2027 Film
+      {/* Ambient soft gradient glows in background */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 -left-20 w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-[#A6EDFF]/30 blur-3xl animate-ambient-drift"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-24 -right-20 w-72 h-72 sm:w-[28rem] sm:h-[28rem] rounded-full bg-[#83BBD4]/25 blur-3xl animate-ambient-drift"
+        style={{ animationDelay: "-7s" }}
+      />
+
+      {/* Subtle Indic script margin textures (edge rails on desktop, top/bottom whispers on mobile) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none select-none grid grid-cols-10 sm:hidden gap-2 absolute top-2 inset-x-4 text-[10px] leading-none text-[#142B45]/[0.08] font-mono overflow-hidden"
+      >
+        {INDIC_GLYPHS.slice(0, 10).map((char, idx) => (
+          <span
+            key={`m-${idx}`}
+            style={{ animationDelay: `${idx * 0.35}s` }}
+            className="flex items-center justify-center animate-glyph-breathe"
+          >
+            {char}
           </span>
-          <span className="h-[1px] w-6 bg-[#1B2A5A]/30" />
-        </div>
-        <h2 className="font-display text-[min(8.6vw,3.5rem)] font-extrabold tracking-[-0.04em] leading-[0.95] text-[#1B2A5A]">
-          INDIA NEEDS
-          <br />
-          <span className="text-[#2B5B9E]">FOUNDERS.</span>
-        </h2>
-        <p className="font-serif italic text-lg text-[#1B2A5A]/80">
-          Apogee of Ambition — watch the summit film.
-        </p>
+        ))}
+      </div>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none select-none hidden xl:grid grid-cols-5 gap-2.5 absolute inset-y-6 left-2 w-24 text-[11px] leading-none text-[#142B45]/[0.1] font-mono overflow-hidden"
+      >
+        {INDIC_GLYPHS.map((char, idx) => (
+          <span
+            key={`l-${idx}`}
+            style={{ animationDelay: `${(idx % 10) * 0.45}s` }}
+            className="flex items-center justify-center animate-glyph-breathe"
+          >
+            {char}
+          </span>
+        ))}
+      </div>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none select-none hidden xl:grid grid-cols-5 gap-2.5 absolute inset-y-6 right-2 w-24 text-[11px] leading-none text-[#142B45]/[0.1] font-mono overflow-hidden"
+      >
+        {INDIC_GLYPHS.map((char, idx) => (
+          <span
+            key={`r-${idx}`}
+            style={{ animationDelay: `${((idx + 5) % 10) * 0.45}s` }}
+            className="flex items-center justify-center animate-glyph-breathe"
+          >
+            {char}
+          </span>
+        ))}
       </div>
 
-      {/* Desktop-only pinned "INDIA NEEDS FOUNDERS." screen */}
-      <div
-        ref={zoomStageRef}
-        className="hidden md:flex absolute inset-0 z-10 items-center justify-center will-change-transform"
-      >
-        <div ref={titleRef} className="px-6 text-center will-change-transform">
-          <h2 className="font-display text-[min(9.2vw,9.5rem)] font-extrabold tracking-[-0.04em] leading-[0.88] text-[#1B2A5A] select-none">
-            INDIA NEEDS
-            <br />
-            <span className="text-[#2B5B9E]">FOUNDERS.</span>
-          </h2>
-        </div>
-      </div>
+      {/* Full-section two-column layout: Info Card (left) + 16:9 Video (right) */}
+      <div className="relative z-10 w-full max-w-[1440px] mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-5 items-stretch">
+          {/* Left Card: India Needs Founders */}
+          <div
+            ref={leftCardRef}
+            className="lg:col-span-4 rounded-2xl sm:rounded-3xl bg-white/95 backdrop-blur-sm border border-[#142B45]/12 p-5 sm:p-7 lg:p-9 flex flex-col justify-between shadow-[0_2px_20px_rgba(20,43,69,0.04)] will-change-transform"
+          >
+            <div className="space-y-3 sm:space-y-4">
+              <h2 className="font-display text-2xl sm:text-3xl lg:text-[2.25rem] font-extrabold tracking-[-0.03em] leading-[1.08] text-[#142B45]">
+                India Needs Founders
+              </h2>
+              <p className="font-sans text-sm sm:text-[15px] leading-relaxed text-[#142B45]/75">
+                From campus dorms to category-defining companies, a new
+                generation of builders is ready to shape what comes next. Watch
+                the TAKSH 2027 film.
+              </p>
+            </div>
 
-      {/* Video container: framed card on mobile, edge-to-edge pinned fullscreen on desktop */}
-      <div
-        ref={videoWrapRef}
-        className="relative md:absolute md:inset-0 z-20 w-full md:h-full md:opacity-0 will-change-transform"
-      >
-        <div
-          ref={playerBoxRef}
-          className="flex flex-col justify-center w-full h-full space-y-4 md:space-y-0"
-        >
-          <div className="relative w-full overflow-hidden bg-[#081321] aspect-video md:aspect-auto md:h-full border-2 border-[#142B45] shadow-[6px_6px_0px_#368B9E] md:border-0 md:shadow-none">
+            <div className="mt-5 pt-4 sm:mt-8 sm:pt-5 border-t border-[#142B45]/10 flex items-center justify-between font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-[#142B45]/55">
+              <span>TAKSH 2027</span>
+              <span>NST Pune</span>
+            </div>
+          </div>
+
+          {/* Right Card: Video Player */}
+          <div
+            ref={rightCardRef}
+            className="lg:col-span-8 relative group rounded-2xl sm:rounded-3xl overflow-hidden bg-[#081321] border border-[#142B45]/12 aspect-video shadow-[0_2px_20px_rgba(20,43,69,0.06)] will-change-transform"
+          >
             <video
               ref={videoRef}
               src="/taksh-manifesto-web/taksh-manifesto-720p.webm"
               poster="/taksh-manifesto-web/poster-720p.jpg"
               loop
-              muted
+              muted={muted}
               playsInline
               preload="metadata"
               onClick={togglePlay}
@@ -340,101 +299,112 @@ export function ManifestoFullscreen({
                   setCurrentTime(e.currentTarget.currentTime);
                 }
               }}
-              className={`w-full h-full cursor-pointer ${
-                isFullscreen ? "object-contain" : "object-cover"
+              className={`w-full h-full cursor-pointer transition-transform duration-500 ease-out ${
+                isFullscreen ? "object-contain" : "object-cover group-hover:scale-[1.015]"
               }`}
             />
 
+            {/* Centered Play Button overlay when paused */}
             {!playing && (
               <button
                 type="button"
                 onClick={togglePlay}
                 aria-label="Play film"
-                className="absolute inset-0 flex items-center justify-center bg-[#081321]/25 cursor-pointer"
+                className="absolute inset-0 flex items-center justify-center bg-[#081321]/15 transition-colors hover:bg-[#081321]/25 cursor-pointer"
               >
-                <span className="inline-flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#A6EDFF] text-[#081321] border-2 border-[#142B45] shadow-[4px_4px_0px_#142B45] transition-transform active:scale-95">
-                  <Play className="w-6 h-6 fill-current ml-0.5" />
+                <span className="relative inline-flex items-center justify-center">
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-0 rounded-full bg-white/35 animate-ping"
+                  />
+                  <span className="relative inline-flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#142B45]/60 backdrop-blur-sm text-white transition-transform group-hover:scale-105 active:scale-95">
+                    <Play className="w-6 h-6 fill-current ml-0.5" />
+                  </span>
                 </span>
               </button>
             )}
-          </div>
 
-          {/* Player controls: below frame on mobile, floating pill on desktop/fullscreen */}
-          <div
-            onClick={(e) => e.stopPropagation()}
-            onPointerDown={(e) => e.stopPropagation()}
-            className={`flex items-center gap-2 sm:gap-3 px-3 sm:px-5 py-2.5 text-[#EDF5FA] ${
-              isFullscreen
-                ? "fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-2xl rounded-full bg-[#081321]/85 backdrop-blur-md border border-[#A6EDFF]/35 z-50"
-                : "rounded-full bg-[#142B45] border-2 border-[#142B45] md:absolute md:bottom-[max(1.5rem,env(safe-area-inset-bottom))] md:left-1/2 md:-translate-x-1/2 md:w-[calc(100%-2rem)] md:max-w-2xl md:bg-[#081321]/85 md:backdrop-blur-md md:border md:border-[#A6EDFF]/35 md:shadow-2xl md:z-40"
-            }`}
-          >
-            <button
-              type="button"
-              onClick={togglePlay}
-              className="inline-flex items-center justify-center w-11 h-11 sm:w-9 sm:h-9 rounded-full bg-[#A6EDFF] hover:bg-[#EDF5FA] text-[#081321] transition-colors cursor-pointer shrink-0"
-              aria-label={playing ? "Pause film" : "Play film"}
+            {/* Floating Player Controls */}
+            <div
+              onClick={(e) => e.stopPropagation()}
+              onPointerDown={(e) => e.stopPropagation()}
+              className={`flex items-center gap-2 sm:gap-3 px-2.5 sm:px-4 py-1.5 sm:py-2 text-[#EDF5FA] transition-opacity duration-200 ${
+                playing
+                  ? "opacity-100 sm:opacity-0 sm:group-hover:opacity-100 sm:focus-within:opacity-100"
+                  : "opacity-0 pointer-events-none sm:pointer-events-auto sm:opacity-100"
+              } ${
+                isFullscreen
+                  ? "fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-2xl rounded-full bg-[#081321]/85 backdrop-blur-md border border-white/15 z-50"
+                  : "absolute bottom-2.5 sm:bottom-4 left-2.5 right-2.5 sm:left-4 sm:right-4 rounded-full bg-[#081321]/80 backdrop-blur-md border border-white/15 z-20"
+              }`}
             >
-              {playing ? (
-                <Pause className="w-4 h-4" />
-              ) : (
-                <Play className="w-4 h-4 fill-current" />
-              )}
-            </button>
+              <button
+                type="button"
+                onClick={togglePlay}
+                className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-white text-[#081321] hover:bg-[#A6EDFF] transition-colors cursor-pointer shrink-0"
+                aria-label={playing ? "Pause film" : "Play film"}
+              >
+                {playing ? (
+                  <Pause className="w-3.5 h-3.5" />
+                ) : (
+                  <Play className="w-3.5 h-3.5 fill-current ml-0.5" />
+                )}
+              </button>
 
-            <span className="font-mono text-xs sm:text-[11px] tabular-nums text-[#EDF5FA]/80 shrink-0 min-w-[30px]">
-              {formatTime(currentTime)}
-            </span>
+              <span className="font-mono text-[11px] tabular-nums text-[#EDF5FA]/80 shrink-0 min-w-[30px]">
+                {formatTime(currentTime)}
+              </span>
 
-            <input
-              type="range"
-              min={0}
-              max={100}
-              step={0.1}
-              value={progress}
-              onPointerDown={() => {
-                isSeekingRef.current = true;
-              }}
-              onPointerUp={() => {
-                isSeekingRef.current = false;
-              }}
-              onChange={handleSeek}
-              aria-label="Seek video"
-              className="flex-1 min-w-0 h-1.5 accent-[#A6EDFF] cursor-pointer"
-            />
+              <input
+                type="range"
+                min={0}
+                max={100}
+                step={0.1}
+                value={progress}
+                onPointerDown={() => {
+                  isSeekingRef.current = true;
+                }}
+                onPointerUp={() => {
+                  isSeekingRef.current = false;
+                }}
+                onChange={handleSeek}
+                aria-label="Seek video"
+                className="flex-1 min-w-0 h-1.5 accent-[#A6EDFF] cursor-pointer"
+              />
 
-            <span className="hidden sm:inline font-mono text-xs sm:text-[11px] tabular-nums text-[#EDF5FA]/65 shrink-0 min-w-[34px] text-right">
-              {formatTime(duration)}
-            </span>
+              <span className="hidden sm:inline font-mono text-[11px] tabular-nums text-[#EDF5FA]/65 shrink-0 min-w-[34px] text-right">
+                {formatTime(duration)}
+              </span>
 
-            <button
-              type="button"
-              onClick={toggleMute}
-              className="inline-flex items-center justify-center w-11 h-11 sm:w-9 sm:h-9 rounded-full border border-[#A6EDFF]/40 hover:border-[#A6EDFF] text-[#EDF5FA] transition-colors cursor-pointer shrink-0"
-              aria-label={muted ? "Unmute film" : "Mute film"}
-            >
-              {muted ? (
-                <VolumeX className="w-4 h-4" />
-              ) : (
-                <Volume2 className="w-4 h-4" />
-              )}
-            </button>
+              <button
+                type="button"
+                onClick={toggleMute}
+                className="inline-flex items-center justify-center w-8 h-8 rounded-full border border-white/20 hover:border-white/50 text-[#EDF5FA] transition-colors cursor-pointer shrink-0"
+                aria-label={muted ? "Unmute film" : "Mute film"}
+              >
+                {muted ? (
+                  <VolumeX className="w-3.5 h-3.5" />
+                ) : (
+                  <Volume2 className="w-3.5 h-3.5" />
+                )}
+              </button>
 
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                toggleFullscreen();
-              }}
-              className="inline-flex items-center justify-center w-11 h-11 sm:w-9 sm:h-9 rounded-full border border-[#A6EDFF]/40 hover:border-[#A6EDFF] text-[#EDF5FA] transition-colors cursor-pointer shrink-0"
-              aria-label={isFullscreen ? "Exit fullscreen" : "Enter fullscreen"}
-            >
-              {isFullscreen ? (
-                <Minimize className="w-4 h-4" />
-              ) : (
-                <Maximize className="w-4 h-4" />
-              )}
-            </button>
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  toggleFullscreen();
+                }}
+                className="inline-flex items-center justify-center w-8 h-8 rounded-full border border-white/20 hover:border-white/50 text-[#EDF5FA] transition-colors cursor-pointer shrink-0"
+                aria-label={isFullscreen ? "Exit fullscreen" : "Enter fullscreen"}
+              >
+                {isFullscreen ? (
+                  <Minimize className="w-3.5 h-3.5" />
+                ) : (
+                  <Maximize className="w-3.5 h-3.5" />
+                )}
+              </button>
+            </div>
           </div>
         </div>
       </div>
